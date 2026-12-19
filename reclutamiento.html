@@ -29,6 +29,8 @@
     --ok:#3E8C63;
     --warn:#D6A429;
     --crit:#C0453B;
+    --cubierta:#2A7D4B;
+    --por-cubrir:#C2410C;
   }
   *{box-sizing:border-box;}
   body{
@@ -202,27 +204,37 @@
   .req-chips span{background:#EAF1F6;color:var(--navy);border-radius:99px;padding:3px 6px 3px 10px;font-size:11.5px;font-weight:600;}
   .req-chips button{border:0;background:none;color:var(--text-dim);cursor:pointer;font-size:12px;padding:0 4px;}
   /* Resumen general y estatus por requisición (v85) */
-  .kpis.resumen-kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));}
-  .resumen-kpis .kpi:nth-child(1){border-left-color:var(--silver);}
-  .resumen-kpis .kpi:nth-child(2){border-left-color:var(--navy);}
-  .resumen-kpis .kpi:nth-child(3){border-left-color:var(--teal);}
-  .resumen-kpis .kpi:nth-child(4){border-left-color:#C89B3C;}
-  .resumen-kpis .kpi:nth-child(4) .value{color:#C89B3C;}
-  .resumen-kpis .kpi:nth-child(5){border-left-color:var(--teal-dk);}
-  .resumen-kpis .kpi:nth-child(6){border-left-color:var(--ok);}
-  .resumen-kpis .kpi:nth-child(7){border-left-color:var(--crit);}
-  .tabla-estatus thead th{background:var(--navy);color:#fff;border-bottom:0;padding:10px;}
+  .kpis.resumen-kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+  #view-resumen .card,.resumen-kpis .kpi{border:1px solid #E1E5EA;box-shadow:none;}
+  #view-resumen .card h2{font-size:18px;font-weight:800;}
+  .resumen-kpis .kpi{--c:var(--navy);border-top:4px solid var(--c);border-radius:6px;}
+  .resumen-kpis .kpi .label{font-weight:700;}
+  .resumen-kpis .kpi .value{font-size:32px;font-weight:800;line-height:1.1;color:var(--c);}
+  .resumen-kpis .kpi:nth-child(3),.resumen-kpis .kpi:nth-child(5){--c:var(--teal);}
+  .resumen-kpis .kpi:nth-child(4){border-top-color:var(--teal);}
+  .resumen-kpis .kpi:nth-child(6){--c:var(--cubierta);}
+  .resumen-kpis .kpi:nth-child(7){--c:var(--por-cubrir);}
+  .resumen-kpis .avance-barra{margin-top:8px;}
+  .tabla-estatus{border-collapse:separate;border-spacing:0;border-radius:6px;overflow:hidden;}
+  .tabla-estatus thead th{background:var(--navy);color:#fff;border-bottom:0;padding:14px;font-size:11.5px;}
   .tabla-estatus tbody tr{cursor:pointer;}
-  .tabla-estatus tbody tr:nth-child(even) td{background:#F7F8F9;}
-  .tabla-estatus td{vertical-align:middle;}
+  .tabla-estatus tbody tr:nth-child(even) td{background:#F5F7FB;}
+  .tabla-estatus td{vertical-align:middle;padding:12px 14px;border-bottom-color:#E1E5EA;}
+  .tabla-estatus td strong{font-size:14px;}
   .tabla-estatus .planta{font-size:11.5px;color:var(--text-dim);}
   .tabla-estatus .num{text-align:center;font-size:17px;font-weight:700;color:var(--navy);}
+  .plazas{display:flex;flex-wrap:wrap;gap:5px;max-width:170px;margin-bottom:4px;}
+  .plaza{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--por-cubrir);background:#fff;vertical-align:-2px;}
+  .plaza.si{border-color:var(--cubierta);background:var(--cubierta);}
+  .plazas-txt{font-size:12px;font-weight:700;color:var(--text-dim);white-space:nowrap;}
+  .plazas-txt b{color:var(--cubierta);} .plazas-txt i{font-style:normal;color:var(--por-cubrir);}
+  .leyenda-plazas{display:flex;gap:18px;font-style:normal;margin-bottom:8px;}
   .tabla-estatus .num small{display:block;font-size:10.5px;font-weight:400;color:var(--text-dim);}
   .tabla-estatus tr.grupo-cerradas{cursor:default;}
   .tabla-estatus tr.grupo-cerradas td{background:#EDEEEF;font-weight:700;color:var(--navy);font-size:12px;}
-  .tabla-estatus tfoot td{background:#EDEEEF;font-weight:700;color:var(--navy);border-top:2px solid var(--silver-lt);}
+  .tabla-estatus tfoot td{background:#EDF1F6;font-weight:700;color:var(--navy);border-top:2px solid var(--navy);border-bottom:0;}
   .pill-etapa{display:inline-block;padding:3px 11px;border-radius:99px;font-size:11.5px;font-weight:600;color:#fff;margin:2px 4px 2px 0;white-space:nowrap;}
-  .pill-etapa.evaluacion{background:#A7ADB3;}
+  .pill-etapa.evaluacion{background:#6B7280;}
   .nota-vac{font-size:11px;color:#B07F1E;font-style:italic;margin-top:2px;}
   .avance-cel{display:flex;align-items:center;gap:10px;min-width:150px;}
   .avance-barra{flex:1;height:9px;background:#EDEEEF;border-radius:5px;overflow:hidden;}
@@ -388,10 +400,15 @@
   #impresionVeredicto{font-family:'Century Gothic','CenturyGothic','Segoe UI',Arial,sans-serif;}
   #impresionVeredicto *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   .imp-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
-  .imp-kpi{border:1px solid #E3E6E9;border-left:4px solid;border-radius:8px;padding:8px 12px;font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.3px;}
-  .imp-kpi b{display:block;font-size:22px;margin-top:2px;text-transform:none;letter-spacing:0;}
+  .imp-kpi{border:1px solid #E1E5EA;border-top:4px solid;border-radius:6px;font-weight:700;padding:8px 12px;font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.3px;}
+  .imp-kpi b{display:block;font-size:24px;font-weight:800;margin-top:2px;text-transform:none;letter-spacing:0;}
   #impresionVeredicto .tabla-estatus{width:100%;font-size:12px;}
-  #impresionVeredicto .tabla-estatus td{padding:6px 8px;}
+  #impresionVeredicto .tabla-estatus td{padding:6px;}
+  #impresionVeredicto .tabla-estatus th{padding:8px 6px;font-size:9.5px;}
+  #impresionVeredicto .tabla-estatus .pill-etapa{padding:3px 8px;font-size:10.5px;}
+  #impresionVeredicto .avance-cel{min-width:90px;gap:6px;}
+  #impresionVeredicto .plazas{max-width:110px;}
+  #impresionVeredicto .plazas-txt{font-size:10px;}
   .imp-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--navy);padding-bottom:14px;margin-bottom:20px;}
   .imp-header h1{font-size:20px;color:var(--navy);margin:0 0 4px;}
   .imp-header .imp-sub{font-size:13px;color:var(--text-dim);}
@@ -708,7 +725,7 @@
       <div class="kpi"><div class="label">Requisiciones activas</div><div class="value" id="kpiAbiertas">–</div><div class="delta">abiertas y en proceso</div></div>
       <div class="kpi"><div class="label">Vacantes solicitadas</div><div class="value" id="kpiPlazas">–</div><div class="delta">plazas de las requisiciones activas</div></div>
       <div class="kpi"><div class="label">Candidatos en proceso</div><div class="value" id="kpiCandidatos">–</div><div class="delta">sin descartados ni contratados</div></div>
-      <div class="kpi"><div class="label">Avance general</div><div class="value" id="kpiAvance">–</div><div class="delta">plazas cubiertas y candidatos por etapa</div></div>
+      <div class="kpi"><div class="label">Avance general</div><div class="value" id="kpiAvance">–</div><div class="delta">plazas cubiertas y candidatos por etapa</div><div class="avance-barra"><i id="kpiAvanceBarra" style="width:0"></i></div></div>
       <div class="kpi"><div class="label">Tiempo prom. de cobertura</div><div class="value" id="kpiTTF">–</div><div class="delta">días, vacantes cerradas</div></div>
       <div class="kpi"><div class="label">Contratados (mes)</div><div class="value" id="kpiContratados">–</div><div class="delta">altas confirmadas</div></div>
       <div class="kpi"><div class="label">Vacantes &gt; 30 días</div><div class="value" id="kpiCriticas">–</div><div class="delta">requieren atención</div></div>
@@ -726,7 +743,7 @@
       </div>
       <div style="overflow-x:auto;" class="oculto-cargando">
         <table class="tabla-estatus">
-          <thead><tr><th>Puesto / Planta</th><th style="text-align:center;">Vacantes</th><th>Etapa actual</th><th style="text-align:center;">Candidatos en proceso</th><th>Avance</th></tr></thead>
+          <thead><tr><th>Puesto / Planta</th><th style="text-align:center;">Vacantes</th><th>Cubiertas / Por cubrir</th><th>Etapa actual</th><th style="text-align:center;">Candidatos en proceso</th><th>Avance</th></tr></thead>
           <tbody id="tblAvanceReq"></tbody>
           <tbody id="tblCerradasReq"></tbody>
           <tfoot id="tfAvanceReq"></tfoot>
@@ -2451,28 +2468,28 @@ function renderAvanceRequisiciones(abiertas, cerradas){
   // mismo conteo que la tabla: solo requisiciones activas (antes sumaba también candidatos de vacantes cerradas)
   document.getElementById('kpiCandidatos').textContent = nProceso;
   document.getElementById('kpiAvance').textContent = lista.length ? pct(avanceGral) : '–';
-  document.getElementById('notaEstatus').innerHTML = 'Proceso: ' + ORDEN_ETAPAS.join(' › ') +
+  document.getElementById('kpiAvanceBarra').style.width = pct(avanceGral);
+  document.getElementById('notaEstatus').innerHTML = '<div class="leyenda-plazas"><span><i class="plaza si"></i> Plaza cubierta</span><span><i class="plaza"></i> Plaza por cubrir</span></div>Proceso: ' + ORDEN_ETAPAS.join(' › ') +
     '.<br>Avance: 100% = todas las vacantes contratadas; cada candidato suma según las etapas concluidas. Una vacante cerrada cuenta 100%. El total y las tarjetas cuentan solo las activas.';
   renderBarraEtapas(lista);
   const tbody = document.getElementById('tblAvanceReq'), tfoot = document.getElementById('tfAvanceReq');
   const barra = x => `<div class="avance-cel"><div class="avance-barra"><i style="width:${Math.round(x * 100)}%"></i></div><b>${pct(x)}</b></div>`;
-  const textoPlazas = n => `${n} plaza${n !== 1 ? 's' : ''} cubierta${n !== 1 ? 's' : ''}`;
-  const pillPlazas = texto => `<span class="pill-etapa" style="background:${colorEtapa('Contratación')};color:#fff">${texto}</span>`;
-  const celdaVacantes = a => `<td class="num">${a.total}${a.cubiertas ? `<small>${a.cubiertas} cubierta${a.cubiertas !== 1 ? 's' : ''}</small>` : ''}</td>`;
-  document.getElementById('tblCerradasReq').innerHTML = !cerradas.length ? '' : `<tr class="grupo-cerradas"><td colspan="5">Cerradas (${cerradas.length})</td></tr>` +
+  const textoPlazas = (cub, total, falta = 'por cubrir') => `<div class="plazas-txt"><b>${cub} cubierta${cub !== 1 ? 's' : ''}</b> · <i>${Math.max(0, total - cub)} ${falta}</i></div>`;
+  const celdasPlazas = (a, falta) => `<td class="num">${a.total}</td><td><div class="plazas">${'<i class="plaza si"></i>'.repeat(a.cubiertas)}${'<i class="plaza"></i>'.repeat(Math.max(0, a.total - a.cubiertas))}</div>${textoPlazas(a.cubiertas, a.total, falta)}</td>`;
+  document.getElementById('tblCerradasReq').innerHTML = !cerradas.length ? '' : `<tr class="grupo-cerradas"><td colspan="6">Cerradas (${cerradas.length})</td></tr>` +
     [...cerradas].sort((a, b) => String(b.fechaCierre || '').localeCompare(String(a.fechaCierre || ''))).map(v => {
       const a = avanceRequisicion(v);
       // "Cerrar ahora" permite cerrar con plazas sin cubrir: el 100% no debe ocultar cuántas quedaron
       return `<tr onclick="irACandidatosDeVacante('${v.id}')" title="Ver candidatos de esta requisición">
       <td><strong>${v.puesto}</strong><div class="planta">${v.planta || 'Planta no especificada'}</div></td>
-      ${celdaVacantes(a)}
-      <td><span class="pill-etapa evaluacion">Cerrada</span>${pillPlazas(a.cubiertas < a.total ? `${a.cubiertas} de ${textoPlazas(a.total)}` : textoPlazas(a.cubiertas))}</td>
+      ${celdasPlazas(a, 'sin cubrir')}
+      <td><span class="pill-etapa evaluacion">Cerrada</span></td>
       <td class="num">${a.nCand || '—'}<small>en total</small></td>
       <td>${barra(1)}</td>
     </tr>`;
     }).join('');
   if(!lista.length){
-    tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No hay requisiciones abiertas que coincidan con los filtros.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No hay requisiciones abiertas que coincidan con los filtros.</td></tr>';
     tfoot.innerHTML = '';
     return;
   }
@@ -2480,16 +2497,15 @@ function renderAvanceRequisiciones(abiertas, cerradas){
     const etapa = a.etapasProceso.length
       ? a.etapasProceso.map(([e, n]) => `<span class="pill-etapa" style="background:${colorEtapa(e)};color:${textoEtapa(e)}">${n} en ${e}</span>`).join('')
       : `<span class="pill-etapa evaluacion">Evaluación de candidatos</span>${v.notas ? `<div class="nota-vac">${v.notas}</div>` : ''}`;
-    const cubiertas = a.cubiertas ? pillPlazas(textoPlazas(a.cubiertas)) : '';
     return `<tr onclick="irACandidatosDeVacante('${v.id}')" title="Ver candidatos de esta requisición">
       <td><strong>${v.puesto}</strong><div class="planta">${v.planta || 'Planta no especificada'}</div></td>
-      ${celdaVacantes(a)}
-      <td>${etapa}${cubiertas}</td>
+      ${celdasPlazas(a)}
+      <td>${etapa}</td>
       <td class="num">${a.nProceso || '—'}</td>
       <td>${barra(a.avance)}</td>
     </tr>`;
   }).join('');
-  tfoot.innerHTML = `<tr><td>TOTAL activas</td><td class="num">${plazas}</td><td></td><td class="num">${nProceso}</td><td>${barra(avanceGral)}</td></tr>`;
+  tfoot.innerHTML = `<tr><td>TOTAL activas</td><td class="num">${plazas}</td><td>${textoPlazas(lista.reduce((s, x) => s + x.a.cubiertas, 0), plazas)}</td><td></td><td class="num">${nProceso}</td><td>${barra(avanceGral)}</td></tr>`;
 }
 function renderBarraEtapas(lista){
   const conteo = new Map();
@@ -2523,7 +2539,7 @@ function imprimirReporteDireccion(){
   const filtros = [['Planta', 'fPlanta'], ['Status', 'fStatus'], ['Fuente', 'fFuente']]
     .map(([t, id]) => document.getElementById(id).value ? `${t}: ${document.getElementById(id).value}` : '').filter(Boolean);
   const req = document.getElementById('reqBoton').textContent.replace('▾', '').trim();
-  const kpi = (t, id, color) => `<div class="imp-kpi" style="border-left-color:${color}"><div>${t}</div><b style="color:${color}">${val(id)}</b></div>`;
+  const kpi = (t, id, color) => `<div class="imp-kpi" style="border-top-color:${color}"><div>${t}</div><b style="color:${color}">${val(id)}</b></div>`;
   const tabla = document.querySelector('.tabla-estatus').outerHTML.replace(/ onclick="[^"]*"/g, '').replace(/ title="Ver candidatos de esta requisición"/g, '');
   document.getElementById('impresionVeredicto').innerHTML = `
     <div class="imp-header">
@@ -2533,8 +2549,8 @@ function imprimirReporteDireccion(){
     </div>
     <div class="imp-kpis">
       ${kpi('Requisiciones activas', 'kpiAbiertas', '#1F3A6E')}${kpi('Vacantes solicitadas', 'kpiPlazas', '#1F3A6E')}
-      ${kpi('Candidatos en proceso', 'kpiCandidatos', '#3E7C8C')}${kpi('Avance general', 'kpiAvance', '#C89B3C')}
-      ${kpi('Contratados (mes)', 'kpiContratados', '#3E8C63')}${kpi('Vacantes > 30 días', 'kpiCriticas', '#C0453B')}
+      ${kpi('Candidatos en proceso', 'kpiCandidatos', '#3E7C8C')}${kpi('Avance general', 'kpiAvance', '#1F3A6E')}
+      ${kpi('Contratados (mes)', 'kpiContratados', '#2A7D4B')}${kpi('Vacantes > 30 días', 'kpiCriticas', '#C2410C')}
     </div>
     <h2 class="imp-prueba-titulo">Estatus por requisición</h2>
     ${tabla}
