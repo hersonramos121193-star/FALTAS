@@ -1135,9 +1135,9 @@ function poblarFiltroPeriodoIncap(){
   const sel = document.getElementById('filtroPeriodoIncap');
   const periodos = dashboard()?.periodosNominaParaModulos?.() || [];
   const previo = sel.value, hoy = hoyISO();
-  const opciones = periodos.map(p => [p.inicio+'|'+p.fin, p.etiqueta]);
-  sel.innerHTML = (periodos.length ? [[periodos[0].inicio+'|'+periodos[periodos.length-1].fin, 'Todos los periodos del año']] : []).concat(opciones)
-    .map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
+  const opcion = p => `<option value="${esc(p.inicio+'|'+p.fin)}">${esc(p.etiqueta)}</option>`;
+  sel.innerHTML = (dashboard()?.aniosNomina?.() || []).map(opcion).join('') + [...new Set(periodos.map(p => p.anio))].map(a =>
+    `<optgroup label="${esc(a)}">${periodos.filter(p => p.anio === a).map(opcion).join('')}</optgroup>`).join('');
   const deHoy = periodos.find(p => p.inicio <= hoy && p.fin >= hoy);
   if(previo && [...sel.options].some(o => o.value === previo)) sel.value = previo;
   else if(deHoy) sel.value = deHoy.inicio+'|'+deHoy.fin;
