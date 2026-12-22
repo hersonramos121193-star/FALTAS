@@ -402,7 +402,6 @@ tr.cumple-hoy-fila td{background:var(--gold-100);}
   .btn.btn-filtros{display:inline-flex;justify-content:center;}
   .filters:has(>.btn-filtros):not(.abierto)>:not(.btn-filtros),.filterbar:not(.abierto)>:not(.search-wrap,.btn-filtros,.small-muted){display:none;}
   .filterbar .search-wrap,.filterbar .btn-filtros{flex:1 1 100% !important;}
-  #mes-tendencia{overflow-x:auto;} #mes-tendencia svg{min-width:900px;}
   .filterbar{padding:12px 14px;}
   .filterbar select,.filterbar input[type=text]{flex:1 1 100%;width:100%;}
   /* Tablas: se deslizan de lado dentro de su recuadro, con la primera columna fija */
@@ -464,10 +463,32 @@ body:not(.sin-sesion) .login{display:none;}
 .delta-up{color:var(--bad);font-weight:700;}
 .delta-down{color:var(--ok);font-weight:700;}
 .delta-eq{color:var(--ink-500);}
-.dash-bar{margin-bottom:12px;}
-.dash-bar[onclick]{cursor:pointer;}
-.dash-bar[onclick]:hover span:first-child{color:var(--navy-800);text-decoration:underline;}
-.dash-pt{cursor:pointer;}
+/* Gráficas de Ausentismo: cada barra es un botón que filtra las demás */
+.graf-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:54px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 20px;margin-bottom:20px;}
+.graf-barra b{font-size:15px;color:var(--navy-900);margin-right:4px;} .graf-barra .btn{padding:6px 12px;font-size:12.5px;} .graf-barra .btn:last-child{margin-left:auto;}
+.graf-chip{border:0;border-radius:99px;background:var(--navy-800);color:#fff;font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;cursor:pointer;}
+.graf-par{align-items:stretch;} .graf-par>.panel{display:flex;flex-direction:column;}
+.gfila{display:grid;grid-template-columns:var(--gn,110px) minmax(0,1fr) 92px;gap:12px;align-items:center;width:calc(100% + 16px);margin:0 -8px;padding:6px 8px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;color:var(--ink-900);text-align:left;}
+.gfila b{text-align:right;color:var(--navy-900);font-variant-numeric:tabular-nums;} .gfila i{display:block;height:12px;min-width:2px;border-radius:0 4px 4px 0;}
+.gfila i,.gcol i{background:#A9B8C7;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+#supervisor-bars{--gn:270px;} #supervisor-bars .gfila i{background:#8FA3B7;}
+.gcols{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:220px;--b:44px;--t:26px;}
+.gcols::after{content:"";position:absolute;left:0;right:0;bottom:var(--b);border-top:1px solid #C2CBD4;pointer-events:none;}
+.gcol{position:relative;border:0;padding:0;border-radius:8px;background:none;font:inherit;--y:calc(var(--b) + (100% - var(--b) - var(--t))*var(--p));}
+.gcol i{position:absolute;left:50%;bottom:var(--b);width:min(32px,62%);height:calc((100% - var(--b) - var(--t))*var(--p));transform:translateX(-50%);border-radius:4px 4px 0 0;}
+.gcol .gnum{position:absolute;left:0;right:0;bottom:calc(var(--y) + 5px);text-align:center;font-size:13px;font-weight:700;color:var(--navy-900);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;}
+.gcol .glab{position:absolute;left:0;right:0;bottom:0;height:var(--b);padding-top:6px;text-align:center;font-size:12px;line-height:1.35;color:var(--ink-500);} .gcol small{display:block;font-size:12px;}
+.gcols svg{position:absolute;left:0;bottom:var(--b);width:100%;height:calc(100% - var(--b) - var(--t));overflow:visible;}
+.gcols.linea .gcol i{bottom:calc(var(--y) - 6px);width:12px;height:12px;border:2px solid #fff;border-radius:50%;background:var(--navy-800);} .gcols.linea .gnum{bottom:calc(var(--y) + 8px);}
+@media(max-width:700px){
+  .gfila{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;} .gfila span:nth-child(2){grid-row:2;grid-column:1/-1;}
+  .graf-barra{padding:10px 14px;margin-bottom:14px;}
+}
+#view-dashboard .rojo i{background:var(--bad);} #view-dashboard .azul i,#view-dashboard .sel i{background:var(--navy-800);} #view-dashboard .otra i{background:#D5DDE5;}
+button.gfila,button.gcol{cursor:pointer;} button.gfila:hover,button.gcol:hover{background:rgba(26,58,92,.06);} .gfila:focus-visible,.gcol:focus-visible,.graf-chip:focus-visible{outline:2px solid var(--gold-500);outline-offset:1px;}
+@media (hover:hover){
+  .gcol:hover::after,.gcol:focus-visible::after{content:attr(data-tip);position:absolute;z-index:5;left:50%;bottom:calc(var(--y) + 28px);transform:translateX(-50%);background:var(--navy-900);color:#fff;font-size:12px;padding:5px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;}
+}
 @keyframes girar{to{transform:rotate(360deg)}}
 .aviso-carga{display:flex;align-items:center;gap:8px;background:#EAF1F6;color:#1A3A5C;border-radius:8px;padding:8px 12px;font-size:12.5px;font-weight:600;margin-bottom:14px;}
 .aviso-carga .giro{width:13px;height:13px;border:2px solid #254D74;border-top-color:transparent;border-radius:50%;animation:girar .8s linear infinite;}
@@ -487,6 +508,7 @@ body:not(.sin-sesion) .login{display:none;}
   body{background:#fff;}
   .panel,.kpi{box-shadow:none;break-inside:avoid;}
   .two-col{grid-template-columns:1fr 1fr;}
+  .graf-barra{box-shadow:none;} .graf-chip{background:none;color:var(--navy-900);padding:0 6px;}
   /* de las alertas se imprime solo cuántas hay, no los nombres */
   .alertas{grid-template-columns:repeat(3,1fr);} .alertas .panel-body,.alertas .panel-head::after{display:none;} .alertas .panel-head{border-bottom:none;}
   /* el encabezado oscuro sale en blanco si la impresora no imprime fondos */
@@ -770,11 +792,12 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
         </div>
       </div>
 
-      <div class="two-col">
+      <div class="graf-barra" id="graf-barra" tabindex="-1"></div>
+
+      <div class="two-col graf-par">
         <div class="panel">
           <div class="panel-head">
             <div class="panel-title">Ausencias por motivo</div>
-            <span class="small-muted no-print">Clic en una barra para ver el detalle</span>
           </div>
           <div class="panel-body">
             <div id="motivo-bars"></div>
@@ -803,7 +826,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
       <div class="panel">
         <div class="panel-head">
           <div class="panel-title">Tendencia <span>— últimos 12 meses</span></div>
-          <span class="small-muted">Respeta planta y supervisor; clic en un punto para ver ese mes</span>
+          <span class="small-muted no-print">Elige un mes para ver toda la página en ese mes</span>
         </div>
         <div class="panel-body">
           <div id="mes-tendencia"></div>
@@ -1728,7 +1751,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
 /* ============================================================
    DATOS BASE — matriz de empleados
    ============================================================ */
-const APP_VERSION = "2026.12.22-v122";
+const APP_VERSION = "2026.12.22-v123";
 
 // Catálogo oficial de periodos de nómina (semanal): PERIODOS 2026.pdf y PERIODO NOMINA 2027.xlsx.
 // La semana del 21 al 27 de diciembre de 2026 no viene en el de 2027 (el de 2026 la ponía como periodo 1 de 2027): aquí es el 53 de 2026.
@@ -2805,6 +2828,7 @@ function rangoDashboard(){
 
 function limpiarFiltrosDashboard(){
   ['d-periodo','d-planta','d-supervisor','d-desde','d-hasta'].forEach(id=> document.getElementById(id).value = '');
+  grafSel = { motivo: '', dia: '' };
   renderDashboard();
 }
 
@@ -2817,23 +2841,11 @@ function verEnHistorial(extra){
   document.getElementById('f-supervisor').value = extra.supervisor ?? c.sup;
   if(extra.motivo) document.getElementById('f-motivo').value = extra.motivo;
   if(extra.buscar) document.getElementById('f-buscar').value = extra.buscar;
-  histRango = extra.mes ? { desde: extra.mes+'-01', hasta: finDeMes(extra.mes) }
-            : extra.buscar ? null
-            : (c.periodo==='todo' ? null : { desde: c.rango.desde, hasta: c.rango.hasta });
+  histDia = extra.dia || '';
+  histRango = extra.buscar || c.periodo==='todo' ? null : { desde: c.rango.desde, hasta: c.rango.hasta };
   goTo('historial');
 }
 
-function barraHTML(etiqueta, n, max, color, onclick){
-  return `<div class="dash-bar" ${onclick ? `onclick="${onclick}" title="Ver detalle en Historial"` : ''}>
-        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
-          <span style="font-weight:600;color:var(--ink-700);">${etiqueta}</span>
-          <span style="color:var(--ink-500);">${n}</span>
-        </div>
-        <div style="background:var(--paper);border-radius:99px;height:8px;overflow:hidden;">
-          <div style="width:${(n/Math.max(1,max))*100}%;background:${color};height:100%;border-radius:99px;"></div>
-        </div>
-      </div>`;
-}
 // Escapa comillas para meter un texto dentro de onclick="...('texto')".
 const jsArg = s=> String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 
@@ -2846,21 +2858,51 @@ function deltaHTML(actual, previo, esPct, subirEsBueno){
   return `<span class="${(dif>0)!==!!subirEsBueno?'delta-up':'delta-down'}">${dif>0?'▲':'▼'} ${txt}</span> vs anterior (${esPct ? previo+'%' : previo})`;
 }
 
-// Línea de faltas por mes (SVG, sin librerías).
-function tendenciaSVG(meses, valores){
-  const W = 760, H = 220, pl = 36, pr = 16, pt = 18, pb = 34;
-  const max = Math.max(1, ...valores);
-  const x = i=> pl + (meses.length===1 ? 0 : i*(W-pl-pr)/(meses.length-1));
-  const y = v=> pt + (H-pt-pb) * (1 - v/max);
-  const guias = [0, .5, 1].map(f=>{ const v = Math.round(max*f), yy = y(v);
-    return `<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="var(--ink-500)">${v}</text>`; }).join('');
-  const linea = valores.map((v,i)=> `${i?'L':'M'}${x(i)},${y(v)}`).join(' ');
-  const puntos = valores.map((v,i)=> `<g class="dash-pt" onclick="verEnHistorial({mes:'${meses[i]}'})"><title>${etiquetaMes(meses[i])}: ${v} faltas</title>
-      <circle cx="${x(i)}" cy="${y(v)}" r="10" fill="transparent"/><circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--gold-500)" stroke="#fff" stroke-width="1.5"/>
-      <text x="${x(i)}" y="${y(v)-9}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--navy-900)">${v}</text>
-      <text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="10" fill="var(--ink-500)">${NOMBRES_MES[parseInt(meses[i].slice(5),10)-1].slice(0,3)} ${meses[i].slice(2,4)}</text></g>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="Faltas por mes, últimos 12 meses">
-    ${guias}<path d="${linea}" fill="none" stroke="var(--navy-800)" stroke-width="2.2"/>${puntos}</svg>`;
+/* ---------- Gráficas: un clic filtra las demás ---------- */
+// Motivo y día filtran solo las gráficas; mes y supervisor usan los filtros de arriba, así que cambian toda la página.
+let grafSel = { motivo: '', dia: '' }, grafPeriodoPrevio = 'mes', grafTodosSup = false;
+const diaSemana = fecha=> String((new Date(fecha.slice(0,10)+'T00:00:00Z').getUTCDay()+6)%7); // '0' = lunes
+function elegirEnGrafica(clave, valor){
+  const per = document.getElementById('d-periodo'), sup = document.getElementById('d-supervisor');
+  if(clave === 'todos') grafTodosSup = !grafTodosSup;
+  else if(clave === 'supervisor') sup.value = sup.value === valor ? '' : valor;
+  else if(clave === 'mes'){
+    if(per.value === 'm:'+valor) per.value = grafPeriodoPrevio;
+    else { if(!per.value.startsWith('m:')) grafPeriodoPrevio = per.value; per.value = 'm:'+valor; }
+  }
+  else if(clave === 'limpiar'){ grafSel = { motivo: '', dia: '' }; sup.value = ''; if(per.value.startsWith('m:')) per.value = grafPeriodoPrevio; }
+  else grafSel[clave] = grafSel[clave] === valor ? '' : valor;
+  renderDashboard();
+}
+document.getElementById('view-dashboard').addEventListener('click', ev=>{
+  const b = ev.target.closest('[data-g]');
+  if(!b) return;
+  // Al volver a dibujar, el foco y la posición se quedan donde estaba el clic
+  const { g, v } = b.dataset, barra = b.closest('.graf-barra');
+  const mismo = ()=> barra || [...document.querySelectorAll('#view-dashboard .panel [data-g]')].find(x=> x.dataset.g === g && x.dataset.v === v);
+  const antes = mismo().getBoundingClientRect().top;
+  elegirEnGrafica(g, v);
+  const nuevo = mismo();
+  if(!nuevo) return;
+  window.scrollBy(0, nuevo.getBoundingClientRect().top - antes);
+  nuevo.focus({ preventScroll: true });
+});
+const pctDeTotal = (n, total)=> total ? Math.round(n/total*100) : 0;
+const claseSel = (elegido, valor)=> !elegido ? '' : elegido === valor ? ' sel' : ' otra';
+function filaGrafica(clave, nombre, n, max, total, elegido, color, fija){
+  const boton = fija ? 'div' : 'button';
+  return `<${boton} class="gfila ${color}${claseSel(elegido, nombre)}"${fija ? '' : ` type="button" data-g="${clave}" data-v="${escH(nombre)}" aria-pressed="${elegido === nombre}"`}>
+    <span>${escH(nombre)}</span><span><i style="width:${n/Math.max(1,max)*100}%"></i></span><b>${n} · ${pctDeTotal(n, total)}%</b></${boton}>`;
+}
+// Columnas (día) o línea (mes). items: { valor, nombre, corto, sub, n, fija }
+function columnasGrafica(clave, items, elegido, linea){
+  const max = Math.max(1, ...items.map(x=> x.n)), total = items.reduce((s, x)=> s + x.n, 0);
+  const pts = items.map((x, i)=> `${(i+.5)/items.length*100},${100 - x.n/max*100}`);
+  const svg = linea ? `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.join('L')}L${pts.at(-1).split(',')[0]},100L${pts[0].split(',')[0]},100z" fill="var(--navy-800)" opacity=".08"/><path d="M${pts.join('L')}" fill="none" stroke="var(--navy-800)" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>` : '';
+  return `<div class="gcols${linea ? ' linea' : ''}">${svg}${items.map(x=>{
+    const txt = `${x.nombre}: ${nPl(x.n,'falta','faltas')} · ${pctDeTotal(x.n, total)}%`;
+    return `<button type="button" class="gcol${x.n === max ? ' rojo' : ''}${claseSel(elegido, x.valor)}" data-g="${clave}" data-v="${x.valor}" data-tip="${escH(txt)}" aria-label="${escH(txt)}" aria-pressed="${elegido === x.valor}"${x.fija ? ' disabled' : ''} style="--p:${x.n/max}">
+      <span class="gnum">${x.n}</span><i></i><span class="glab">${x.corto}<small>${x.sub}</small></span></button>`; }).join('')}</div>`;
 }
 
 // Círculo con iniciales (primeras letras de las dos primeras palabras)
@@ -3029,34 +3071,44 @@ function renderDashboard(){
   document.getElementById('kpi-carta-no-delta').innerHTML = deltaHTML(cartas.pendientes, prevStats && prevStats.sinCarta);
 
   const sinDatos = '<div class="small-muted">No hay ausencias con estos filtros.</div>';
-  const contar = clave=>{ const m = {}; LISTA.forEach(a=>{ const k = clave(a); m[k] = (m[k]||0)+1; }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); };
+  const contar = (lista, clave)=>{ const m = {}; lista.forEach(a=>{ const k = clave(a); m[k] = (m[k]||0)+1; }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); };
+  const supDe = a=> normTxt(a.supervisor) || 'Sin supervisor asignado';
+  const porDiaDe = lista=>{ const d = DIAS_SEMANA.map(()=>0); lista.forEach(a=>{ if(a.fecha) d[diaSemana(a.fecha)]++; }); return d; };
+  // para el Excel: sin lo elegido en las gráficas
+  const motivoOrder = contar(LISTA, a=>a.motivo), supervisorOrder = contar(LISTA, supDe), porDia = porDiaDe(LISTA);
+
+  // Cada gráfica respeta lo elegido en las otras, no lo suyo: así sus demás barras siguen a la vista
+  const conMotivo = a=> !grafSel.motivo || a.motivo === grafSel.motivo;
+  const conDia = a=> !grafSel.dia || (!!a.fecha && diaSemana(a.fecha) === grafSel.dia);
+  const conElegido = (orden, elegido)=> elegido && !orden.some(([k])=> k === elegido) ? [...orden, [elegido, 0]] : orden;
+  const suma = orden=> orden.reduce((s, [,n])=> s + n, 0);
+
+  const mesElegido = periodo.startsWith('m:') ? periodo.slice(2) : '';
+  const chips = [['motivo', grafSel.motivo, grafSel.motivo], ['dia', grafSel.dia, DIAS_SEMANA[grafSel.dia]], ['mes', mesElegido, mesElegido && etiquetaMes(mesElegido)], ['supervisor', sup, sup]].filter(c=> c[1]);
+  const barra = document.getElementById('graf-barra');
+  barra.classList.toggle('no-print', !chips.length);
+  barra.innerHTML = `<b aria-live="polite">${nPl(LISTA.filter(a=> conMotivo(a) && conDia(a)).length,'falta','faltas')}</b>` +
+    (chips.length ? chips.map(([g, v, t])=> `<button type="button" class="graf-chip" data-g="${g}" data-v="${escH(v)}" aria-label="Quitar filtro ${escH(t)}">${escH(t)}<span class="no-print" aria-hidden="true"> ×</span></button>`).join('') +
+      '<button type="button" class="btn btn-ghost no-print" data-g="limpiar" data-v="">Limpiar</button>'
+      : '<span class="small-muted">Elige una barra o un mes para filtrar las gráficas</span>') +
+    '<button type="button" class="btn btn-ghost no-print" onclick="verEnHistorial(grafSel)">Ver en Historial</button>';
 
   // motivos
-  const motivoOrder = contar(a=>a.motivo);
-  const maxM = Math.max(1, ...motivoOrder.map(([,c])=>c));
-  document.getElementById('motivo-bars').innerHTML = motivoOrder.length===0 ? sinDatos
-    : motivoOrder.map(([m,c])=> barraHTML(escH(m), c, maxM, 'var(--navy-800)', `verEnHistorial({motivo:'${jsArg(m)}'})`)).join('');
+  const motivos = conElegido(contar(LISTA.filter(conDia), a=>a.motivo), grafSel.motivo);
+  document.getElementById('motivo-bars').innerHTML = !motivos.length ? sinDatos
+    : motivos.map(([m,c])=> filaGrafica('motivo', m, c, motivos[0][1], suma(motivos), grafSel.motivo, m === 'Injustificada' ? 'rojo' : '')).join('');
 
-  // ausencias por supervisor
-  const supervisorOrder = contar(a=> normTxt(a.supervisor) || 'Sin supervisor asignado');
-  const maxSup = Math.max(1, ...supervisorOrder.map(([,c])=>c));
-  const supBarsEl = document.getElementById('supervisor-bars');
-  if(supervisorOrder.length===0){
-    supBarsEl.innerHTML = sinDatos;
-  } else {
-    supBarsEl.innerHTML = supervisorOrder.slice(0,15).map(([s,c])=> barraHTML(escH(s), c, maxSup, 'var(--navy-800)',
-      s==='Sin supervisor asignado' ? '' : `verEnHistorial({supervisor:'${jsArg(s)}'})`)).join('');
-    if(supervisorOrder.length>15){
-      supBarsEl.innerHTML += `<div class="small-muted" style="text-align:center;padding-top:4px;">+${supervisorOrder.length-15} supervisores más con faltas registradas</div>`;
-    }
-  }
+  // ausencias por supervisor: todos los del periodo y la planta, aunque haya uno elegido
+  const supervisores = conElegido(contar(AUSENCIAS.filter(a=> (!planta || normTxt(a.depto)===planta) && enRango(a, rango) && conMotivo(a) && conDia(a)), supDe), sup);
+  document.getElementById('supervisor-bars').innerHTML = !supervisores.length ? sinDatos
+    : supervisores.filter(([s], i)=> grafTodosSup || i < 5 || s === sup).map(([s,c])=> filaGrafica('supervisor', s, c, supervisores[0][1], suma(supervisores), sup, c === supervisores[0][1] ? 'azul' : '', s === 'Sin supervisor asignado')).join('') +
+      (supervisores.length > 5 ? `<button type="button" class="btn btn-ghost no-print" data-g="todos" data-v="" aria-expanded="${grafTodosSup}" style="margin-top:10px;">${grafTodosSup ? 'Ver menos' : `Ver todos (${supervisores.length})`}</button>` : '');
 
   // faltas por día de la semana (lunes primero)
-  const porDia = DIAS_SEMANA.map(()=>0);
-  LISTA.forEach(a=>{ if(a.fecha) porDia[(new Date(a.fecha.slice(0,10)+'T00:00:00Z').getUTCDay()+6)%7]++; });
-  const maxDia = Math.max(1, ...porDia);
-  document.getElementById('dia-bars').innerHTML = total===0 ? sinDatos
-    : DIAS_SEMANA.map((d,i)=> (i < DIAS_LABORABLES_SEMANA || porDia[i]) ? barraHTML(`${d} <span style="font-weight:400;color:var(--ink-500);">(${total ? Math.round(porDia[i]/total*100) : 0}%)</span>`, porDia[i], maxDia, porDia[i]===maxDia ? 'var(--bad)' : 'var(--gold-500)') : '').join('');
+  const dias = porDiaDe(LISTA.filter(conMotivo)), totalDias = dias.reduce((s, n)=> s + n, 0);
+  document.getElementById('dia-bars').innerHTML = !totalDias && !grafSel.dia ? sinDatos
+    : columnasGrafica('dia', DIAS_SEMANA.map((d,i)=> ({ valor: String(i), nombre: d, corto: d.slice(0,3), sub: pctDeTotal(dias[i], totalDias)+'%', n: dias[i] }))
+        .filter((x,i)=> i < DIAS_LABORABLES_SEMANA || x.n || x.valor === grafSel.dia), grafSel.dia);
 
   // alertas: todo el historial de los activos, respetando planta y supervisor
   const codigosBase = new Set(BASE.map(a=>a.codigo));
@@ -3094,14 +3146,16 @@ function renderDashboard(){
   pintarAlertas('alert-list-reincidencia', reincidencias.map(r=> alertaHTML(r.cod,
     `${nPl(r.cantidad,'injustificada','injustificadas')} después de firmar (firmó: ${fmtFecha(r.firma)}, última falta: ${fmtFecha(r.ultima)})`, '')), 'Nadie con carta firmada ha vuelto a faltar sin justificar.');
 
-  // tendencia: 12 meses que terminan en el mes final del periodo (o el actual)
-  const mesFin = (rango.hasta < hoy ? rango.hasta : hoy).slice(0,7);
-  const meses12 = [mesFin];
-  while(meses12.length<12) meses12.unshift(mesAnterior(meses12[0]));
-  const valores12 = meses12.map(m=> BASE.filter(a=>(a.fecha||'').slice(0,7)===m).length);
-  const tend = document.getElementById('mes-tendencia');
-  tend.innerHTML = tendenciaSVG(meses12, valores12);
-  tend.scrollLeft = tend.scrollWidth; // en celular se desliza de lado: que empiece en el mes más reciente
+  // tendencia: los 12 meses hasta hoy; si el periodo es más antiguo, los 12 que terminan en su último mes
+  const doceMeses = fin=>{ const m = [fin]; while(m.length<12) m.unshift(mesAnterior(m[0])); return m; };
+  const ultimoMes = (rango.hasta < hoy ? rango.hasta : hoy).slice(0,7);
+  let meses12 = doceMeses(hoy.slice(0,7));
+  if(ultimoMes < meses12[0]) meses12 = doceMeses(ultimoMes);
+  const porMes = lista=> meses12.map(m=> lista.filter(a=>(a.fecha||'').slice(0,7)===m).length);
+  const valores12 = porMes(BASE), valoresGraf = porMes(BASE.filter(a=> conMotivo(a) && conDia(a)));
+  const mesesConFaltas = new Set([...document.getElementById('d-periodo').options].map(o=> o.value)); // un mes sin ninguna falta no se puede elegir
+  document.getElementById('mes-tendencia').innerHTML = columnasGrafica('mes', meses12.map((m,i)=> ({ valor: m, nombre: etiquetaMes(m), corto: NOMBRES_MES[Number(m.slice(5))-1].slice(0,3),
+    sub: i===0 || m.endsWith('-01') ? m.slice(0,4) : '', n: valoresGraf[i], fija: !mesesConFaltas.has('m:'+m) })), mesElegido, true);
 
   // tablas por mes: los meses del periodo que tienen faltas
   const ultimosMeses = [...new Set(LISTA.map(a=>(a.fecha||'').slice(0,7)).filter(Boolean))].sort();
@@ -3159,7 +3213,7 @@ function renderDashboard(){
   }
 
   // top ausentes del periodo: solo empleados activos (los de BAJA no aparecen)
-  const top = contar(a=>a.codigo).filter(([cod])=> (EMP_BY_CODIGO[cod]?.estatus||'ALTA') !== 'BAJA').slice(0,8);
+  const top = contar(LISTA, a=>a.codigo).filter(([cod])=> (EMP_BY_CODIGO[cod]?.estatus||'ALTA') !== 'BAJA').slice(0,8);
   const topEl = document.getElementById('top-ausentes');
   const debenCarta = new Set(pendientes.map(p=> p.cod));
   const filasTop = top.map(([cod,n])=>{
@@ -3193,6 +3247,7 @@ document.querySelector('.atencion').addEventListener('click', ev=>{
   ['f-buscar','f-depto','f-supervisor','f-motivo','f-carta','f-mes','f-acumuladas'].forEach(id=> document.getElementById(id).value = '');
   document.getElementById('f-depto').value = c ? c.planta : '';
   document.getElementById('f-supervisor').value = c ? c.sup : '';
+  histDia = '';
   if(b.dataset.aten === 'hoy') histRango = { desde: hoy, hasta: hoy };
   else { histRango = { desde: hoy.slice(0,7)+'-01', hasta: finDeMes(hoy.slice(0,7)) }; document.getElementById('f-carta').value = 'si'; }
   goTo('historial');
@@ -3275,6 +3330,7 @@ function poblarFiltrosHistorial(){
 }
 let expandido = null;
 let histRango = null; // {desde, hasta} cuando se llega desde un clic del Dashboard
+let histDia = ''; // día de la semana elegido en las gráficas ('0' = lunes)
 function obtenerAusenciasFiltradas(){
   const q = document.getElementById('f-buscar').value.trim().toLowerCase();
   const depto = document.getElementById('f-depto').value;
@@ -3294,6 +3350,7 @@ function obtenerAusenciasFiltradas(){
     if(carta === 'no' && estado(a) !== 'pendiente') return false;
     if(mes && (a.fecha||'').slice(0,7) !== mes) return false;
     if(histRango && !(a.fecha >= histRango.desde && a.fecha <= histRango.hasta)) return false;
+    if(histDia && !(a.fecha && diaSemana(a.fecha) === histDia)) return false;
     if(acumuladas){
       const total = ausenciasDe(a.codigo).length;
       if(acumuladas === '4+' ? total < 4 : total !== parseInt(acumuladas)) return false;
@@ -3327,6 +3384,7 @@ function renderHistorial(visibles){ // los filtros la llaman con su evento y vue
 
   document.getElementById('hist-count').textContent = filtradas.length;
   document.getElementById('hist-rango').innerHTML = histRango ? ` · del ${fmtFecha(histRango.desde)} al ${fmtFecha(histRango.hasta)} <a href="#" onclick="histRango=null;renderHistorial();return false;">quitar rango</a>` : '';
+  if(histDia) document.getElementById('hist-rango').innerHTML += ` · solo ${DIAS_SEMANA[histDia].toLowerCase()} <a href="#" onclick="histDia='';renderHistorial();return false;">quitar día</a>`;
   const tbody = document.getElementById('tbody-historial');
   const emptyEl = document.getElementById('historial-empty');
   const mas = document.getElementById('hist-mas');
@@ -3536,7 +3594,7 @@ function limpiarFiltros(){
   document.getElementById('f-carta').value='';
   document.getElementById('f-mes').value='';
   document.getElementById('f-acumuladas').value='';
-  histRango = null;
+  histRango = null; histDia = '';
   renderHistorial();
 }
 
@@ -3554,7 +3612,7 @@ async function exportarExcel(){
   const hayFiltros = document.getElementById('f-buscar').value.trim() ||
     document.getElementById('f-depto').value || document.getElementById('f-supervisor').value ||
     document.getElementById('f-motivo').value || document.getElementById('f-carta').value ||
-    document.getElementById('f-mes').value || document.getElementById('f-acumuladas').value || histRango;
+    document.getElementById('f-mes').value || document.getElementById('f-acumuladas').value || histRango || histDia;
   const rows = datos.map(a=>({
     'No. Empleado': a.codigo,
     'Nombre': a.nombre,
