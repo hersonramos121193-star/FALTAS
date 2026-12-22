@@ -25,7 +25,7 @@ button,select,input{font:inherit;color:inherit}
 header.top{background:var(--ink);color:#fff;border-bottom:3px solid var(--gold)}
 header.top .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-top:22px;padding-bottom:18px;flex-wrap:wrap}
 header.top h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}
-header.top .kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-claro);font-weight:700;margin-bottom:2px}
+header.top .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-claro);font-weight:700;margin-bottom:2px}
 .top-der{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .acciones-top{display:flex;gap:8px;flex-wrap:wrap}
 .acciones-top .btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3)}
@@ -68,14 +68,14 @@ header.top p{margin:4px 0 0;color:#AFC0CA;font-size:13.5px}
 .resumen button:hover{border-color:var(--steel-2)}
 .resumen .l{display:block;font-size:12px;color:var(--muted);font-weight:600}
 .resumen strong{display:block;font-size:22px;color:var(--ink);line-height:1.25}
-.resumen .s{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:10px;background:#E7EDF3;color:var(--ink);font-weight:600}
+.resumen .s{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:#E7EDF3;color:var(--ink);font-weight:600}
 .resumen .rojo{border-left-color:var(--risk)} .resumen .rojo strong{color:var(--risk)} .resumen .rojo .s{background:#FBEAE6;color:var(--riskdark)}
 .resumen .ambar{border-left-color:var(--warn)} .resumen .ambar .s{background:#FBF1DD;color:#7a5600}
 .resumen .verde{border-left-color:var(--ok)} .resumen .verde .s{background:#E5F3EB;color:#22603c}
 nav.tabs{display:flex;gap:2px;margin-top:22px;border-bottom:2px solid var(--ink);overflow-x:auto}
 nav.tabs button svg{width:15px;height:15px;vertical-align:-3px;margin-right:5px}
 nav.tabs button .c.rojo{background:var(--risk);color:#fff} nav.tabs button .c.ambar{background:var(--warn);color:#fff}
-.ini{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#E7EDF3;color:var(--ink);font-size:10.5px;font-weight:700;align-items:center;justify-content:center;margin-right:7px;vertical-align:middle}
+.ini{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#E7EDF3;color:var(--ink);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:7px;vertical-align:middle}
 nav.tabs button{border:0;background:transparent;padding:10px 16px 9px;font-weight:600;color:var(--muted);cursor:pointer;border-radius:6px 6px 0 0;white-space:nowrap}
 nav.tabs button .c{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:10px;background:var(--line);color:var(--ink);font-size:12px}
 nav.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
@@ -114,7 +114,7 @@ td.cat{border-left:4px solid var(--c,#999)}
 .vacio{padding:40px 12px;text-align:center;color:var(--muted)}
 .dia-cell{min-width:74px}
 .dia-cell .x{font-weight:700;font-size:14px}
-.dia-cell .w{display:block;color:var(--muted);font-size:11.5px}
+.dia-cell .w{display:block;color:var(--muted);font-size:12px}
 .dia-cell.inc .x{color:var(--warn)}
 .dia-cell.estm .x{color:var(--orange)}
 .dia-cell.vac .x{color:var(--vac);font-size:13px}
@@ -160,6 +160,7 @@ header.top p{font-size:12.5px;color:rgba(255,255,255,.8)}
   <div class="top-der">
     <div class="semana-tag" id="semanaTag" hidden>Semana analizada<strong id="semanaTxt"></strong></div>
     <div class="acciones-top" id="accionesTop" hidden>
+      <button class="btn" id="btnPasarAus" hidden>Pasar faltas a Ausentismo</button>
       <button class="btn" id="btnPlantillaAus">Exportar plantilla</button>
       <button class="btn" id="btnExcel">Exportar a Excel</button>
     </div>
@@ -1362,6 +1363,15 @@ function rFaltas(P){
     cifras:all=>`<div class="cifras"><div><strong>${all.length}</strong>faltas en la semana</div><div><strong>${new Set(all.map(r=>r.e.num)).size}</strong>colaboradores</div><div><strong>${all.filter(r=>valFalta(r)).length}</strong>filas por corregir antes de subir</div></div>`,
     vacio:'No hay faltas en esta semana con el filtro actual.'});
 }
+// Pase directo: el dashboard valida cada falta, pide el supervisor y confirma antes de guardar
+$('btnPasarAus').addEventListener('click',()=>{
+  if(!ST.R) return;
+  const rows=ST.R.faltas.filter(r=>pasaPlanta(r.e)), w=ST.R.weekDays;
+  if(!rows.length){ toast('No hay faltas en esta semana con el filtro actual.',true); return; }
+  parent.recibirFaltasDeNomina(rows.map(r=>({Numero_Empleado:String(r.e.num), 'Fecha_Falta (AAAA-MM-DD)':r.d, Motivo:r.cat, 'Carta_Compromiso (SI/NO)':'NO', Notas:notaFalta(r)})),
+    `Semana del ${CORE.fmtDia(w[0])} al ${CORE.fmtDia(w[6])}`);
+});
+try{ $('btnPasarAus').hidden = !(window.parent!==window && parent.puedeRecibirFaltas?.()); }catch(e){ /* abierta fuera del dashboard */ }
 $('btnPlantillaAus').addEventListener('click',async()=>{
   if(!ST.R) return;
   try{

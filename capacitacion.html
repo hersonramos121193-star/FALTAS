@@ -16,9 +16,9 @@
     --bg:#F4F6F8;
     --card:#ffffff;
     --ink:#101826;
-    --ink-soft:#6B7B8C;
+    --ink-soft:#5A6A7B;
     --line:#DCE3EA;
-    --ok:#2E7D4F;
+    --ok:#2A7549;
     --warn:#B8892B;
     --danger:#B2432E;
     --radius:10px;
@@ -46,7 +46,7 @@
   header .brand small{
     text-transform:uppercase;
     letter-spacing:.14em;
-    font-size:11px;
+    font-size:12px;
     opacity:.8;
   }
   header h1{margin:0;font-size:22px;font-weight:700;}
@@ -150,9 +150,9 @@
   tr:hover td{background:var(--bg);}
   .table-wrap{overflow-x:auto;max-height:480px;overflow-y:auto;border-radius:10px;border:1px solid var(--line);}
 
-  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;}
   .badge-ok{background:#e3f7ea;color:var(--ok);}
-  .badge-warn{background:#fff2dc;color:var(--warn);}
+  .badge-warn{background:#fff2dc;color:#7A5A17;}
   .badge-danger{background:#fde5e8;color:var(--danger);}
   /* Casilla de cada formato del primer mes: roja pendiente, verde con check */
   .chk-formato{display:inline-flex;align-items:center;gap:6px;margin:0 6px 4px 0;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;background:#fde5e8;color:var(--danger);user-select:none;}
@@ -216,13 +216,14 @@
   .pend b{font-size:26px;font-weight:800;line-height:1;}
   .pend span{font-size:12.5px;color:var(--ink-soft);}
   .pend-rojo{border-left-color:var(--danger);} .pend-rojo b{color:var(--danger);}
-  .pend-ambar{border-left-color:var(--warn);} .pend-ambar b{color:var(--warn);}
+  .pend-ambar{border-left-color:var(--warn);} .pend-ambar b{color:#7A5A17;}
   .pend-verde{border-left-color:var(--ok);} .pend-verde b{color:var(--ok);}
   .kpi{position:relative;}
   .kpi-ico{position:absolute;top:14px;right:14px;color:var(--gold);}
   .kpi-ico svg{width:20px;height:20px;}
-  .kpi-anillo{display:flex;align-items:center;gap:14px;}
-  .kpi-anillo svg{width:58px;height:58px;flex-shrink:0;transform:rotate(-90deg);}
+  .kpi-anillo{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 12px;} /* el texto va abajo, a todo lo ancho */
+  .kpi-anillo>div{display:contents;} .kpi-anillo .label{grid-column:1 / -1;}
+  .kpi-anillo svg{width:44px;height:44px;flex-shrink:0;transform:rotate(-90deg);}
   .anillo-fondo{fill:none;stroke:var(--p1);stroke-width:4;}
   .anillo-valor{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;transition:stroke-dasharray .4s;}
   .graficas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:26px;}
@@ -232,8 +233,8 @@
   .barras-v .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0;}
   .barras-v .col i{display:block;width:100%;max-width:46px;background:var(--p3);border-radius:4px 4px 0 0;min-height:2px;}
   .barras-v .col.actual i{background:var(--gold);}
-  .barras-v .col b{font-size:11.5px;color:var(--p5);}
-  .barras-v .col span{font-size:11px;color:var(--ink-soft);}
+  .barras-v .col b{font-size:12px;color:var(--p5);}
+  .barras-v .col span{font-size:12px;color:var(--ink-soft);}
   .barras-h{display:flex;flex-direction:column;gap:9px;max-height:170px;overflow-y:auto;}
   .barras-h .fila{display:grid;grid-template-columns:minmax(80px,30%) 1fr 42px;align-items:center;gap:8px;font-size:12px;}
   .barras-h .fila span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -253,7 +254,7 @@
   .presupuesto .nota{font-size:12px;color:var(--ink-soft);margin-top:8px;}
   .grafica-vacia{color:var(--ink-soft);font-size:13px;}
   .iniciales{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--p1);color:var(--p4);
-    font-size:11.5px;font-weight:800;margin-right:9px;vertical-align:middle;flex-shrink:0;}
+    font-size:12px;font-weight:800;margin-right:9px;vertical-align:middle;flex-shrink:0;}
   .badge{letter-spacing:.01em;}
 
   /* Celular (dentro del dashboard): pestañas en una fila deslizable, indicadores de 2 en 2,
@@ -261,8 +262,8 @@
   @media (max-width:700px){
     header{padding:12px 14px;}
     header h1{font-size:17px;}
-    header .brand small{font-size:10px;}
-    #statusDot{font-size:11.5px;padding:4px 10px;}
+    header .brand small{font-size:12px;}
+    #statusDot{font-size:12px;padding:4px 10px;}
     nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 8px 0;gap:2px;}
     nav::-webkit-scrollbar{display:none;}
     nav button{white-space:nowrap;padding:9px 12px;font-size:13px;flex-shrink:0;}
@@ -271,7 +272,7 @@
     .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px;}
     .kpi{padding:12px 14px;}
     .kpi .num{font-size:22px;}
-    .kpi .label{font-size:10.5px;}
+    .kpi .label{font-size:12px;}
     h2{font-size:17px;}
     .section-sub{font-size:12.5px;}
     table{font-size:12.5px;}
@@ -303,7 +304,7 @@
     .kpi-ico svg{width:16px;height:16px;}
     .kpi-anillo{grid-column:1 / -1;}
     .barras-v{height:120px;gap:6px;}
-    .iniciales{width:26px;height:26px;font-size:10.5px;margin-right:6px;}
+    .iniciales{width:26px;height:26px;font-size:12px;margin-right:6px;}
   }
 
   /* Constancias DC-3: solo existen al imprimir (la clase se pone en <body> justo antes de window.print) */
@@ -1129,7 +1130,7 @@
         </label>
         <input type="search" id="ccBuscarPuesto" placeholder="Buscar puesto…" autocomplete="off" style="margin-bottom:6px">
         <fieldset id="ccPuestos" style="margin:0;min-width:0;max-height:160px;overflow:auto;border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;background:#fff"></fieldset>
-        <span class="muted" style="font-size:11px">Marca los puestos que deben tomarlo (puestos de empleados en ALTA). Sin marcar = no es obligatorio.</span>
+        <span class="muted" style="font-size:12px">Marca los puestos que deben tomarlo (puestos de empleados en ALTA). Sin marcar = no es obligatorio.</span>
       </div>
       <div class="filter-actions">
         <button class="btn btn-primary btn-sm" id="btnGuardarCatalogoCursos">Agregar</button>
@@ -3012,7 +3013,7 @@ function htmlExpediente(e, paraImprimir){
     const t = resultadoParticipacion(x.p);
     return paraImprimir ? t : `<span class="badge ${t === 'Aprobó' ? 'badge-ok' : t === 'Faltó' ? 'badge-warn' : 'badge-danger'}">${t}</span>`;
   };
-  const dato = (et, v) => `<div><span class="muted" style="font-size:11.5px">${et}</span><br><b>${escapeHtml(v || '—')}</b></div>`;
+  const dato = (et, v) => `<div><span class="muted" style="font-size:12px">${et}</span><br><b>${escapeHtml(v || '—')}</b></div>`;
   const cfg = STATE.config || {};
   return `<div class="${paraImprimir ? 'exp-mx' : ''}">
     ${paraImprimir ? `<div class="mx-enc"><img src="${LOGO_METELMEX}" alt="Metelmex">

@@ -27,12 +27,13 @@
   --card:#FFFFFF;
   --ink-900:#101826;
   --ink-700:#3C4A5C;
-  --ink-500:#6B7B8C;
+  --ink-500:#5A6A7B;
   --line:#DCE3EA;
-  --ok:#2E7D4F;
+  --ok:#2A7549;
   --ok-bg:#E5F3EB;
   --warn:#B8892B;
   --warn-bg:#FBF1DD;
+  --warn-txt:#7A5A17;
   --bad:#B2432E;
   --bad-bg:#FBEAE6;
   --radius:10px;
@@ -78,7 +79,7 @@ body{
 .brand-text .t2{text-align:center;letter-spacing:.02em;}
 .brand-mark-chico{display:none;}
 
-.navlabel{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:rgba(255,255,255,.4);margin:14px 8px 8px;font-weight:700;}
+.navlabel{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:rgba(255,255,255,.4);margin:14px 8px 8px;font-weight:700;}
 .navbtn{
   display:flex;align-items:center;gap:10px;
   width:100%;text-align:left;
@@ -90,7 +91,9 @@ body{
 .navbtn:hover{background:rgba(255,255,255,.07);color:#fff;}
 .navbtn.active{background:rgba(216,175,87,.15);color:#fff;box-shadow:inset 3px 0 0 var(--gold-400);}
 .navbtn.active svg{opacity:1;color:var(--gold-400);}
-.sidebar-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:10.5px;color:rgba(255,255,255,.4);line-height:1.5;}
+.nav-mas,.btn.btn-filtros{display:none;}
+.solo-pc{font-style:normal;}
+.sidebar-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.4);line-height:1.5;}
 
 /* ---------- MAIN ---------- */
 .main{flex:1;min-width:0;padding:26px 32px 60px;}
@@ -111,7 +114,7 @@ body{
 .btn-ghost:hover{border-color:var(--navy-700);}
 .btn-danger-ghost{background:#fff;color:var(--bad);border-color:#EAD1CB;}
 .btn-danger-ghost:hover{background:var(--bad-bg);}
-.btn-sm{padding:5px 10px;font-size:11.5px;}
+.btn-sm{padding:5px 10px;font-size:12px;}
 
 /* ---------- KPI CARDS ---------- */
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px;}
@@ -123,9 +126,9 @@ body{
 .kpi.gold::before{background:var(--gold-500);}
 .kpi.ok::before{background:var(--ok);}
 .kpi.bad::before{background:var(--bad);}
-.kpi-label{font-size:11px;color:var(--ink-500);font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+.kpi-label{font-size:12px;color:var(--ink-500);font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
 .kpi-value{font-size:27px;font-weight:800;color:var(--navy-900);margin-top:6px;line-height:1;}
-.kpi-sub{font-size:11.5px;color:var(--ink-500);margin-top:6px;}
+.kpi-sub{font-size:12px;color:var(--ink-500);margin-top:6px;}
 
 /* ---------- PANELS / CARDS ---------- */
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px;}
@@ -134,12 +137,12 @@ body{
 .panel-title span{font-weight:500;color:var(--ink-500);font-size:12px;}
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;}
 /* Alertas desplegables: clic en el encabezado abre/cierra; cerradas muestran solo el total */
-.plegable>.panel-head{cursor:pointer;user-select:none;}
-.plegable>.panel-head::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink-500);border-bottom:2px solid var(--ink-500);transform:rotate(45deg);margin:0 4px 4px auto;transition:transform .2s;}
+.plegable>.panel-head{cursor:pointer;user-select:none;flex-wrap:nowrap;}
+.plegable>.panel-head::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink-500);border-bottom:2px solid var(--ink-500);transform:rotate(45deg);margin:0 4px 4px auto;flex-shrink:0;transition:transform .2s;}
 .plegable.plegado>.panel-head::after{transform:rotate(-45deg);margin-bottom:0;}
 .plegable.plegado>.panel-head{border-bottom:none;}
 .plegable.plegado>.panel-body{display:none;}
-.panel-title .cuenta-alerta{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:var(--warn-bg);color:var(--navy-900);font-weight:700;font-size:11.5px;}
+.panel-title .cuenta-alerta{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:var(--warn-bg);color:var(--navy-900);font-weight:700;font-size:12px;}
 /* Casilla "Felicitado" con forma de pastel: gris sin felicitar, a color ya felicitado */
 .chk-felicitado{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:0;cursor:pointer;vertical-align:middle;border-radius:6px;
   background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23A7B1BC' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M16 4v5'/%3E%3Cpath d='M5 15h22v12H5z'/%3E%3Cpath d='M5 19c2.5 2 5 2 7.3 0s4.7-2 7.4 0 5 2 7.3 0'/%3E%3Cpath d='M9 15v-3h14v3'/%3E%3C/svg%3E");transition:transform .15s;}
@@ -162,7 +165,7 @@ input[type=text],input[type=date],select,textarea{
 }
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-400);outline-offset:0;border-color:var(--gold-500);}
 textarea{resize:vertical;min-height:56px;}
-.help{font-size:11px;color:var(--ink-500);}
+.help{font-size:12px;color:var(--ink-500);}
 .readonly-chip{
   display:inline-flex;align-items:center;gap:6px;background:var(--navy-100);color:var(--navy-800);
   padding:8px 11px;border-radius:7px;font-size:12.5px;font-weight:600;
@@ -176,25 +179,25 @@ textarea{resize:vertical;min-height:56px;}
 .suggest-item:last-child{border-bottom:none;}
 .suggest-item:hover,.suggest-item.hi{background:var(--navy-100);}
 .suggest-item b{color:var(--navy-800);}
-.suggest-item .meta{color:var(--ink-500);font-size:11px;}
+.suggest-item .meta{color:var(--ink-500);font-size:12px;}
 
 /* ---------- TABLE ---------- */
 .table-wrap{overflow-x:auto;}
 table{width:100%;border-collapse:collapse;font-size:12.5px;}
 thead th{
-  text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-500);
+  text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-500);
   font-weight:700;padding:9px 12px;border-bottom:2px solid var(--line);white-space:nowrap;position:sticky;top:0;background:var(--card);
 }
 tbody td{padding:10px 12px;border-bottom:1px solid var(--paper);vertical-align:middle;color:var(--ink-900);}
 tbody tr:hover{background:var(--paper);}
 .name-cell .nm{font-weight:600;color:var(--navy-900);}
-.name-cell .cd{color:var(--ink-500);font-size:11px;}
-.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;}
+.name-cell .cd{color:var(--ink-500);font-size:12px;}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;}
 .badge-ok{background:var(--ok-bg);color:var(--ok);}
 .badge-bad{background:var(--bad-bg);color:var(--bad);}
 .badge-neutral{background:var(--navy-100);color:var(--navy-800);}
 .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
-.count-pill{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--navy-800);color:#fff;font-weight:700;font-size:11.5px;}
+.count-pill{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--navy-800);color:#fff;font-weight:700;font-size:12px;}
 .count-pill.warn{background:var(--bad);}
 .icon-btn{background:none;border:none;cursor:pointer;color:var(--ink-500);padding:4px;border-radius:6px;}
 .icon-btn:hover{background:var(--navy-100);color:var(--navy-800);}
@@ -210,7 +213,7 @@ tbody tr:hover{background:var(--paper);}
 .filterbar .search-wrap{position:relative;flex:1;min-width:200px;}
 .filterbar .search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--ink-500);}
 .filterbar .search-wrap input{padding-left:30px;width:100%;}
-.chip-clear{font-size:11.5px;color:var(--navy-700);font-weight:600;cursor:pointer;background:none;border:none;padding:4px 6px;}
+.chip-clear{font-size:12px;color:var(--navy-700);font-weight:600;cursor:pointer;background:none;border:none;padding:4px 6px;}
 .chip-clear:hover{text-decoration:underline;}
 
 /* ---------- EXPANDABLE HISTORY ---------- */
@@ -218,7 +221,7 @@ tbody tr:hover{background:var(--paper);}
 .hist-item{display:flex;align-items:center;gap:10px;font-size:12px;padding:7px 10px;background:#fff;border:1px solid var(--line);border-radius:7px;}
 .hist-item .hd{font-weight:700;color:var(--navy-800);min-width:88px;}
 .hist-item .hm{color:var(--ink-700);flex:1;}
-.hist-item .hc{font-size:10.5px;color:var(--ink-500);}
+.hist-item .hc{font-size:12px;color:var(--ink-500);}
 
 /* ---------- EMPLOYEE CARDS (búsqueda) ---------- */
 .emp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px;}
@@ -226,17 +229,30 @@ tbody tr:hover{background:var(--paper);}
 .emp-card:hover{border-color:var(--navy-700);box-shadow:var(--shadow);}
 .emp-card .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
 .emp-card .nm{font-weight:700;font-size:13px;color:var(--navy-900);}
-.emp-card .cd{font-size:11px;color:var(--ink-500);margin-top:2px;}
-.emp-card .puesto{font-size:11.5px;color:var(--ink-700);margin-top:8px;}
-.emp-card .depto-tag{display:inline-block;margin-top:8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--navy-700);background:var(--navy-100);padding:3px 8px;border-radius:5px;}
+.emp-card .cd{font-size:12px;color:var(--ink-500);margin-top:2px;}
+.emp-card .puesto{font-size:12px;color:var(--ink-700);margin-top:8px;}
+.emp-card .depto-tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--navy-700);background:var(--navy-100);padding:3px 8px;border-radius:5px;}
 
 /* ---------- ALERTS PANEL ---------- */
 .alert-list{display:flex;flex-direction:column;gap:8px;}
 .alert-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid #F0DFC4;background:var(--warn-bg);border-radius:8px;font-size:12.5px;}
 .alert-item svg{width:16px;height:16px;color:var(--warn);flex-shrink:0;}
 .alert-item b{color:var(--navy-900);}
-.alert-item .go{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--navy-800);cursor:pointer;white-space:nowrap;}
+.alert-item .go{margin-left:auto;font-size:12px;font-weight:700;color:var(--navy-800);cursor:pointer;white-space:nowrap;}
 .alert-item .go:hover{text-decoration:underline;}
+.alert-item .acc{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.alert-item button.go{background:none;border:0;padding:2px 0;font-family:inherit;}
+.alert-item.urge{border-color:#EAC4BB;background:var(--bad-bg);} .alert-item.urge svg{color:var(--bad);}
+/* Paneles de alerta: abiertos y juntos arriba; cada lista enseña 5 y "Ver todas" abre el resto */
+.alertas{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start;margin-bottom:20px;}
+.alertas .panel{margin-bottom:0;}
+.alert-list:not(.todas)>.alert-item:nth-of-type(n+4){display:none;}
+.ver-todas{align-self:center;}
+.alert-vencidos>summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--ink-700);padding:4px 0;}
+.alert-vencidos .alert-item{margin-top:8px;}
+.hist-mas{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;}
+/* Faltas por mes: tono según la cantidad */
+.calor{display:inline-block;min-width:44px;padding:3px 8px;border-radius:6px;font-weight:700;color:var(--ink-900);-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 
 /* ---------- MODAL ---------- */
 .modal-bg{border:none;padding:0;background:transparent;width:min(560px, calc(100% - 40px));max-width:none;overflow:visible;}
@@ -271,7 +287,7 @@ tbody tr:hover{background:var(--paper);}
 .topbar.ejecutivo .pagesub a{color:var(--gold-400);}
 .topbar.ejecutivo .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.25);}
 .topbar.ejecutivo .btn-primary{background:var(--gold-500);color:#2A2005;}
-.kicker-gen{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-400);font-weight:700;margin-bottom:2px;}
+.kicker-gen{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-400);font-weight:700;margin-bottom:2px;}
 .kpi-ico-g svg{width:14px;height:14px;color:var(--gold-500);vertical-align:-2px;margin-right:5px;}
 .kpi-delta .delta-up,.kpi-delta .delta-down,.kpi-delta .delta-eq{display:inline-block;padding:1px 7px;border-radius:99px;margin-right:3px;}
 .kpi-delta .delta-up{background:var(--bad-bg);}
@@ -284,15 +300,15 @@ tbody tr:hover{background:var(--paper);}
 .aten b{font-size:26px;font-weight:800;line-height:1;}
 .aten span{font-size:12.5px;color:var(--ink-500);}
 .aten-rojo{border-left-color:var(--bad);} .aten-rojo b{color:var(--bad);}
-.aten-ambar{border-left-color:var(--warn);} .aten-ambar b{color:var(--warn);}
+.aten-ambar{border-left-color:var(--warn);} .aten-ambar b{color:var(--warn-txt);}
 .aten-verde{border-left-color:var(--ok);} .aten-verde b{color:var(--ok);}
 .ini{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy-100);color:var(--navy-800);
-  font-size:11.5px;font-weight:800;flex-shrink:0;}
+  font-size:12px;font-weight:800;flex-shrink:0;}
 .name-cell.con-ini{display:flex;align-items:center;gap:9px;}
 .barra-top{display:flex;align-items:center;gap:8px;min-width:120px;}
 .barra-top .pista{flex:1;height:8px;background:var(--paper);border-radius:99px;overflow:hidden;}
 .barra-top .pista i{display:block;height:100%;background:var(--navy-800);border-radius:99px;}
-.badge-warn{background:var(--warn-bg);color:var(--warn);}
+.badge-warn{background:var(--warn-bg);color:var(--warn-txt);}
 .ficha-emp{display:flex;align-items:center;gap:12px;width:100%;flex-wrap:wrap;}
 .ficha-emp .ini{width:42px;height:42px;font-size:14px;}
 .ficha-emp .datos{flex:1;min-width:180px;}
@@ -308,13 +324,13 @@ tbody tr:hover{background:var(--paper);}
   .topbar.ejecutivo{padding:14px 16px;}
   .atencion{grid-template-columns:1fr;gap:8px;}
   .aten{padding:10px 12px;} .aten b{font-size:22px;}
-  .ini{width:26px;height:26px;font-size:10.5px;}
+  .ini{width:26px;height:26px;font-size:12px;}
   .barra-top{min-width:80px;}
 }
 /* ---------- CUMPLEAÑEROS: toque festivo con la misma paleta azul marino y dorado ---------- */
 .cumple-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--navy-900);color:#fff;
   border-radius:var(--radius);padding:18px 22px;margin-bottom:18px;border-bottom:3px solid var(--gold-500);}
-.cumple-kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-400);font-weight:700;}
+.cumple-kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-400);font-weight:700;}
 .cumple-titulo{font-size:22px;font-weight:800;margin-top:2px;}
 .cumple-banner-sub{font-size:12.5px;opacity:.85;margin-top:2px;}
 .cumple-banner-der{display:flex;align-items:center;gap:14px;}
@@ -332,7 +348,7 @@ tbody tr:hover{background:var(--paper);}
 .cumple-semana-dia{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding-top:6px;}
 .cumple-semana-dia b{min-width:110px;color:var(--navy-900);}
 .cumple-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;}
-.cumple-cal .cab{font-size:11px;color:var(--ink-500);text-align:center;font-weight:700;}
+.cumple-cal .cab{font-size:12px;color:var(--ink-500);text-align:center;font-weight:700;}
 .cumple-cal button{border:1px solid var(--line);background:#fff;border-radius:8px;min-height:54px;padding:4px;font:inherit;font-size:12px;color:var(--ink-700);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;}
 .cumple-cal button:disabled{cursor:default;color:var(--ink-500);background:var(--paper);}
@@ -347,20 +363,24 @@ tr.cumple-hoy-fila td{background:var(--gold-100);}
   .cumple-titulo{font-size:19px;}
   .cumple-confeti{display:none;}
   .cumple-cal{gap:3px;}
-  .cumple-cal button{min-height:44px;font-size:11px;}
+  .cumple-cal button{min-height:44px;font-size:12px;}
   .cumple-semana-dia{flex-direction:column;gap:2px;}
 }
 /* ---------- CELULAR: barra de íconos abajo, usuario en una franja arriba, contenido a todo lo ancho ---------- */
 @media(max-width:700px){
   .app{display:block;}
   .sidebar{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:150;width:auto;height:auto;flex-direction:row;align-items:stretch;
-    padding:4px 4px calc(4px + env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:none;box-shadow:0 -4px 16px rgba(11,31,51,.25);}
-  .sidebar::-webkit-scrollbar{display:none;}
+    flex-wrap:wrap;padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(11,31,51,.25);}
   .brand,.navlabel{display:none;}
-  .navbtn{flex:1 1 0;min-width:34px;width:auto;flex-direction:column;justify-content:center;gap:0;padding:11px 2px;margin:0;position:relative;}
-  .navbtn svg{width:21px;height:21px;}
-  /* el texto queda para lectores de pantalla, sin ocupar lugar */
-  .navbtn span:not(#nav-conn-dot){display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .navbtn,.nav-mas{display:flex;flex:1 1 0;min-width:0;width:auto;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px;margin:0;}
+  .nav-mas{background:transparent;border:none;border-radius:8px;color:rgba(255,255,255,.78);font:inherit;font-weight:500;cursor:pointer;}
+  .nav-mas.active{color:#fff;box-shadow:inset 0 3px 0 var(--gold-400);}
+  .navbtn svg,.nav-mas svg{width:21px;height:21px;}
+  /* cuatro botones con nombre; los demás módulos salen arriba de la barra al tocar "Más" */
+  .navbtn span:not(#nav-conn-dot),.nav-mas span{display:block;font-size:12px;line-height:1.2;text-align:center;}
+  .solo-pc,.navbtn.en-mas{display:none;}
+  .sidebar.abierto .navbtn.en-mas:not(.hidden){display:flex;order:-1;flex:0 0 33.33%;padding:12px 2px;}
+  .sidebar.abierto::before{content:"";flex:0 0 100%;height:1px;margin:4px 0;background:rgba(255,255,255,.18);}
   .navbtn.active{box-shadow:inset 0 3px 0 var(--gold-400);}
   .sidebar-foot{position:fixed;top:0;left:0;right:0;z-index:150;margin:0;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
     background:var(--navy-900);border-top:none;box-shadow:0 2px 10px rgba(11,31,51,.2);}
@@ -379,6 +399,10 @@ tr.cumple-hoy-fila td{background:var(--gold-100);}
   .ks-graf-mv{display:block;}
   .filters>*{flex:1 1 100%;}
   .filters select,.filters input{width:100%;}
+  .btn.btn-filtros{display:inline-flex;justify-content:center;}
+  .filters:has(>.btn-filtros):not(.abierto)>:not(.btn-filtros),.filterbar:not(.abierto)>:not(.search-wrap,.btn-filtros,.small-muted){display:none;}
+  .filterbar .search-wrap,.filterbar .btn-filtros{flex:1 1 100% !important;}
+  #mes-tendencia{overflow-x:auto;} #mes-tendencia svg{min-width:900px;}
   .filterbar{padding:12px 14px;}
   .filterbar select,.filterbar input[type=text]{flex:1 1 100%;width:100%;}
   /* Tablas: se deslizan de lado dentro de su recuadro, con la primera columna fija */
@@ -391,7 +415,7 @@ tr.cumple-hoy-fila td{background:var(--gold-100);}
   .modal-bg{width:calc(100% - 20px);}
   .modal-head,.modal-body,.modal-foot{padding-left:16px;padding-right:16px;}
   .toast-wrap{inset:auto 12px calc(84px + env(safe-area-inset-bottom)) 12px;}
-  .view iframe{height:calc(100dvh - 150px) !important;border-radius:10px !important;}
+  .view iframe{height:calc(100dvh - 160px) !important;border-radius:10px !important;}
 }
 .hidden{display:none !important;}
 /* ---------- INICIO DE SESIÓN ---------- */
@@ -433,10 +457,10 @@ body:not(.sin-sesion) .login{display:none;}
 .login-error{color:var(--bad);font-size:12.5px;font-weight:600;}
 .login-error:empty{display:none;}
 .login-aviso{background:var(--gold-100);color:#5A4310;font-size:12.5px;padding:10px 12px;border-radius:8px;}
-.login-pie{text-align:center;font-size:11.5px;color:var(--ink-500);}
+.login-pie{text-align:center;font-size:12px;color:var(--ink-500);}
 #login-paso1,#login-paso2{display:flex;flex-direction:column;gap:12px;}
 /* ---------- DASHBOARD: comparativo, barras con clic, impresión ---------- */
-.kpi-delta{font-size:11px;color:var(--ink-500);margin-top:5px;}
+.kpi-delta{font-size:12px;color:var(--ink-500);margin-top:5px;}
 .delta-up{color:var(--bad);font-weight:700;}
 .delta-down{color:var(--ok);font-weight:700;}
 .delta-eq{color:var(--ink-500);}
@@ -453,9 +477,9 @@ body:not(.sin-sesion) .login{display:none;}
 @media (prefers-reduced-motion:reduce){.aviso-carga .giro{animation:none;}}
 /* Ventana de cambios del CSV de nómina (también se usa en su versión impresa) */
 .cc-kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
-.cc-titulo{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-500);margin:14px 0 6px;}
+.cc-titulo{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-500);margin:14px 0 6px;}
 .tabla-cambios{width:100%;border-collapse:collapse;font-size:12.5px;}
-.tabla-cambios th{text-align:left;font-size:11px;color:var(--ink-500);border-bottom:1px solid var(--line);padding:6px 8px;}
+.tabla-cambios th{text-align:left;font-size:12px;color:var(--ink-500);border-bottom:1px solid var(--line);padding:6px 8px;}
 .tabla-cambios td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top;}
 @media print{
   .sidebar,.no-print,#dash-conn-banner,.toast,.aviso-carga{display:none !important;}
@@ -463,6 +487,8 @@ body:not(.sin-sesion) .login{display:none;}
   body{background:#fff;}
   .panel,.kpi{box-shadow:none;break-inside:avoid;}
   .two-col{grid-template-columns:1fr 1fr;}
+  /* de las alertas se imprime solo cuántas hay, no los nombres */
+  .alertas{grid-template-columns:repeat(3,1fr);} .alertas .panel-body,.alertas .panel-head::after{display:none;} .alertas .panel-head{border-bottom:none;}
   /* el encabezado oscuro sale en blanco si la impresora no imprime fondos */
   .topbar.ejecutivo{background:none;padding:0 0 10px;border-radius:0;}
   .topbar.ejecutivo .pagetitle{color:var(--navy-900);}
@@ -470,7 +496,7 @@ body:not(.sin-sesion) .login{display:none;}
   #view-kpis-semanales *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 }
 
-.small-muted{font-size:11.5px;color:var(--ink-500);}
+.small-muted{font-size:12px;color:var(--ink-500);}
 /* Conexión */
 .con-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start;}
 .con-fila{display:flex;align-items:center;gap:12px;}
@@ -492,10 +518,11 @@ body:not(.sin-sesion) .login{display:none;}
 .ks-rt div{background:var(--paper);border-radius:8px;padding:10px;text-align:center;}
 .ks-rt b{display:block;font-size:24px;color:var(--navy-900);}
 .ks-rt .malo{background:var(--bad-bg);} .ks-rt .malo b{color:var(--bad);}
-.ks-barra{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;font-size:12.5px;margin-bottom:7px;}
+.two-col>*{min-width:0;}
+.ks-barra{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:12.5px;margin-bottom:7px;}
 .ks-barra .pista{display:flex;height:14px;background:var(--paper);border-radius:4px;overflow:hidden;}
 .ks-barra .pista i{display:block;height:100%;}
-.ks-ley{display:flex;gap:14px;font-size:11.5px;color:var(--ink-500);margin-bottom:10px;}
+.ks-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink-500);margin-bottom:10px;}
 .ks-ley i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;}
 table.ks-calor td.c-ok{background:var(--ok-bg);} table.ks-calor td.c-warn{background:var(--warn-bg);} table.ks-calor td.c-bad{background:var(--bad-bg);}
 table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-align:center;}
@@ -551,7 +578,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
     </button>
     <button class="navbtn solo-edicion" data-view="registro" id="nav-registro">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-      <span>Registrar ausencia</span>
+      <span>Registrar<i class="solo-pc"> ausencia</i></span>
     </button>
     <button class="navbtn" data-view="historial">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h11"/></svg>
@@ -597,8 +624,13 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
       <span id="nav-conn-dot" style="width:7px;height:7px;border-radius:50%;background:#B2432E;margin-left:auto;flex-shrink:0;"></span>
     </button>
 
+    <button type="button" class="nav-mas" id="nav-mas" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+      <span>Más</span>
+    </button>
+
     <div class="sidebar-foot">
-      <div id="sidebar-usuario" style="color:rgba(255,255,255,.8);font-weight:700;font-size:11.5px;"></div>
+      <div id="sidebar-usuario" style="color:rgba(255,255,255,.8);font-weight:700;font-size:12px;"></div>
       <button class="btn btn-ghost btn-sm" onclick="cerrarSesion()" style="margin:6px 0 10px;">Cerrar sesión</button><br>
       <div class="foot-info">
         <span id="sidebar-emp-count">0</span> empleados cargados<br>
@@ -678,6 +710,34 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
         <button type="button" class="aten aten-verde" data-aten="cartas"><b id="aten-cartas">0</b><span>cartas compromiso firmadas este mes</span></button>
       </div>
 
+      <div class="alertas">
+        <div class="panel plegable">
+          <div class="panel-head" role="button" tabindex="0" aria-expanded="true">
+            <div class="panel-title">Más de 3 injustificadas en 30 días<b class="cuenta-alerta" id="cuenta-alerta-30dias">0</b></div>
+          </div>
+          <div class="panel-body">
+            <div id="alert-list-30dias" class="alert-list"></div>
+            <p class="small-muted" style="margin:10px 0 0;">Posible causa de rescisión (LFT art. 47 fr. X: más de tres faltas en 30 días sin permiso ni causa justificada). El patrón tiene un mes para actuar (art. 517 fr. I), debe dar aviso por escrito (art. 47) y le toca probar las faltas (art. 784 fr. III). <b>Revisa cada caso con jurídico antes de decidir.</b></p>
+          </div>
+        </div>
+        <div class="panel plegable">
+          <div class="panel-head" role="button" tabindex="0" aria-expanded="true">
+            <div class="panel-title">Falta carta compromiso <span>— 2 o más injustificadas en la misma semana</span><b class="cuenta-alerta" id="cuenta-alerta-semana">0</b></div>
+          </div>
+          <div class="panel-body">
+            <div id="alert-list" class="alert-list"></div>
+          </div>
+        </div>
+        <div class="panel plegable">
+          <div class="panel-head" role="button" tabindex="0" aria-expanded="true">
+            <div class="panel-title">Volvieron a faltar <span>— con carta compromiso ya firmada</span><b class="cuenta-alerta" id="cuenta-alerta-reincidencia">0</b></div>
+          </div>
+          <div class="panel-body">
+            <div id="alert-list-reincidencia" class="alert-list"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="kpi-grid">
         <div class="kpi">
           <div class="kpi-label"><span class="kpi-ico-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M10 13l4 4M14 13l-4 4"/></svg></span>Ausencias registradas</div>
@@ -698,14 +758,14 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
           <div class="kpi-delta" id="kpi-pct-delta"></div>
         </div>
         <div class="kpi ok">
-          <div class="kpi-label"><span class="kpi-ico-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/></svg></span>Con carta compromiso</div>
+          <div class="kpi-label"><span class="kpi-ico-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/></svg></span>Cartas compromiso firmadas</div>
           <div class="kpi-value" id="kpi-carta-si">0%</div>
           <div class="kpi-sub" id="kpi-carta-si-sub">firmada</div>
         </div>
         <div class="kpi bad">
-          <div class="kpi-label"><span class="kpi-ico-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M12 12v3M12 18h.01"/></svg></span>Sin carta compromiso</div>
+          <div class="kpi-label"><span class="kpi-ico-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M12 12v3M12 18h.01"/></svg></span>Cartas pendientes de firmar</div>
           <div class="kpi-value" id="kpi-carta-no">0</div>
-          <div class="kpi-sub">pendientes de firmar</div>
+          <div class="kpi-sub">activos con 2 o más injustificadas en una semana</div>
           <div class="kpi-delta" id="kpi-carta-no-delta"></div>
         </div>
       </div>
@@ -720,35 +780,6 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
             <div id="motivo-bars"></div>
           </div>
         </div>
-        <div class="panel plegable plegado">
-          <div class="panel-head" role="button" tabindex="0" aria-expanded="false">
-            <div class="panel-title">Alertas <span>— 2 o más faltas injustificadas en la misma semana</span><b class="cuenta-alerta" id="cuenta-alerta-semana">0</b></div>
-          </div>
-          <div class="panel-body">
-            <div id="alert-list" class="alert-list"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel plegable plegado">
-        <div class="panel-head" role="button" tabindex="0" aria-expanded="false">
-          <div class="panel-title">⚠ Alerta <span>— reincidencia con carta compromiso firmada</span><b class="cuenta-alerta" id="cuenta-alerta-reincidencia">0</b></div>
-        </div>
-        <div class="panel-body">
-          <div id="alert-list-reincidencia" class="alert-list"></div>
-        </div>
-      </div>
-
-      <div class="two-col">
-        <div class="panel">
-          <div class="panel-head">
-            <div class="panel-title">Ausencias por supervisor</div>
-            <span class="small-muted">Faltas de la gente a cargo de cada supervisor</span>
-          </div>
-          <div class="panel-body">
-            <div id="supervisor-bars"></div>
-          </div>
-        </div>
         <div class="panel">
           <div class="panel-head">
             <div class="panel-title">Faltas por día de la semana</div>
@@ -756,6 +787,16 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
           <div class="panel-body">
             <div id="dia-bars"></div>
           </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Ausencias por supervisor</div>
+          <span class="small-muted">Faltas de la gente a cargo de cada supervisor</span>
+        </div>
+        <div class="panel-body">
+          <div id="supervisor-bars"></div>
         </div>
       </div>
 
@@ -772,7 +813,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
       <div class="panel">
         <div class="panel-head">
           <div class="panel-title">Faltas por mes</div>
-          <span class="small-muted">Meses del periodo seleccionado, por planta/departamento y por motivo</span>
+          <span class="small-muted">Meses del periodo seleccionado · entre más oscuro, más faltas</span>
         </div>
         <div class="panel-body" style="display:flex;flex-direction:column;gap:22px;">
           <div>
@@ -1054,10 +1095,13 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
           <div class="pagetitle">Historial de ausencias</div>
           <div class="pagesub"><span id="hist-count">0</span> registros encontrados<span id="hist-rango"></span></div>
         </div>
-        <button class="btn btn-gold" onclick="exportarExcel()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
-          Exportar a Excel
-        </button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="abrirCambiosFaltas()" title="Quién registró, editó o eliminó cada falta">Cambios</button>
+          <button class="btn btn-gold" onclick="exportarExcel()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+            Exportar a Excel
+          </button>
+        </div>
       </div>
 
       <div class="rapidos" id="hist-rapidos">
@@ -1065,7 +1109,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
         <button type="button" class="rapido" data-rapido="hoy">Hoy</button>
         <button type="button" class="rapido" data-rapido="semana">Esta semana</button>
         <button type="button" class="rapido" data-rapido="mes">Este mes</button>
-        <button type="button" class="rapido" data-rapido="sincarta">Sin carta</button>
+        <button type="button" class="rapido" data-rapido="sincarta">Carta pendiente</button>
       </div>
       <div class="panel">
         <div class="filterbar">
@@ -1084,7 +1128,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
           <select id="f-carta">
             <option value="">Carta: todas</option>
             <option value="si">Con carta firmada</option>
-            <option value="no">Sin carta firmada</option>
+            <option value="no">Carta pendiente de firmar</option>
           </select>
           <select id="f-mes"><option value="">Todos los meses</option></select>
           <select id="f-acumuladas">
@@ -1120,6 +1164,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
             <div>Comienza registrando la primera falta desde "Registrar ausencia".</div>
           </div>
         </div>
+        <div id="hist-mas" class="hist-mas hidden"><span class="small-muted"></span><button type="button" class="btn btn-ghost btn-sm" onclick="renderHistorial(histVisibles + 50)">Ver más</button></div>
       </div>
     </section>
 
@@ -1606,7 +1651,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
       <button class="modal-close" onclick="document.getElementById('modal-respaldos-bg').close()">&times;</button>
     </div>
     <div class="modal-body">
-      <div class="small-muted" style="margin-bottom:12px;">Como en el SUA: crea un respaldo antes de hacer movimientos y, si no te gustan, regresa a él. Solo toca el catálogo de empleados (no faltas, cursos, incapacidades ni vacantes). Antes de cada carga de CSV o plantilla se hace uno automático. Se guardan los últimos 10.</div>
+      <div class="small-muted" style="margin-bottom:12px;">Como en el SUA: crea un respaldo antes de hacer movimientos y, si no te gustan, regresa a él. "Restaurar" solo toca el catálogo de empleados; "Regresar faltas" solo toca las faltas. Cursos, incapacidades y vacantes no se tocan. Antes de cada carga de CSV o plantilla se hace uno automático. Se guardan los últimos 10.</div>
       <div id="respaldos-lista" style="max-height:50vh;overflow:auto;"></div>
     </div>
     <div class="modal-foot">
@@ -1628,6 +1673,35 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
       <button class="btn btn-ghost" onclick="document.getElementById('modal-cambios-csv-bg').close()">Cancelar</button>
       <button class="btn btn-ghost" id="btn-imprimir-cambios-csv">Imprimir / PDF</button>
       <button class="btn btn-primary" id="btn-guardar-cambios-csv">Guardar cambios</button>
+    </div>
+  </div>
+</dialog>
+<dialog class="modal-bg" id="modal-cambios-faltas-bg" style="width:min(860px, calc(100% - 40px));">
+  <div class="modal" style="max-width:860px;">
+    <div class="modal-head">
+      <h3>Cambios en las faltas</h3>
+      <button class="modal-close" aria-label="Cerrar" onclick="document.getElementById('modal-cambios-faltas-bg').close()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="small-muted" style="margin-bottom:12px;">Los últimos 300 movimientos, desde que se publicó la v120. Una falta eliminada se puede recuperar aquí.</div>
+      <div id="cambios-faltas-lista" style="max-height:60vh;overflow:auto;"></div>
+    </div>
+  </div>
+</dialog>
+<dialog class="modal-bg" id="modal-pase-bg" style="width:min(860px, calc(100% - 40px));">
+  <div class="modal" style="max-width:860px;">
+    <div class="modal-head">
+      <h3>Pasar faltas a Ausentismo</h3>
+      <button class="modal-close" aria-label="Cerrar" onclick="document.getElementById('modal-pase-bg').close()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="small-muted" id="pase-sub" style="margin-bottom:12px;"></div>
+      <datalist id="pase-supervisores"></datalist>
+      <div id="pase-lista" style="max-height:55vh;overflow:auto;"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="document.getElementById('modal-pase-bg').close()">Cancelar</button>
+      <button class="btn btn-primary" id="btn-pase-registrar">Registrar en Ausentismo</button>
     </div>
   </div>
 </dialog>
@@ -1654,7 +1728,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
 /* ============================================================
    DATOS BASE — matriz de empleados
    ============================================================ */
-const APP_VERSION = "2026.12.22-v119";
+const APP_VERSION = "2026.12.22-v120";
 
 // Catálogo oficial de periodos de nómina (semanal), cargado desde PERIODOS_2026.xlsx
 const PERIODOS_NOMINA = [{"numero": 1, "mes": "ENERO", "anio": 2026, "inicio": "2025-12-22", "fin": "2025-12-28"}, {"numero": 2, "mes": "ENERO", "anio": 2026, "inicio": "2025-12-29", "fin": "2026-01-04"}, {"numero": 3, "mes": "ENERO", "anio": 2026, "inicio": "2026-01-05", "fin": "2026-01-11"}, {"numero": 4, "mes": "ENERO", "anio": 2026, "inicio": "2026-01-12", "fin": "2026-01-18"}, {"numero": 5, "mes": "ENERO", "anio": 2026, "inicio": "2026-01-19", "fin": "2026-01-25"}, {"numero": 6, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-01-26", "fin": "2026-02-01"}, {"numero": 7, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-02-02", "fin": "2026-02-08"}, {"numero": 8, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-02-09", "fin": "2026-02-15"}, {"numero": 9, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-02-16", "fin": "2026-02-22"}, {"numero": 10, "mes": "MARZO", "anio": 2026, "inicio": "2026-02-23", "fin": "2026-03-01"}, {"numero": 11, "mes": "MARZO", "anio": 2026, "inicio": "2026-03-02", "fin": "2026-03-08"}, {"numero": 12, "mes": "MARZO", "anio": 2026, "inicio": "2026-03-09", "fin": "2026-03-15"}, {"numero": 13, "mes": "MARZO", "anio": 2026, "inicio": "2026-03-16", "fin": "2026-03-22"}, {"numero": 14, "mes": "ABRIL", "anio": 2026, "inicio": "2026-03-23", "fin": "2026-03-29"}, {"numero": 15, "mes": "ABRIL", "anio": 2026, "inicio": "2026-03-30", "fin": "2026-04-05"}, {"numero": 16, "mes": "ABRIL", "anio": 2026, "inicio": "2026-04-06", "fin": "2026-04-12"}, {"numero": 17, "mes": "ABRIL", "anio": 2026, "inicio": "2026-04-13", "fin": "2026-04-19"}, {"numero": 18, "mes": "ABRIL", "anio": 2026, "inicio": "2026-04-20", "fin": "2026-04-26"}, {"numero": 19, "mes": "MAYO", "anio": 2026, "inicio": "2026-04-27", "fin": "2026-05-03"}, {"numero": 20, "mes": "MAYO", "anio": 2026, "inicio": "2026-05-04", "fin": "2026-05-10"}, {"numero": 21, "mes": "MAYO", "anio": 2026, "inicio": "2026-05-11", "fin": "2026-05-17"}, {"numero": 22, "mes": "MAYO", "anio": 2026, "inicio": "2026-05-18", "fin": "2026-05-24"}, {"numero": 23, "mes": "JUNIO", "anio": 2026, "inicio": "2026-05-25", "fin": "2026-05-31"}, {"numero": 24, "mes": "JUNIO", "anio": 2026, "inicio": "2026-06-01", "fin": "2026-06-07"}, {"numero": 25, "mes": "JUNIO", "anio": 2026, "inicio": "2026-06-08", "fin": "2026-06-14"}, {"numero": 26, "mes": "JUNIO", "anio": 2026, "inicio": "2026-06-15", "fin": "2026-06-21"}, {"numero": 27, "mes": "JULIO", "anio": 2026, "inicio": "2026-06-22", "fin": "2026-06-28"}, {"numero": 28, "mes": "JULIO", "anio": 2026, "inicio": "2026-06-29", "fin": "2026-07-05"}, {"numero": 29, "mes": "JULIO", "anio": 2026, "inicio": "2026-07-06", "fin": "2026-07-12"}, {"numero": 30, "mes": "JULIO", "anio": 2026, "inicio": "2026-07-13", "fin": "2026-07-19"}, {"numero": 31, "mes": "JULIO", "anio": 2026, "inicio": "2026-07-20", "fin": "2026-07-26"}, {"numero": 32, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-07-27", "fin": "2026-08-02"}, {"numero": 33, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-08-03", "fin": "2026-08-09"}, {"numero": 34, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-08-10", "fin": "2026-08-16"}, {"numero": 35, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-08-17", "fin": "2026-08-23"}, {"numero": 36, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-08-24", "fin": "2026-08-30"}, {"numero": 37, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-08-31", "fin": "2026-09-06"}, {"numero": 38, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-09-07", "fin": "2026-09-13"}, {"numero": 39, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-09-14", "fin": "2026-09-20"}, {"numero": 40, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-09-21", "fin": "2026-09-27"}, {"numero": 41, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-09-28", "fin": "2026-10-04"}, {"numero": 42, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-10-05", "fin": "2026-10-11"}, {"numero": 43, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-10-12", "fin": "2026-10-18"}, {"numero": 44, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-10-19", "fin": "2026-10-25"}, {"numero": 45, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-10-26", "fin": "2026-11-01"}, {"numero": 46, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-11-02", "fin": "2026-11-08"}, {"numero": 47, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-11-09", "fin": "2026-11-15"}, {"numero": 48, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-11-16", "fin": "2026-11-22"}, {"numero": 49, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-11-23", "fin": "2026-11-29"}, {"numero": 50, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-11-30", "fin": "2026-12-06"}, {"numero": 51, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-12-07", "fin": "2026-12-13"}, {"numero": 52, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-12-14", "fin": "2026-12-20"}, {"numero": 1, "mes": "ENERO", "anio": 2027, "inicio": "2026-12-21", "fin": "2026-12-27"}, {"numero": 2, "mes": "ENERO", "anio": 2027, "inicio": "2026-12-28", "fin": "2027-01-03"}]
@@ -2091,8 +2165,39 @@ function primerModulo(){
   return b ? b.dataset.view : null;
 }
 function aplicarModulos(){
-  document.querySelectorAll('.navbtn').forEach(b=> b.classList.toggle('hidden', !moduloPermitido(b.dataset.view)));
+  const botones = [...document.querySelectorAll('.navbtn')];
+  botones.forEach(b=> b.classList.toggle('hidden', !moduloPermitido(b.dataset.view)));
+  // Celular: cuatro a la vista (los de uso diario primero) y el resto en "Más"
+  const visibles = botones.filter(b=> !b.classList.contains('hidden') && b.style.display !== 'none' && !(MODO_LECTURA && b.classList.contains('solo-edicion')));
+  const diarios = ['dashboard','registro','historial','empleados'].map(v=> visibles.find(b=> b.dataset.view === v)).filter(Boolean);
+  const fijos = [...new Set([...diarios, ...visibles])].slice(0, 4);
+  botones.forEach(b=> b.classList.toggle('en-mas', !fijos.includes(b)));
+  document.getElementById('nav-mas').classList.toggle('hidden', visibles.length <= fijos.length);
 }
+function abrirMas(si){
+  document.querySelector('.sidebar').classList.toggle('abierto', si);
+  document.getElementById('nav-mas').setAttribute('aria-expanded', si);
+}
+document.addEventListener('click', ev=> abrirMas(!!ev.target.closest('#nav-mas') && !document.querySelector('.sidebar').classList.contains('abierto')));
+window.addEventListener('blur', ()=> abrirMas(false)); // tocar dentro de un módulo (iframe) no manda el clic a esta página
+
+// Celular: los filtros se guardan tras un botón que dice cuántos están puestos
+document.querySelectorAll('.filters, .filterbar').forEach(caja=>{
+  if(caja.children.length < 2) return;
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn btn-ghost btn-filtros'; b.setAttribute('aria-expanded', 'false');
+  b.addEventListener('click', ()=> b.setAttribute('aria-expanded', caja.classList.toggle('abierto')));
+  const buscar = caja.querySelector('.search-wrap');
+  if(buscar) buscar.after(b); else caja.prepend(b);
+});
+function rotularFiltros(){
+  document.querySelectorAll('.btn-filtros').forEach(b=>{
+    const puestos = [...b.parentElement.querySelectorAll('select')].filter(s=> s.options.length && s.value !== (s.id === 'd-periodo' ? 'mes' : ([...s.options].find(o=> o.defaultSelected) || s.options[0]).value)).length;
+    b.textContent = 'Filtros' + (puestos ? ` (${puestos} en uso)` : '');
+  });
+}
+rotularFiltros();
+['click','change'].forEach(e=> document.addEventListener(e, rotularFiltros)); // también cuando los cambia un botón rápido
 // Vistas que se llenan con la carga general; Kpis lleva su propio aviso y los módulos en iframe traen el suyo
 const VISTAS_CON_AVISO = ['dashboard', 'cumpleanos', 'registro', 'historial', 'empleados', 'supervisores'];
 const ajustarAvisoCarga = view => document.getElementById('avisoCarga').classList.toggle('hidden', !VISTAS_CON_AVISO.includes(view));
@@ -2108,6 +2213,7 @@ function goTo(view){
   document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));
   document.getElementById('view-'+view).classList.remove('hidden');
   document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
+  document.getElementById('nav-mas').classList.toggle('active', !!document.querySelector('.navbtn.active.en-mas'));
   ajustarAvisoCarga(view);
   renderVista(view);
   window.scrollTo(0,0);
@@ -2122,6 +2228,7 @@ function renderVista(view){
   if(view==='kpis-semanales') cargarDeptosKpis();
   if(view==='cumpleanos') renderCumple();
   if(MARCOS[view]) abrirMarco(view);
+  if(view==='serviciomedico') marcoDe(view).contentWindow.renderFaltasEnIncapacidad?.(); // ya abierto: con las faltas de ahora
 }
 // Módulos que viven en su propia página, dentro de un iframe.
 const MARCOS = { 'revision-nomina': 'revision-nomina.html', capacitacion: 'capacitacion.html', serviciomedico: 'servicio-medico.html', reclutamiento: 'reclutamiento.html' };
@@ -2428,6 +2535,115 @@ function validarFilaPlantilla(fila, indiceFila, duplicadosEnLote){
   }};
 }
 
+// Valida y guarda una lista de faltas con las columnas de la plantilla (Excel o pase desde Revisión nómina) y muestra el resultado.
+async function registrarFilasFaltas(filas, avance){
+  const duplicadosEnLote = new Set();
+  const validas = [];
+  const errores = [];
+  filas.forEach((fila, i)=>{
+    // Salta filas totalmente vacías o la fila de ejemplo (columna Notas la delata)
+    const vacia = Object.values(fila).every(v => String(v).trim()==='');
+    if(vacia) return;
+    const esEjemplo = String(fila['Numero_Empleado']||'').trim()==='10007' && String(fila['Notas']||'').includes('Ejemplo');
+    if(esEjemplo) return;
+    const resultado = validarFilaPlantilla(fila, i+2, duplicadosEnLote); // +2: fila 1 es encabezado
+    if(resultado.ok) validas.push(resultado.registro);
+    else errores.push(resultado.error);
+  });
+
+  if(validas.length === 0){
+    mostrarResultadoPlantilla(0, errores.length, errores);
+    return;
+  }
+
+  avance(`Subiendo 0 de ${validas.length}...`);
+  let subidas = 0;
+  const fallasAlSubir = [];
+  for(const registro of validas){
+    let guardado = false;
+    let ultimoError = null;
+    try{
+      await guardarAusencia(registro); // reintenta sin duplicar
+      guardado = true;
+    }catch(err){
+      ultimoError = err;
+    }
+    if(guardado){
+      AUSENCIAS.push(registro);
+      const lista = SUPERVISORES[registro.depto] || Array(10).fill('');
+      const yaCapturado = lista.some(n => n && n.trim().toLowerCase() === registro.supervisor.toLowerCase());
+      if(!yaCapturado){
+        const idxLibre = lista.findIndex(n => !n || !n.trim());
+        if(idxLibre > -1){
+          lista[idxLibre] = registro.supervisor;
+          SUPERVISORES[registro.depto] = lista;
+        }
+      }
+      subidas++;
+      avance(`Subiendo ${subidas} de ${validas.length}...`);
+    }else{
+      const motivo = (ultimoError && ultimoError.message) ? ultimoError.message : 'error desconocido';
+      fallasAlSubir.push(`${registro.nombre} (#${registro.codigo}, ${fmtFecha(registro.fecha)}): no se pudo guardar en Google Sheets (${motivo}). Puedes volver a intentar subiendo solo esta fila.`);
+    }
+  }
+  if(subidas > 0){
+    await guardarSupervisores();
+  }
+
+  mostrarResultadoPlantilla(subidas, errores.length + fallasAlSubir.length, [...errores, ...fallasAlSubir]);
+  renderDashboard();
+  if(!document.getElementById('view-historial').classList.contains('hidden')) renderHistorial();
+}
+
+/* ---------- Pase de faltas desde Revisión nómina (lo llama el iframe) ---------- */
+function puedeRecibirFaltas(){ return !MODO_LECTURA && moduloPermitido('registro') && !!getScriptUrl(); }
+let paseFaltas = [];
+function recibirFaltasDeNomina(filas, semana){
+  if(!puedeRecibirFaltas()){ mostrarToast('Tu usuario no puede registrar faltas.', true); return; }
+  const lote = new Set(), omitidas = [];
+  paseFaltas = [];
+  filas.forEach((fila, i)=>{
+    const previo = ausenciasDe(String(fila.Numero_Empleado))[0]?.supervisor || ''; // el de su última falta
+    const r = validarFilaPlantilla({ ...fila, Supervisor: previo || 'por capturar' }, i+1, lote);
+    if(r.ok) paseFaltas.push({ ...fila, Supervisor: previo });
+    else omitidas.push(r.error.replace(/^Fila \d+: /, ''));
+  });
+  document.getElementById('pase-sub').textContent = `${semana} · ${nPl(paseFaltas.length,'falta por registrar','faltas por registrar')}${omitidas.length ? ` · ${nPl(omitidas.length,'omitida','omitidas')}` : ''}`;
+  document.getElementById('pase-supervisores').innerHTML = [...new Set(Object.values(SUPERVISORES).flat().filter(Boolean))].sort().map(s=>`<option value="${escH(s)}">`).join('');
+  document.getElementById('pase-lista').innerHTML = (paseFaltas.length ? `<table class="tabla-cambios"><thead><tr><th></th><th>Empleado</th><th>Fecha</th><th>Motivo</th><th>Supervisor</th></tr></thead><tbody>${
+    paseFaltas.map((f, i)=>{ const e = EMP_BY_CODIGO[f.Numero_Empleado];
+      return `<tr><td><input type="checkbox" checked data-pase="${i}" aria-label="Registrar la falta de ${escH(e.nombre)}"></td><td><b>${escH(e.nombre)}</b> #${escH(e.codigo)}<div class="small-muted">${escH(e.depto)}${f.Notas ? ' · ' + escH(f.Notas) : ''}</div></td>
+        <td style="white-space:nowrap;">${fmtFecha(f['Fecha_Falta (AAAA-MM-DD)'])}</td><td><span class="badge ${CLASE_MOTIVO[f.Motivo]}">${escH(f.Motivo)}</span></td>
+        <td><input type="text" list="pase-supervisores" data-sup="${escH(e.codigo)}" value="${escH(f.Supervisor)}" placeholder="Escribe el supervisor" aria-label="Supervisor de ${escH(e.nombre)}"></td></tr>`; }).join('')
+  }</tbody></table>` : '<div class="small-muted">No hay faltas nuevas por registrar.</div>')
+    + (omitidas.length ? `<div class="cc-titulo" style="margin-top:14px;font-weight:700;">No se registrarán (${omitidas.length})</div>${omitidas.map(t=>`<div class="small-muted" style="padding:3px 0;">${escH(t)}</div>`).join('')}` : '');
+  const btn = document.getElementById('btn-pase-registrar');
+  btn.disabled = !paseFaltas.length;
+  btn.textContent = 'Registrar en Ausentismo';
+  document.getElementById('modal-pase-bg').showModal();
+}
+document.getElementById('pase-lista').addEventListener('change', ev=>{
+  // el mismo empleado puede traer varios días: el supervisor se captura una vez
+  if(ev.target.dataset.sup) document.querySelectorAll(`#pase-lista [data-sup="${CSS.escape(ev.target.dataset.sup)}"]`).forEach(i=>{ i.value = ev.target.value; });
+});
+document.getElementById('btn-pase-registrar').addEventListener('click', async function(){
+  const elegidas = [...document.querySelectorAll('#pase-lista [data-pase]:checked')];
+  if(!elegidas.length){ mostrarToast('Marca al menos una falta.', true); return; }
+  const campo = c=> c.closest('tr').querySelector('[data-sup]');
+  const falta = elegidas.map(campo).find(i=> !i.value.trim());
+  if(falta){ mostrarToast('Escribe el supervisor de cada falta marcada, o desmárcala.', true); falta.focus(); return; }
+  this.disabled = true;
+  try{
+    await registrarFilasFaltas(elegidas.map(c=> ({ ...paseFaltas[c.dataset.pase], Supervisor: campo(c).value })), t=>{ this.textContent = t; });
+    document.getElementById('modal-pase-bg').close();
+  }catch(err){ mostrarToast('No se pudieron registrar las faltas: ' + err.message, true); }
+  finally{ this.disabled = false; this.textContent = 'Registrar en Ausentismo'; }
+});
+// 7. Servicio médico compara estas faltas con sus incapacidades (lo llama el iframe)
+function faltasInjustificadasParaServicioMedico(){
+  return AUSENCIAS.filter(a=> a.motivo === 'Injustificada').map(a=> ({ codigo: String(a.codigo), nombre: a.nombre, depto: a.depto, fecha: String(a.fecha).slice(0,10) }));
+}
+
 document.getElementById('btn-plantilla-subir').addEventListener('click', ()=>{
   if(MODO_LECTURA){ mostrarToast('Estás en modo de solo lectura', true); return; }
   if(!getScriptUrl()){ mostrarToast('Primero conecta la app con Google Sheets en "Conexión"', true); goTo('conexion'); return; }
@@ -2456,62 +2672,7 @@ document.getElementById('inp-plantilla-file').addEventListener('change', async f
       return;
     }
 
-    const duplicadosEnLote = new Set();
-    const validas = [];
-    const errores = [];
-    filas.forEach((fila, i)=>{
-      // Salta filas totalmente vacías o la fila de ejemplo (columna Notas la delata)
-      const vacia = Object.values(fila).every(v => String(v).trim()==='');
-      if(vacia) return;
-      const esEjemplo = String(fila['Numero_Empleado']||'').trim()==='10007' && String(fila['Notas']||'').includes('Ejemplo');
-      if(esEjemplo) return;
-      const resultado = validarFilaPlantilla(fila, i+2, duplicadosEnLote); // +2: fila 1 es encabezado
-      if(resultado.ok) validas.push(resultado.registro);
-      else errores.push(resultado.error);
-    });
-
-    if(validas.length === 0){
-      mostrarResultadoPlantilla(0, errores.length, errores);
-      return;
-    }
-
-    btn.textContent = `Subiendo 0 de ${validas.length}...`;
-    let subidas = 0;
-    const fallasAlSubir = [];
-    for(const registro of validas){
-      let guardado = false;
-      let ultimoError = null;
-      try{
-        await guardarAusencia(registro); // reintenta sin duplicar
-        guardado = true;
-      }catch(err){
-        ultimoError = err;
-      }
-      if(guardado){
-        AUSENCIAS.push(registro);
-        const lista = SUPERVISORES[registro.depto] || Array(10).fill('');
-        const yaCapturado = lista.some(n => n && n.trim().toLowerCase() === registro.supervisor.toLowerCase());
-        if(!yaCapturado){
-          const idxLibre = lista.findIndex(n => !n || !n.trim());
-          if(idxLibre > -1){
-            lista[idxLibre] = registro.supervisor;
-            SUPERVISORES[registro.depto] = lista;
-          }
-        }
-        subidas++;
-        btn.textContent = `Subiendo ${subidas} de ${validas.length}...`;
-      }else{
-        const motivo = (ultimoError && ultimoError.message) ? ultimoError.message : 'error desconocido';
-        fallasAlSubir.push(`${registro.nombre} (#${registro.codigo}, ${fmtFecha(registro.fecha)}): no se pudo guardar en Google Sheets (${motivo}). Puedes volver a intentar subiendo solo esta fila.`);
-      }
-    }
-    if(subidas > 0){
-      await guardarSupervisores();
-    }
-
-    mostrarResultadoPlantilla(subidas, errores.length + fallasAlSubir.length, [...errores, ...fallasAlSubir]);
-    renderDashboard();
-    if(!document.getElementById('view-historial').classList.contains('hidden')) renderHistorial();
+    await registrarFilasFaltas(filas, t=>{ btn.textContent = t; });
   }catch(err){
     mostrarToast('No se pudo leer el archivo. Verifica que sea el formato de la plantilla (.xlsx).', true);
   }finally{
@@ -2536,7 +2697,7 @@ function mostrarResultadoPlantilla(exitosas, conError, listaErrores){
   if(listaErrores.length === 0){
     detalle.innerHTML = '<div class="small-muted">Todos los registros se subieron sin ningún error. 👍</div>';
   } else {
-    detalle.innerHTML = `<div class="small-muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11px;margin-bottom:8px;">Detalle de filas no subidas</div>` +
+    detalle.innerHTML = `<div class="small-muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:12px;margin-bottom:8px;">Detalle de filas no subidas</div>` +
       listaErrores.map(escH).map(e=>`<div class="alert-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span>${e}</span></div>`).join('');
   }
   document.getElementById('modal-resultado-plantilla-bg').showModal();
@@ -2569,14 +2730,27 @@ function difDias(desde, hasta){ return Math.round((new Date(hasta+'T00:00:00Z') 
 function finDeMes(ym){ const [y,m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0,10); }
 function mesAnterior(ym){ const [y,m] = ym.split('-').map(Number); return m===1 ? `${y-1}-12` : `${y}-${String(m-1).padStart(2,'0')}`; }
 function etiquetaMes(ym){ const [y,m] = ym.split('-'); return `${NOMBRES_MES[parseInt(m,10)-1]} ${y}`; }
-// Días laborables (lunes=0 ... según DIAS_LABORABLES_SEMANA) entre dos fechas, ambas incluidas.
+// Días laborables (lunes=0 ... según DIAS_LABORABLES_SEMANA) entre dos fechas, ambas incluidas. Sin recorrer día por día: se llama por cada empleado.
 function diasLaborables(desde, hasta){
-  let n = 0;
-  for(let f = desde; f <= hasta; f = sumarDias(f,1)){
-    if((new Date(f+'T00:00:00Z').getUTCDay()+6)%7 < DIAS_LABORABLES_SEMANA) n++;
-  }
+  const dias = difDias(desde, hasta) + 1;
+  if(!(dias > 0)) return 0;
+  const inicio = (new Date(desde+'T00:00:00Z').getUTCDay()+6)%7;
+  let n = Math.floor(dias/7) * DIAS_LABORABLES_SEMANA;
+  for(let i = 0; i < dias%7; i++) if((inicio+i)%7 < DIAS_LABORABLES_SEMANA) n++;
   return n;
 }
+// Plantilla de cada fecha: suma de los días laborables que cada empleado estuvo dado de alta dentro del rango (sin pasar de hoy).
+// shortcut: de un reingreso solo cuenta su última alta, porque la página no trae sus periodos anteriores; si hace falta, leer RC_Periodos en la carga.
+function diasPersona(empleados, desde, hasta){
+  const hoy = hoyISO(), tope = hasta < hoy ? hasta : hoy;
+  return empleados.reduce((suma, e)=>{
+    const baja = (e.estatus||'ALTA') === 'BAJA';
+    if(baja && !e.fechaBaja) return suma;
+    const ini = (e.fechaIngreso||'') > desde ? e.fechaIngreso : desde, fin = baja && e.fechaBaja < tope ? e.fechaBaja : tope;
+    return fin < ini ? suma : suma + diasLaborables(ini, fin);
+  }, 0);
+}
+const plantillaMedia = (diasP, dias)=> dias > 0 ? Math.round(diasP/dias) : 0;
 
 function poblarFiltrosDashboard(){
   const conservar = (sel, html)=>{ const v = sel.value; sel.innerHTML = html; if([...sel.options].some(o=>o.value===v)) sel.value = v; };
@@ -2696,6 +2870,107 @@ function iniHTML(nombre){
 }
 const CLASE_MOTIVO = { Injustificada: 'badge-bad', Disciplina: 'badge-warn', Justificada: 'badge-ok' };
 
+/* ---------- Alertas y cartas compromiso ---------- */
+const esActivo = cod=> (EMP_BY_CODIGO[cod]?.estatus || 'ALTA') !== 'BAJA';
+// Quién debe firmar carta: activo con 2 o más injustificadas en la misma semana (lunes a domingo). Una pasada por todas las faltas.
+function requierenCarta(){
+  const emp = {};
+  AUSENCIAS.forEach(a=>{
+    if(!a.fecha || !esActivo(a.codigo)) return;
+    const e = emp[a.codigo] ??= { codigo: a.codigo, firmo: false, semanas: {} };
+    if(a.carta) e.firmo = true;
+    if(a.motivo === 'Injustificada') (e.semanas[lunesDeLaSemana(a.fecha)] ??= []).push(a);
+  });
+  return Object.values(emp).map(e=> ({ ...e, semanas: Object.values(e.semanas).filter(f=> f.length >= 2) })).filter(e=> e.semanas.length);
+}
+// Cartas de un periodo: se cuentan personas (no faltas) cuya semana con 2 o más injustificadas toca esa lista de faltas.
+function cartasDe(lista){
+  const dentro = new Set(lista);
+  const personas = requierenCarta().filter(e=> e.semanas.some(f=> f.some(a=> dentro.has(a))));
+  const firmadas = personas.filter(e=> e.firmo).length;
+  return { total: personas.length, firmadas, pendientes: personas.length - firmadas };
+}
+// Estado de la carta en cada falta: 'firmada', 'pendiente' (la persona debe firmar por esa semana) o 'no' (no la requiere)
+function estadoCarta(){
+  const pendientes = new Set(requierenCarta().filter(e=> !e.firmo).flatMap(e=> e.semanas.flat()));
+  return a=> a.carta ? 'firmada' : pendientes.has(a) ? 'pendiente' : 'no';
+}
+function unMesDespues(iso){
+  const [y, m, d] = iso.split('-').map(Number);
+  const fin = finDeMes(m === 12 ? `${y+1}-01` : `${y}-${String(m+1).padStart(2,'0')}`);
+  return fin.slice(0,8) + String(Math.min(d, Number(fin.slice(8)))).padStart(2,'0');
+}
+// LFT art. 47 fr. X: más de tres injustificadas dentro de 30 días. Devuelve el grupo más reciente que lo cumple, o null.
+function masDeTresEn30Dias(codigo){
+  const hoy = hoyISO();
+  const f = [...new Set(ausenciasDe(codigo).filter(a=> a.motivo === 'Injustificada' && a.fecha && a.fecha <= hoy).map(a=> a.fecha))]; // de la más reciente a la más antigua
+  const i = f.findIndex((x, k)=> f[k+3] && difDias(f[k+3], x) <= 29);
+  if(i < 0) return null;
+  const fechas = f.slice(i).filter(x=> difDias(x, f[i]) <= 29);
+  return { cantidad: fechas.length, primera: fechas.at(-1), ultima: f[i], limite: unMesDespues(f[i]) };
+}
+const alertaHTML = (cod, texto, botones, clase = '')=> `<div class="alert-item ${clase}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+    <span><b>${escH(EMP_BY_CODIGO[cod]?.nombre || ausenciasDe(cod)[0]?.nombre || '')}</b> — #${escH(cod)} · ${texto}</span>
+    <div class="acc no-print">${botones}<button type="button" class="go" onclick="verEnHistorial({buscar:'${jsArg(cod)}', supervisor:''})">Ver faltas</button></div>
+  </div>`;
+function pintarAlertas(id, items, vacio){
+  const el = document.getElementById(id);
+  el.classList.remove('todas');
+  el.innerHTML = !items.length ? `<div class="small-muted">${vacio}</div>`
+    : items.join('') + (items.length > 3 ? `<button type="button" class="btn btn-ghost btn-sm ver-todas no-print" data-total="${items.length}">Ver todas (${items.length})</button>` : '');
+}
+document.querySelector('.alertas').addEventListener('click', ev=>{
+  const b = ev.target.closest('.ver-todas');
+  if(b) b.textContent = b.parentElement.classList.toggle('todas') ? 'Ver menos' : `Ver todas (${b.dataset.total})`;
+});
+
+// Carta compromiso FESR-35 lista para imprimir. No lleva firma ni nombre fijo: esta página es pública;
+// el nombre de quien firma se escribe una vez y se queda en el navegador.
+function imprimirCarta(codigo){
+  const nombre = EMP_BY_CODIGO[codigo]?.nombre || ausenciasDe(codigo)[0]?.nombre || '';
+  const w = window.open('', '_blank');
+  if(!w){ mostrarToast('El navegador bloqueó la ventana de la carta. Permite ventanas emergentes en este sitio.', true); return; }
+  const logo = getComputedStyle(document.querySelector('.logo-mmx')).backgroundImage.slice(5, -2);
+  let firmante = '';
+  try{ firmante = localStorage.getItem('mmx_carta_firmante') || ''; }catch(e){}
+  w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Carta compromiso ${escH(codigo)}</title><style>
+    @page{size:letter;margin:12mm 18mm;}
+    *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    body{font-family:'Century Gothic','CenturyGothic','Segoe UI',Arial,sans-serif;font-size:11.5pt;line-height:1.4;color:#000;max-width:178mm;margin:0 auto;padding:8px;}
+    .barra{display:flex;gap:12px;align-items:center;background:#E7EDF3;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:10pt;}
+    .barra button{margin-left:auto;background:#1A3A5C;color:#fff;border:0;border-radius:8px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;}
+    .logo{display:block;height:19mm;margin:0 auto 1mm;}
+    .franja{height:4.5mm;background:#29ABE2;} .clave{text-align:right;font-size:9.5pt;margin:1mm 3mm 0 0;}
+    h1{font-size:16pt;text-align:center;margin:1mm 0 5mm;line-height:1.25;}
+    .linea{border-bottom:1.5px solid #000;padding:0 3mm;} .fecha{display:flex;justify-content:flex-end;gap:4mm;margin-bottom:6mm;}
+    .para{display:flex;gap:3mm;margin-bottom:6mm;} .para .linea{flex:1;}
+    p{text-align:justify;margin:0 0 4mm;} p.sangria{text-indent:9mm;} .motivo{margin-top:9mm;} .renglon{border-bottom:1.5px solid #000;height:7.6mm;}
+    .firmas{display:grid;grid-template-columns:1fr 1fr;gap:16mm;margin-top:18mm;text-align:center;font-size:10.5pt;} .firmas>div{border-top:1.5px solid #000;padding-top:1mm;}
+    .firmas input{width:100%;border:0;text-align:center;font:inherit;background:#FBF1DD;} .pie{text-align:center;font-size:10pt;margin:6mm 0 1mm;}
+    .divisiones{display:grid;grid-template-columns:repeat(4,1fr);color:#fff;font-size:8.5pt;font-weight:700;text-align:center;border-radius:0 3mm 3mm 0;overflow:hidden;}
+    .divisiones span{padding:.6mm;}
+    @media print{.barra{display:none;} body{padding:0;} .firmas input{background:none;} .firmas input::placeholder{color:transparent;}}
+  </style></head><body>
+    <div class="barra"><span>Escribe abajo el nombre de quien firma por Recursos Humanos e imprime. Cuando el colaborador la firme, márcala en <b>Historial → Editar → Carta compromiso</b>.</span>
+      <button type="button" onclick="try{localStorage.setItem('mmx_carta_firmante', document.getElementById('firmante').value.trim())}catch(e){} print()">Imprimir</button></div>
+    <img class="logo" src="${logo}" alt="Metelmex"><div class="franja"></div>
+    <div class="clave">FESR-35 Rev.00 18/Nov/2022</div>
+    <h1>CARTA COMPROMISO<br>POR AUSENTISMO</h1>
+    <div class="fecha">En Frontera Coahuila, a <span class="linea">${new Date().toLocaleDateString('es-MX', {day:'numeric', month:'long', year:'numeric'})}</span></div>
+    <div class="para">Sr./Sra. <span class="linea">${escH(nombre)}</span></div>
+    <p class="sangria">La presente carta es para informarle que hemos sido notificados acerca de sus faltas injustificadas y queremos recordarle que al firmar nuestro contrato usted se comprometió a cumplir con el horario de trabajo como lo estipula el reglamento de la empresa, como recordará las faltas injustificadas son descontadas de su salario.</p>
+    <p>Confiamos en que esta situación no se repetirá, y que en el futuro nos notificará con anticipación cuando tenga la necesidad de ausentarse del trabajo por motivos sumamente importantes.</p>
+    <div class="motivo">Motivo de su ausentismo:</div>${'<div class="renglon"></div>'.repeat(9)}
+    <div class="firmas"><div><input id="firmante" aria-label="Nombre de quien firma por Recursos Humanos" placeholder="Nombre de quien firma" value="${escH(firmante)}">Subdirector de Recursos Humanos</div>
+      <div>${escH(nombre)}<br>Firma del Colaborador</div></div>
+    <div class="pie">Grupo Metelmex S.A. de C.V.<br>www.metelmex.com | Lada sin costo 800.713.2717</div>
+    <div class="divisiones"><span style="background:#27498B;">Rejilla</span><span style="background:#A7ADB3;">Galvanizado</span><span style="background:#3B5678;">Estructura</span><span style="background:#4F8796;">Rail</span></div>
+  </body></html>`);
+  w.document.close();
+  w.focus();
+}
+
 let dashCache = null;
 function renderDashboard(){
   poblarFiltrosDashboard();
@@ -2711,17 +2986,17 @@ function renderDashboard(){
   const LISTA = BASE.filter(a=> enRango(a, rango));
   const PREV = rango.prev ? BASE.filter(a=> enRango(a, rango.prev)) : null;
 
-  // Plantilla de referencia para el % de ausentismo: activos de hoy en la planta;
+  // Plantilla para el % de ausentismo: quienes estaban dados de alta en cada fecha del rango;
   // con supervisor es aproximado (empleados distintos que alguna vez faltaron con él).
   const activosPlanta = EMPLEADOS.filter(e=> (e.estatus||'ALTA')==='ALTA' && (!planta || normTxt(e.depto)===planta)).length;
-  const plantilla = sup ? new Set(BASE.map(a=>a.codigo)).size : activosPlanta;
-  const pctDe = (lista, r)=>{ const dias = diasLaborables(r.desde, r.hasta < hoy ? r.hasta : hoy);
-    return plantilla*dias>0 ? Math.round(lista.length/(plantilla*dias)*1000)/10 : 0; };
+  const personal = sup ? [...new Set(BASE.map(a=>a.codigo))].map(c=> EMP_BY_CODIGO[c] || {}) : EMPLEADOS.filter(e=> !planta || normTxt(e.depto)===planta);
+  const pctDe = (lista, r)=> pct1(lista.length, diasPersona(personal, r.desde, r.hasta));
   const diasRango = diasLaborables(rango.desde, rango.hasta < hoy ? rango.hasta : hoy);
+  const plantilla = plantillaMedia(diasPersona(personal, rango.desde, rango.hasta), diasRango);
 
   const total = LISTA.length;
   const codigosUnicos = [...new Set(LISTA.map(a=>a.codigo))];
-  const conCarta = LISTA.filter(a=>a.carta).length;
+  const cartas = cartasDe(LISTA);
   const pctAus = pctDe(LISTA, rango);
   const filtrosTxt = [planta && `Planta: ${planta}`, sup && `Supervisor: ${sup}`].filter(Boolean).join(' · ');
   document.getElementById('dash-pagesub').textContent = `${rango.etiqueta} · ${total} falta(s) · ${pctAus}% de ausentismo${filtrosTxt ? ' · '+filtrosTxt : ''}`;
@@ -2742,16 +3017,15 @@ function renderDashboard(){
   const deBaja = codigosUnicos.filter(c=> EMP_BY_CODIGO[c] && EMP_BY_CODIGO[c].estatus==='BAJA').length;
   document.getElementById('kpi-empleados-sub').textContent = `de ${activosPlanta} activos hoy` + (deBaja ? ` (${deBaja} ya dados de baja)` : '');
   document.getElementById('kpi-pct').textContent = pctAus + '%';
-  document.getElementById('kpi-pct-sub').textContent = `${total} faltas / (${plantilla} empleados${sup?' aprox.':''} × ${diasRango} días lab.)`;
-  const pct = total ? Math.round((conCarta/total)*100) : 0;
-  document.getElementById('kpi-carta-si').textContent = pct + '%';
-  document.getElementById('kpi-carta-si-sub').textContent = `${conCarta} de ${total} registros`;
-  document.getElementById('kpi-carta-no').textContent = total - conCarta;
-  const prevStats = PREV && { total: PREV.length, empleados: new Set(PREV.map(a=>a.codigo)).size, pct: pctDe(PREV, rango.prev), sinCarta: PREV.filter(a=>!a.carta).length };
+  document.getElementById('kpi-pct-sub').textContent = `${total} faltas / (${plantilla} empleados en promedio${sup?', aprox.':''} × ${diasRango} días lab.)`;
+  document.getElementById('kpi-carta-si').textContent = cartas.total ? Math.round(cartas.firmadas/cartas.total*100) + '%' : '—';
+  document.getElementById('kpi-carta-si-sub').textContent = cartas.total ? `${cartas.firmadas} de ${nPl(cartas.total,'persona que la requiere','personas que la requieren')}` : 'Nadie la requiere en este periodo';
+  document.getElementById('kpi-carta-no').textContent = cartas.pendientes;
+  const prevStats = PREV && { total: PREV.length, empleados: new Set(PREV.map(a=>a.codigo)).size, pct: pctDe(PREV, rango.prev), sinCarta: cartasDe(PREV).pendientes };
   document.getElementById('kpi-total-delta').innerHTML = deltaHTML(total, prevStats && prevStats.total);
   document.getElementById('kpi-empleados-delta').innerHTML = deltaHTML(codigosUnicos.length, prevStats && prevStats.empleados);
   document.getElementById('kpi-pct-delta').innerHTML = deltaHTML(pctAus, prevStats && prevStats.pct, true);
-  document.getElementById('kpi-carta-no-delta').innerHTML = deltaHTML(total - conCarta, prevStats && prevStats.sinCarta);
+  document.getElementById('kpi-carta-no-delta').innerHTML = deltaHTML(cartas.pendientes, prevStats && prevStats.sinCarta);
 
   const sinDatos = '<div class="small-muted">No hay ausencias con estos filtros.</div>';
   const contar = clave=>{ const m = {}; LISTA.forEach(a=>{ const k = clave(a); m[k] = (m[k]||0)+1; }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); };
@@ -2783,92 +3057,57 @@ function renderDashboard(){
   document.getElementById('dia-bars').innerHTML = total===0 ? sinDatos
     : DIAS_SEMANA.map((d,i)=> (i < DIAS_LABORABLES_SEMANA || porDia[i]) ? barraHTML(`${d} <span style="font-weight:400;color:var(--ink-500);">(${total ? Math.round(porDia[i]/total*100) : 0}%)</span>`, porDia[i], maxDia, porDia[i]===maxDia ? 'var(--bad)' : 'var(--gold-500)') : '').join('');
 
-  // alertas: 2 o más faltas INJUSTIFICADAS en la MISMA semana (todo el historial, respetando planta/supervisor)
-  const codigosBase = [...new Set(BASE.map(a=>a.codigo))];
-  const verEmp = cod=> `<span class="go no-print" onclick="verEnHistorial({buscar:'${jsArg(cod)}', supervisor:''})">Ver</span>`;
-  const alertEl = document.getElementById('alert-list');
-  const pendientes = [];
-  codigosBase.forEach(cod=>{
-    const empDeAlerta = EMP_BY_CODIGO[cod];
-    if(empDeAlerta && (empDeAlerta.estatus||'ALTA') === 'BAJA') return; // ya no está activo, no genera alerta
-    const todasSusFaltas = ausenciasDe(cod);
-    if(todasSusFaltas.some(a=>a.carta)) return; // ya tiene carta compromiso firmada en alguna de sus faltas, no genera alerta
-    const hist = todasSusFaltas.filter(a=>a.motivo === 'Injustificada'); // más reciente primero
-    const porSemana = {};
-    hist.forEach(a=>{
-      const key = lunesDeLaSemana(a.fecha);
-      if(!porSemana[key]) porSemana[key] = [];
-      porSemana[key].push(a);
-    });
-    Object.values(porSemana).forEach(faltas=>{
-      if(faltas.length >= 2){
-        const masReciente = faltas.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha))[0];
-        pendientes.push({ cod, cantidad: faltas.length, ultima: masReciente });
-      }
-    });
-  });
-  pendientes.sort((a,b)=> b.ultima.fecha.localeCompare(a.ultima.fecha));
+  // alertas: todo el historial de los activos, respetando planta y supervisor
+  const codigosBase = new Set(BASE.map(a=>a.codigo));
+  const activosBase = [...codigosBase].filter(esActivo);
+
+  // 1. Más de tres injustificadas en 30 días; las que ya pasaron el mes para actuar van aparte
+  const graves = activosBase.map(cod=> ({ cod, ...masDeTresEn30Dias(cod) })).filter(g=> g.cantidad);
+  const vigentes = graves.filter(g=> g.limite >= hoy).sort((a,b)=> a.limite.localeCompare(b.limite));
+  const vencidos = graves.filter(g=> g.limite < hoy).sort((a,b)=> b.limite.localeCompare(a.limite));
+  const grave = (g, plazo, clase)=> alertaHTML(g.cod, `${g.cantidad} injustificadas del ${fmtFecha(g.primera)} al ${fmtFecha(g.ultima)}. ${plazo} ${fmtFecha(g.limite)}`, '', clase);
+  document.getElementById('cuenta-alerta-30dias').textContent = vigentes.length;
+  pintarAlertas('alert-list-30dias', vigentes.map(g=> grave(g, '<b>Un mes para actuar:</b> hasta el', 'urge')), 'Nadie tiene más de 3 injustificadas en 30 días con plazo vigente.');
+  if(vencidos.length) document.getElementById('alert-list-30dias').insertAdjacentHTML('beforeend',
+    `<details class="alert-vencidos no-print"><summary>Con el mes ya cumplido (${vencidos.length})</summary>${vencidos.map(g=> grave(g, 'El mes terminó el', '')).join('')}</details>`);
+
+  // 2. Falta firmar carta: una entrada por persona, con su semana más reciente
+  const ultimaDe = f=> f.reduce((m, a)=> a.fecha > m ? a.fecha : m, '');
+  const pendientes = requierenCarta().filter(e=> !e.firmo && codigosBase.has(e.codigo)).map(e=>{
+    const semana = e.semanas.reduce((m, f)=> ultimaDe(f) > ultimaDe(m) ? f : m);
+    return { cod: e.codigo, cantidad: semana.length, ultima: ultimaDe(semana), otras: e.semanas.length - 1 };
+  }).sort((a,b)=> b.ultima.localeCompare(a.ultima));
   document.getElementById('cuenta-alerta-semana').textContent = pendientes.length;
+  pintarAlertas('alert-list', pendientes.map(p=> alertaHTML(p.cod,
+    `${p.cantidad} injustificadas en la misma semana (última: ${fmtFecha(p.ultima)})${p.otras ? ` y ${nPl(p.otras,'semana más','semanas más')} igual` : ''}`,
+    `<button type="button" class="go" onclick="imprimirCarta('${jsArg(p.cod)}')">Imprimir carta</button>`)), 'Nadie tiene cartas compromiso pendientes de firmar.');
 
-  if(pendientes.length===0){
-    alertEl.innerHTML = '<div class="small-muted">No hay empleados con 2 o más faltas injustificadas en la misma semana. 👍</div>';
-  } else {
-    alertEl.innerHTML = pendientes.slice(0,8).map(p=>`
-      <div class="alert-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
-        <span><b>${escH(p.ultima.nombre)}</b> — #${escH(p.ultima.codigo)} · ${p.cantidad} faltas injustificadas en la misma semana (última: ${fmtFecha(p.ultima.fecha)})</span>
-        ${verEmp(p.cod)}
-      </div>`).join('');
-    if(pendientes.length>8){
-      alertEl.innerHTML += `<div class="small-muted" style="text-align:center;padding-top:4px;">+${pendientes.length-8} pendientes más</div>`;
-    }
-  }
-
-  // alertas: empleado que YA tiene carta compromiso firmada (en cualquiera de
-  // sus faltas) y vuelve a faltar de manera INJUSTIFICADA después de esa firma
-  const alertReincidenciaEl = document.getElementById('alert-list-reincidencia');
-  const reincidencias = [];
-  codigosBase.forEach(cod=>{
-    const empDeAlerta = EMP_BY_CODIGO[cod];
-    if(empDeAlerta && (empDeAlerta.estatus||'ALTA') === 'BAJA') return; // ya no está activo, no genera alerta
-    const todasSusFaltas = ausenciasDe(cod);
-    const cartasFirmadas = todasSusFaltas.filter(a=>a.carta && a.fechaCarta).map(a=>a.fechaCarta).sort();
-    if(cartasFirmadas.length===0) return; // no tiene carta compromiso firmada, no aplica esta alerta
-    const fechaUltimaCarta = cartasFirmadas[cartasFirmadas.length-1];
-    const reincidentes = todasSusFaltas.filter(a=> a.motivo==='Injustificada' && a.fecha && a.fecha > fechaUltimaCarta);
-    if(reincidentes.length>0){
-      const masReciente = reincidentes.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha))[0];
-      reincidencias.push({ cod, cantidad: reincidentes.length, fechaUltimaCarta, ultima: masReciente });
-    }
-  });
-  reincidencias.sort((a,b)=> b.ultima.fecha.localeCompare(a.ultima.fecha));
+  // 3. Ya firmó carta (en cualquiera de sus faltas) y volvió a faltar de manera injustificada después de esa firma
+  const reincidencias = activosBase.map(cod=>{
+    const faltas = ausenciasDe(cod); // más reciente primero
+    const firma = faltas.filter(a=> a.carta && a.fechaCarta).map(a=> a.fechaCarta).sort().at(-1);
+    const despues = firma ? faltas.filter(a=> a.motivo === 'Injustificada' && a.fecha > firma) : [];
+    return { cod, cantidad: despues.length, firma, ultima: despues[0]?.fecha };
+  }).filter(r=> r.cantidad).sort((a,b)=> b.ultima.localeCompare(a.ultima));
   document.getElementById('cuenta-alerta-reincidencia').textContent = reincidencias.length;
-
-  if(reincidencias.length===0){
-    alertReincidenciaEl.innerHTML = '<div class="small-muted">No hay empleados con carta compromiso firmada que hayan vuelto a faltar de forma injustificada. 👍</div>';
-  } else {
-    alertReincidenciaEl.innerHTML = reincidencias.slice(0,8).map(p=>`
-      <div class="alert-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
-        <span><b>${escH(p.ultima.nombre)}</b> — #${escH(p.ultima.codigo)} · ${p.cantidad} falta(s) injustificada(s) después de firmar carta compromiso (firmada: ${fmtFecha(p.fechaUltimaCarta)}, última falta: ${fmtFecha(p.ultima.fecha)})</span>
-        ${verEmp(p.cod)}
-      </div>`).join('');
-    if(reincidencias.length>8){
-      alertReincidenciaEl.innerHTML += `<div class="small-muted" style="text-align:center;padding-top:4px;">+${reincidencias.length-8} pendientes más</div>`;
-    }
-  }
+  pintarAlertas('alert-list-reincidencia', reincidencias.map(r=> alertaHTML(r.cod,
+    `${nPl(r.cantidad,'injustificada','injustificadas')} después de firmar (firmó: ${fmtFecha(r.firma)}, última falta: ${fmtFecha(r.ultima)})`, '')), 'Nadie con carta firmada ha vuelto a faltar sin justificar.');
 
   // tendencia: 12 meses que terminan en el mes final del periodo (o el actual)
   const mesFin = (rango.hasta < hoy ? rango.hasta : hoy).slice(0,7);
   const meses12 = [mesFin];
   while(meses12.length<12) meses12.unshift(mesAnterior(meses12[0]));
   const valores12 = meses12.map(m=> BASE.filter(a=>(a.fecha||'').slice(0,7)===m).length);
-  document.getElementById('mes-tendencia').innerHTML = tendenciaSVG(meses12, valores12);
+  const tend = document.getElementById('mes-tendencia');
+  tend.innerHTML = tendenciaSVG(meses12, valores12);
+  tend.scrollLeft = tend.scrollWidth; // en celular se desliza de lado: que empiece en el mes más reciente
 
   // tablas por mes: los meses del periodo que tienen faltas
   const ultimosMeses = [...new Set(LISTA.map(a=>(a.fecha||'').slice(0,7)).filter(Boolean))].sort();
   const labelMes = (m)=>{ const [y,mm]=m.split('-'); return `${NOMBRES_MES[parseInt(mm)-1].slice(0,3)} ${y}`; };
-  const celdaMes = n=> `<td style="text-align:center;">${n>0 ? `<span class="count-pill ${n>=4?'warn':''}">${n}</span>` : '<span class="small-muted">0</span>'}</td>`;
+  // tono según la cantidad, contra la celda más alta de la misma tabla
+  const celdasMes = porTabla=>{ const max = Math.max(1, ...porTabla.flat());
+    return n=> `<td style="text-align:center;">${n>0 ? `<span class="calor" style="background:rgba(178,67,46,${(.08 + .42*n/max).toFixed(2)});">${n}</span>` : '<span class="small-muted">0</span>'}</td>`; };
 
   // tabla desglosada por planta/depto x mes
   const headEl = document.getElementById('mes-depto-head');
@@ -2878,8 +3117,11 @@ function renderDashboard(){
     bodyEl.innerHTML = `<tr><td class="small-muted" style="text-align:center;padding:20px;">Sin datos aún</td></tr>`;
   } else {
     headEl.innerHTML = '<th>Planta / Depto.</th>' + ultimosMeses.map(m=>`<th style="text-align:center;">${labelMes(m)}</th>`).join('') + '<th style="text-align:center;">Total</th>';
-    bodyEl.innerHTML = DEPARTAMENTOS.filter(dep=> !planta || normTxt(dep)===planta).map(dep=>{
-      const porMes = ultimosMeses.map(m=> LISTA.filter(a=>a.depto===dep && (a.fecha||'').slice(0,7)===m).length);
+    const deptosVisibles = DEPARTAMENTOS.filter(dep=> !planta || normTxt(dep)===planta);
+    const porDepto = deptosVisibles.map(dep=> ultimosMeses.map(m=> LISTA.filter(a=>a.depto===dep && (a.fecha||'').slice(0,7)===m).length));
+    const celdaMes = celdasMes(porDepto);
+    bodyEl.innerHTML = deptosVisibles.map((dep, i)=>{
+      const porMes = porDepto[i];
       const totalDep = porMes.reduce((s,n)=>s+n,0);
       return `<tr>
         <td class="name-cell"><div class="nm">${escH(dep)}</div></td>
@@ -2901,8 +3143,10 @@ function renderDashboard(){
     // incluye también motivos "viejos" que ya no están en el catálogo actual pero siguen en el historial
     const motivosPresentes = [...new Set(LISTA.map(a=>a.motivo).filter(Boolean))];
     const motivosOrdenados = [...MOTIVOS_DASH, ...motivosPresentes.filter(m=>!MOTIVOS_DASH.includes(m)).sort()];
-    bodyMotivoEl.innerHTML = motivosOrdenados.map(mot=>{
-      const porMes = ultimosMeses.map(m=> LISTA.filter(a=>a.motivo===mot && (a.fecha||'').slice(0,7)===m).length);
+    const porMotivo = motivosOrdenados.map(mot=> ultimosMeses.map(m=> LISTA.filter(a=>a.motivo===mot && (a.fecha||'').slice(0,7)===m).length));
+    const celdaMes = celdasMes(porMotivo);
+    bodyMotivoEl.innerHTML = motivosOrdenados.map((mot, i)=>{
+      const porMes = porMotivo[i];
       const totalMot = porMes.reduce((s,n)=>s+n,0);
       if(totalMot===0 && !MOTIVOS_DASH.includes(mot)) return ''; // oculta motivos viejos sin datos en el rango visible
       return `<tr>
@@ -2916,10 +3160,11 @@ function renderDashboard(){
   // top ausentes del periodo: solo empleados activos (los de BAJA no aparecen)
   const top = contar(a=>a.codigo).filter(([cod])=> (EMP_BY_CODIGO[cod]?.estatus||'ALTA') !== 'BAJA').slice(0,8);
   const topEl = document.getElementById('top-ausentes');
+  const debenCarta = new Set(pendientes.map(p=> p.cod));
   const filasTop = top.map(([cod,n])=>{
     const emp = EMP_BY_CODIGO[cod] || {nombre:'(No encontrado)', depto:'—'};
     const hist = ausenciasDe(cod);
-    return { cod, n, emp, sup: hist[0] ? hist[0].supervisor : '—', carta: hist[0] ? hist[0].carta : false };
+    return { cod, n, emp, sup: hist[0] ? hist[0].supervisor : '—', carta: hist.some(a=> a.carta) };
   });
   topEl.innerHTML = filasTop.length===0
     ? `<tr><td colspan="6" class="small-muted" style="text-align:center;padding:24px;">Sin datos con estos filtros</td></tr>`
@@ -2929,11 +3174,11 @@ function renderDashboard(){
         <td>${escH(t.emp.depto)}</td>
         <td>${escH(t.sup)}</td>
         <td><div class="barra-top"><div class="pista"><i style="width:${Math.round(t.n*100/Math.max(1, filasTop[0].n))}%;${t.n>=4?'background:var(--bad);':''}"></i></div><span class="count-pill ${t.n>=4?'warn':''}">${t.n}</span></div></td>
-        <td>${badgeCarta(t.carta)}</td>
+        <td>${badgeCarta(t.carta ? 'firmada' : debenCarta.has(t.cod) ? 'pendiente' : 'no')}</td>
       </tr>`).join('');
 
   dashCache = { periodo, planta, sup, rango, LISTA, total, empleados: codigosUnicos.length, pctAus, plantilla, diasRango,
-    conCarta, prevStats, motivoOrder, supervisorOrder, porDia, meses12, valores12, filasTop, filtrosTxt };
+    cartas, prevStats, motivoOrder, supervisorOrder, porDia, meses12, valores12, filasTop, filtrosTxt };
 }
 
 ['d-periodo','d-planta','d-supervisor','d-desde','d-hasta'].forEach(id=>
@@ -2977,9 +3222,10 @@ async function exportarDashboardExcel(){
     ['Ausencias registradas', c.total, p ? p.total : ''],
     ['Empleados con faltas', c.empleados, p ? p.empleados : ''],
     ['% Ausentismo', c.pctAus + '%', p ? p.pct + '%' : ''],
-    ['Faltas con carta compromiso', c.conCarta, ''],
-    ['Faltas sin carta compromiso', c.total - c.conCarta, p ? p.sinCarta : ''], [],
-    [`% Ausentismo = Faltas / (${c.plantilla} empleados × ${c.diasRango} días laborables) × 100` + (c.sup ? ' — con supervisor la plantilla es aproximada' : '')],
+    ['Personas que requieren carta compromiso (2 o más injustificadas en una semana)', c.cartas.total, ''],
+    ['Cartas firmadas', c.cartas.firmadas, ''],
+    ['Cartas pendientes de firmar', c.cartas.pendientes, p ? p.sinCarta : ''], [],
+    [`% Ausentismo = Faltas / (${c.plantilla} empleados en promedio × ${c.diasRango} días laborables) × 100. La plantilla es la de cada fecha del periodo` + (c.sup ? ' — con supervisor la plantilla es aproximada' : '')],
   ], [34, 40, 18]);
   hoja('Por_Motivo', [['Motivo','Faltas'], ...c.motivoOrder], [24,10]);
   hoja('Por_Supervisor', [['Supervisor','Faltas'], ...c.supervisorOrder], [34,10]);
@@ -2993,10 +3239,10 @@ async function exportarDashboardExcel(){
   mostrarToast('Excel del Dashboard descargado.');
 }
 
-function badgeCarta(carta){
-  return carta
-    ? `<span class="badge badge-ok"><span class="dot"></span>Firmada</span>`
-    : `<span class="badge badge-bad"><span class="dot"></span>Pendiente</span>`;
+function badgeCarta(estado){ // el que regresa estadoCarta()
+  return estado === 'firmada' ? `<span class="badge badge-ok"><span class="dot"></span>Firmada</span>`
+    : estado === 'pendiente' ? `<span class="badge badge-bad"><span class="dot"></span>Pendiente</span>`
+    : `<span class="badge badge-neutral">No requiere</span>`;
 }
 
 /* ============================================================
@@ -3036,6 +3282,7 @@ function obtenerAusenciasFiltradas(){
   const carta = document.getElementById('f-carta').value;
   const mes = document.getElementById('f-mes').value;
   const acumuladas = document.getElementById('f-acumuladas').value;
+  const estado = carta === 'no' && estadoCarta();
 
   return AUSENCIAS.filter(a=>{
     if(q && !(a.nombre.toLowerCase().includes(q) || a.codigo.includes(q))) return false;
@@ -3043,7 +3290,7 @@ function obtenerAusenciasFiltradas(){
     if(sup && normTxt(a.supervisor) !== sup) return false;
     if(motivo && a.motivo !== motivo) return false;
     if(carta === 'si' && !a.carta) return false;
-    if(carta === 'no' && a.carta) return false;
+    if(carta === 'no' && estado(a) !== 'pendiente') return false;
     if(mes && (a.fecha||'').slice(0,7) !== mes) return false;
     if(histRango && !(a.fecha >= histRango.desde && a.fecha <= histRango.hasta)) return false;
     if(acumuladas){
@@ -3066,9 +3313,11 @@ document.getElementById('hist-rapidos').addEventListener('click', ev=>{
   else { const r = rangoRapido(b.dataset.rapido); histRango = (histRango && histRango.desde === r.desde && histRango.hasta === r.hasta) ? null : r; }
   renderHistorial();
 });
-function renderHistorial(){
+let histVisibles = 50;
+function renderHistorial(visibles){ // los filtros la llaman con su evento y vuelven a 50; "Ver más" y los cambios mandan el número
+  histVisibles = typeof visibles === 'number' ? visibles : 50;
   poblarFiltrosHistorial();
-  let filtradas = obtenerAusenciasFiltradas();
+  const filtradas = obtenerAusenciasFiltradas();
   document.querySelectorAll('#hist-rapidos [data-rapido]').forEach(b=>{
     const k = b.dataset.rapido;
     b.classList.toggle('on', k === 'sincarta' ? document.getElementById('f-carta').value === 'no'
@@ -3079,6 +3328,9 @@ function renderHistorial(){
   document.getElementById('hist-rango').innerHTML = histRango ? ` · del ${fmtFecha(histRango.desde)} al ${fmtFecha(histRango.hasta)} <a href="#" onclick="histRango=null;renderHistorial();return false;">quitar rango</a>` : '';
   const tbody = document.getElementById('tbody-historial');
   const emptyEl = document.getElementById('historial-empty');
+  const mas = document.getElementById('hist-mas');
+  mas.classList.toggle('hidden', filtradas.length <= histVisibles);
+  mas.firstElementChild.textContent = `Se ven ${Math.min(histVisibles, filtradas.length)} de ${filtradas.length}`;
 
   if(filtradas.length===0){
     tbody.innerHTML='';
@@ -3087,7 +3339,8 @@ function renderHistorial(){
   }
   emptyEl.classList.add('hidden');
 
-  tbody.innerHTML = filtradas.map(a=>{
+  const estado = estadoCarta();
+  tbody.innerHTML = filtradas.slice(0, histVisibles).map(a=>{
     const totalEmp = ausenciasDe(a.codigo).length;
     return `
     <tr>
@@ -3102,10 +3355,10 @@ function renderHistorial(){
       <td>${escH(a.supervisor)}</td>
       <td>${fmtFecha(a.fecha)}</td>
       <td><span class="badge ${CLASE_MOTIVO[a.motivo] || 'badge-neutral'}">${escH(a.motivo)}</span></td>
-      <td>${badgeCarta(a.carta)}</td>
+      <td>${badgeCarta(estado(a))}</td>
       <td><span class="count-pill ${totalEmp>=4?'warn':''}">${totalEmp}</span></td>
       <td style="white-space:nowrap;">
-        ${MODO_LECTURA ? '<span class="small-muted" style="font-size:11px;">Solo lectura</span>' : `<button class="icon-btn" onclick="abrirEditar('${a.id}')" title="Editar registro">
+        ${MODO_LECTURA ? '<span class="small-muted" style="font-size:12px;">Solo lectura</span>' : `<button class="icon-btn" onclick="abrirEditar('${a.id}')" title="Editar registro">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         </button>
         <button class="icon-btn del" onclick="eliminarAusencia('${a.id}')" title="Eliminar registro">
@@ -3121,14 +3374,14 @@ function toggleHist(codigo, btnEl){
 }
 function abrirModal(titulo, hist){
   document.getElementById('modal-title').textContent = titulo;
-  const body = document.getElementById('modal-body');
+  const body = document.getElementById('modal-body'), estado = estadoCarta();
   body.innerHTML = `<div class="small-muted" style="margin-bottom:10px;">${hist.length} ausencia(s) acumulada(s)</div>
     <div class="hist-list">` +
     hist.map(h=>`
       <div class="hist-item">
         <span class="hd">${fmtFecha(h.fecha)}</span>
         <span class="hm">${escH(h.motivo)}${h.notas ? ' — '+escH(h.notas) : ''}</span>
-        <span class="hc">${badgeCarta(h.carta)}</span>
+        <span class="hc">${badgeCarta(estado(h))}</span>
       </div>`).join('') + `</div>`;
   document.getElementById('modal-bg').showModal();
 }
@@ -3220,17 +3473,55 @@ document.getElementById('btn-guardar-edicion').addEventListener('click', async (
   encolar({action:'update', id: editandoId, campos}); // se ve al instante; sube en segundo plano
   mostrarToast('Ausencia actualizada correctamente');
   cerrarModalEditar();
-  renderHistorial();
+  renderHistorial(histVisibles);
   renderDashboard();
 });
 
 function eliminarAusencia(id){
-  if(!confirm('¿Eliminar este registro de ausencia? Esta acción no se puede deshacer.')) return;
+  if(!confirm('¿Eliminar este registro de ausencia? Si fue un error, se puede recuperar en Historial → Cambios.')) return;
   encolar({action:'delete', id});
   mostrarToast('Registro eliminado');
-  renderHistorial();
+  renderHistorial(histVisibles);
   renderDashboard();
 }
+
+/* ---------- Cambios en las faltas: quién, cuándo y qué; una eliminada se puede recuperar ---------- */
+const CAMPOS_FALTA = { fecha:'Fecha', motivo:'Motivo', supervisor:'Supervisor', carta:'Carta firmada', fechaCarta:'Fecha de firma', notas:'Notas' };
+function detalleCambio(c){
+  const val = (k, v)=> v === '' || v == null ? '—' : k === 'carta' ? (String(v).toLowerCase() === 'true' ? 'Sí' : 'No') : /^fecha/.test(k) ? fmtFecha(v) : escH(v);
+  if(c.antes && c.despues) return Object.keys(c.despues).map(k=> `${CAMPOS_FALTA[k] || escH(k)}: ${val(k, c.antes[k])} → <b>${val(k, c.despues[k])}</b>`).join('<br>');
+  const d = c.despues || c.antes;
+  return d ? ['fecha','motivo','supervisor'].map(k=> val(k, d[k])).join(' · ') : '';
+}
+async function abrirCambiosFaltas(){
+  const dlg = document.getElementById('modal-cambios-faltas-bg'), cont = document.getElementById('cambios-faltas-lista');
+  cont.innerHTML = '<div class="small-muted">Cargando…</div>';
+  if(!dlg.open) dlg.showModal();
+  try{
+    while(procesandoPendientes) await new Promise(r=> setTimeout(r, 300)); // que alcance a anotarse lo que se acaba de borrar o editar
+    const { cambios } = await apiPost({action:'historialFaltas'});
+    const vivas = new Set(AUSENCIAS.map(a=> String(a.id))), clase = { 'Eliminó':'badge-bad', 'Editó':'badge-warn', 'Registró':'badge-ok', 'Recuperó':'badge-ok' };
+    cont.innerHTML = cambios.length ? `<table class="tabla-cambios"><thead><tr><th>Cuándo</th><th>Quién</th><th>Qué hizo</th><th>Empleado</th><th>Detalle</th><th></th></tr></thead><tbody>${
+      cambios.map(c=> `<tr><td style="white-space:nowrap;">${escH(fechaRespaldo(c.fecha))}</td><td>${escH(c.usuario)}</td><td><span class="badge ${clase[c.accion] || 'badge-neutral'}">${escH(c.accion)}</span></td>
+        <td>${escH(c.nombre)}${c.codigo ? ` #${escH(c.codigo)}` : ''}</td><td>${detalleCambio(c)}</td>
+        <td>${c.accion === 'Eliminó' && !vivas.has(c.id) && !MODO_LECTURA ? `<button type="button" class="btn btn-ghost btn-sm" data-recuperar="${escH(c.id)}">Recuperar</button>` : ''}</td></tr>`).join('')
+    }</tbody></table>` : '<div class="small-muted">Todavía no hay cambios anotados.</div>';
+  }catch(err){ cont.innerHTML = `<div class="small-muted">No se pudieron leer los cambios: ${escH(err.message)}</div>`; }
+}
+document.getElementById('cambios-faltas-lista').addEventListener('click', async ev=>{
+  const b = ev.target.closest('[data-recuperar]');
+  if(!b) return;
+  b.disabled = true; b.textContent = 'Recuperando…';
+  try{
+    const { falta } = await apiPost({action:'recuperarFalta', id: b.dataset.recuperar});
+    if(!AUSENCIAS.some(a=> String(a.id) === String(falta.id))) AUSENCIAS.push(falta);
+    ausenciasConDatosDelDirectorio();
+    mostrarToast('Falta recuperada');
+    renderHistorial(histVisibles);
+    renderDashboard();
+    await abrirCambiosFaltas();
+  }catch(err){ mostrarToast('No se recuperó: ' + err.message, true); b.disabled = false; b.textContent = 'Recuperar'; }
+});
 
 // Solo 'input' (los select también lo disparan): con 'change' el buscador redibujaba la tabla al perder el foco y el primer clic en editar/eliminar se perdía
 ['f-buscar','f-depto','f-supervisor','f-motivo','f-carta','f-mes','f-acumuladas'].forEach(id=>{
@@ -3346,9 +3637,9 @@ function renderEmpleados(){
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:6px;">
         <span class="depto-tag">${escH(e.depto)}</span>
         ${esBaja ? `<span class="depto-tag" style="background:var(--bad);color:#fff;">BAJA</span>` : ''}
-        ${MODO_LECTURA ? '' : `<button class="icon-btn" onclick='abrirEditarEmpleado("${e.codigo}")' title="Editar empleado" style="font-size:11px;color:var(--navy-700);font-weight:600;">Editar</button>`}
-        <button class="icon-btn" onclick='verTrayectoria("${e.codigo}")' title="Altas, bajas y faltas de cada periodo" style="font-size:11px;color:var(--navy-700);font-weight:600;">Trayectoria</button>
-        ${n>0 ? `<button class="icon-btn" onclick='toggleHist("${e.codigo}")' title="Ver historial de ausencias" style="font-size:11px;color:var(--navy-700);font-weight:600;">Ver historial</button>` : '<span class="small-muted" style="font-size:11px;">Sin faltas</span>'}
+        ${MODO_LECTURA ? '' : `<button class="icon-btn" onclick='abrirEditarEmpleado("${e.codigo}")' title="Editar empleado" style="font-size:12px;color:var(--navy-700);font-weight:600;">Editar</button>`}
+        <button class="icon-btn" onclick='verTrayectoria("${e.codigo}")' title="Altas, bajas y faltas de cada periodo" style="font-size:12px;color:var(--navy-700);font-weight:600;">Trayectoria</button>
+        ${n>0 ? `<button class="icon-btn" onclick='toggleHist("${e.codigo}")' title="Ver historial de ausencias" style="font-size:12px;color:var(--navy-700);font-weight:600;">Ver historial</button>` : '<span class="small-muted" style="font-size:12px;">Sin faltas</span>'}
       </div>
     </div>`;
   }).join('');
@@ -3643,7 +3934,8 @@ async function abrirRespaldos(){
     const { respaldos } = await apiPost({action:'respaldosCatalogo'});
     cont.innerHTML = respaldos.length ? `<table class="tabla-cambios"><thead><tr><th>Fecha</th><th>Quién</th><th>Motivo</th><th>Empleados</th><th></th></tr></thead><tbody>${
       respaldos.map(r=> `<tr><td>${escH(fechaRespaldo(r.fecha))}</td><td>${escH(r.usuario)}</td><td>${escH(r.motivo)}</td><td>${r.empleados}</td>
-        <td><button class="icon-btn" style="font-size:11px;color:var(--navy-700);font-weight:600;" data-restaurar="${escH(r.id)}" data-fecha="${escH(fechaRespaldo(r.fecha))}">Restaurar</button></td></tr>`).join('')
+        <td><button class="icon-btn" style="font-size:12px;color:var(--navy-700);font-weight:600;" data-restaurar="${escH(r.id)}" data-fecha="${escH(fechaRespaldo(r.fecha))}">Restaurar</button>${(r.hojas||[]).includes('Ausencias') ? `
+        <button class="icon-btn" style="font-size:12px;color:var(--navy-700);font-weight:600;" data-restaurar="${escH(r.id)}" data-faltas="si" data-fecha="${escH(fechaRespaldo(r.fecha))}">Regresar faltas</button>` : ''}</td></tr>`).join('')
     }</tbody></table>` : '<div class="small-muted">Todavía no hay respaldos. Crea el primero con "Crear respaldo ahora".</div>';
   }catch(err){
     cont.innerHTML = `<div class="small-muted">No se pudieron leer los respaldos: ${escH(err.message)}</div>`;
@@ -3662,18 +3954,19 @@ document.getElementById('btn-crear-respaldo').addEventListener('click', async fu
 document.getElementById('respaldos-lista').addEventListener('click', async e=>{
   const b = e.target.closest('[data-restaurar]');
   if(!b) return;
-  const cuando = b.dataset.fecha;
-  if(!confirm(`¿Regresar el catálogo de empleados al respaldo del ${cuando}?\n\nSe pierden los cambios hechos al catálogo después de esa fecha, también los de otros módulos (altas desde Reclutamiento, datos capturados en Capacitación). También regresan las altas, bajas y reingresos de Reclutamiento. Faltas, cursos, incapacidades, vacantes y candidatos no se tocan.\n\nAntes se hace un respaldo de cómo está ahora, por si quieres deshacerlo.`)) return;
-  if(!confirm(`Confirma otra vez: ¿restaurar el respaldo del ${cuando}?`)) return;
+  const cuando = b.dataset.fecha, soloFaltas = !!b.dataset.faltas, etiqueta = b.textContent;
+  if(!confirm(soloFaltas ? `¿Regresar todas las faltas a como estaban el ${cuando}?\n\nSe pierden las faltas registradas, editadas o eliminadas después de esa fecha, también las que capturaron otras personas. El catálogo de empleados no se toca.\n\nPara recuperar una sola falta usa mejor Historial → Cambios.\n\nAntes se hace un respaldo de cómo está ahora, por si quieres deshacerlo.`
+    : `¿Regresar el catálogo de empleados al respaldo del ${cuando}?\n\nSe pierden los cambios hechos al catálogo después de esa fecha, también los de otros módulos (altas desde Reclutamiento, datos capturados en Capacitación). También regresan las altas, bajas y reingresos de Reclutamiento. Faltas, cursos, incapacidades, vacantes y candidatos no se tocan.\n\nAntes se hace un respaldo de cómo está ahora, por si quieres deshacerlo.`)) return;
+  if(!confirm(`Confirma otra vez: ¿restaurar ${soloFaltas ? 'las faltas' : 'el catálogo'} al respaldo del ${cuando}?`)) return;
   b.disabled = true; b.textContent = 'Restaurando…';
   try{
-    const r = await apiPost({action:'restaurarRespaldoCatalogo', id: b.dataset.restaurar});
+    const r = await apiPost({action:'restaurarRespaldoCatalogo', id: b.dataset.restaurar, ...(soloFaltas && {soloFaltas})});
     if(r.sinPeriodos) alert('Este respaldo es anterior a la v116 y no incluye las altas y bajas de Reclutamiento: revísalas ahí después de restaurar.');
-    mostrarToast('Catálogo restaurado. Recargando…');
+    mostrarToast((soloFaltas ? 'Faltas restauradas' : 'Catálogo restaurado') + '. Recargando…');
     setTimeout(()=> location.reload(), 1200); // recarga todo, también los módulos que leen el catálogo
   }catch(err){
     mostrarToast('No se restauró: ' + err.message, true);
-    b.disabled = false; b.textContent = 'Restaurar';
+    b.disabled = false; b.textContent = etiqueta;
   }
 });
 
@@ -3896,7 +4189,7 @@ function mostrarResultadoCatalogo(agregados, actualizados, listaErrores, carga){
   if(listaErrores.length === 0){
     detalle.innerHTML = '<div class="small-muted">Todo se guardó sin ningún aviso. 👍</div>';
   } else {
-    detalle.innerHTML = `<div class="small-muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11px;margin-bottom:8px;">Avisos</div>` +
+    detalle.innerHTML = `<div class="small-muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:12px;margin-bottom:8px;">Avisos</div>` +
       listaErrores.slice(0,300).map(escH).map(e=>`<div class="alert-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span>${e}</span></div>`).join('') +
       (listaErrores.length>300 ? `<div class="small-muted" style="text-align:center;padding-top:8px;">+${listaErrores.length-300} avisos más (no se muestran todos por espacio).</div>` : '');
   }
@@ -4440,14 +4733,14 @@ function renderBusquedaIndividualCumple(){
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:16.5px;color:var(--navy-900);margin-bottom:12px;">${escH(e.nombre)}${esBaja?' <span style="color:var(--bad);font-weight:700;font-size:12px;">(BAJA)</span>':''}</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 18px;">
-          <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Ficha</div><div style="font-weight:600;font-size:13.5px;">${escH(e.codigo)}</div></div>
-          <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Departamento</div><div style="font-weight:600;font-size:13.5px;">${escH(e.depto||'—')}</div></div>
-          <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Puesto</div><div style="font-weight:600;font-size:13.5px;">${escH(e.puesto||'—')}</div></div>
-          <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Fecha de nacimiento</div><div style="font-weight:600;font-size:13.5px;">${fechaNacTexto}</div></div>
-          <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Edad actual</div><div style="font-weight:600;font-size:13.5px;">${edad!==null ? edad+' años' : '—'}</div></div>
-          <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Próximo cumpleaños</div><div style="font-weight:600;font-size:13.5px;">${diasProximo!==null ? (diasProximo===0?'¡Hoy!':'en '+diasProximo+' días') : '—'}</div></div>
+          <div><div class="small-muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Ficha</div><div style="font-weight:600;font-size:13.5px;">${escH(e.codigo)}</div></div>
+          <div><div class="small-muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Departamento</div><div style="font-weight:600;font-size:13.5px;">${escH(e.depto||'—')}</div></div>
+          <div><div class="small-muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Puesto</div><div style="font-weight:600;font-size:13.5px;">${escH(e.puesto||'—')}</div></div>
+          <div><div class="small-muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Fecha de nacimiento</div><div style="font-weight:600;font-size:13.5px;">${fechaNacTexto}</div></div>
+          <div><div class="small-muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Edad actual</div><div style="font-weight:600;font-size:13.5px;">${edad!==null ? edad+' años' : '—'}</div></div>
+          <div><div class="small-muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Próximo cumpleaños</div><div style="font-weight:600;font-size:13.5px;">${diasProximo!==null ? (diasProximo===0?'¡Hoy!':'en '+diasProximo+' días') : '—'}</div></div>
         </div>
-        <span style="display:inline-block;margin-top:12px;background:var(--gold-100);color:#7A5C1E;font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px;">${escH(etiquetaTipoEmpleado(e.tipoEmpleado))}</span>
+        <span style="display:inline-block;margin-top:12px;background:var(--gold-100);color:#7A5C1E;font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;">${escH(etiquetaTipoEmpleado(e.tipoEmpleado))}</span>
       </div>
     </div>`;
   }).join('') + (resultados.length===10 ? '<div class="small-muted" style="text-align:center;">Mostrando los primeros 10 resultados — afina tu búsqueda para ver menos coincidencias.</div>' : '');
@@ -4543,7 +4836,6 @@ function ksCalcular(rango){
 
   r.ausencias = AUSENCIAS.filter(a=> enRango(a.fecha));
   r.ausencias.forEach(a=> obtenerPlanta(a.depto).faltas++);
-  r.conCarta = r.ausencias.filter(a=>a.carta).length;
   r.empFaltas = new Set(r.ausencias.map(a=>a.codigo)).size;
 
   if(ksListo(ksDeptos.cap)){
@@ -4595,11 +4887,6 @@ function ksIncapacidades(){
   return (ksDeptos.sm.incapacidades||[]).map(i=>({ codigo: String(i.Codigo), planta: i.Planta || 'Sin planta', tipo: i.Incapacidad,
     inicio: isoDe(i.FechaInicio), fin: isoDe(i.FechaFin) || isoDe(i.FechaInicio) })).filter(i=> i.inicio);
 }
-// Semanas ya transcurridas dentro del rango (mínimo 1), para el % de ausentismo.
-function ksSemanas(rango){
-  const hoy = hoyISO();
-  return Math.max(1, PERIODOS_NOMINA.filter(p=> p.inicio>=rango.inicio && p.fin<=rango.fin && p.inicio<=hoy).length);
-}
 
 function renderKpisSemanales(){
   const sel = document.getElementById('f-kpis-semanales-periodo');
@@ -4617,15 +4904,16 @@ function renderKpisSemanales(){
   const activos = EMPLEADOS.filter(e=>(e.estatus||'ALTA')==='ALTA');
   const activosPlanta = {};
   activos.forEach(e=>{ const k = e.depto || 'Sin planta'; activosPlanta[k] = (activosPlanta[k]||0)+1; });
-  const diasLab = DIAS_LABORABLES_SEMANA * ksSemanas(rango);
-  const pctAus = pct1(c.ausencias.length, activos.length*diasLab);
-  const pctAusPrevio = previo ? pct1(previo.ausencias.length, activos.length*DIAS_LABORABLES_SEMANA) : null;
+  const pctRango = (faltas, r, personal = EMPLEADOS)=> pct1(faltas, diasPersona(personal, r.inicio, r.fin)); // con la plantilla de esas fechas
+  const pctAus = pctRango(c.ausencias.length, rango);
+  const pctAusPrevio = previo ? pctRango(previo.ausencias.length, PERIODOS_NOMINA[idx-1]) : null;
   document.getElementById('ks-pagesub').textContent = (periodoSel || `Todos los periodos (${fmtFecha(rango.inicio)} al ${fmtFecha(rango.fin)})`) + ` · ${nPl(activos.length,'empleado activo','empleados activos')}`;
 
   // ---- Tarjetas + B (contra el periodo anterior) ----
+  const cartas = cartasDe(c.ausencias);
   document.getElementById('ks-ausencias').textContent = c.ausencias.length;
   document.getElementById('ks-ausencias-delta').innerHTML = previo ? deltaHTML(c.ausencias.length, previo.ausencias.length) : '';
-  document.getElementById('ks-aus-sub').textContent = `${pctAus}% ausentismo · ${nPl(c.empFaltas,'empleado','empleados')} · ${c.ausencias.length ? Math.round(c.conCarta/c.ausencias.length*100) : 0}% con carta`;
+  document.getElementById('ks-aus-sub').textContent = `${pctAus}% ausentismo · ${nPl(c.empFaltas,'empleado','empleados')} · cartas firmadas: ${cartas.firmadas} de ${cartas.total}`;
 
   // Tarjeta de un módulo según su estado de carga; devuelve true si hay datos para pintar.
   const tarjeta = (clave, estado)=>{
@@ -4654,7 +4942,8 @@ function renderKpisSemanales(){
   }
 
   const listaPlantas = Object.values(c.porPlanta).sort((a,b)=> a.planta.localeCompare(b.planta));
-  const pctPlanta = p=> activosPlanta[p.planta] ? pct1(p.faltas, activosPlanta[p.planta]*diasLab) : null;
+  listaPlantas.forEach(p=>{ p.pct = activosPlanta[p.planta] ? pctRango(p.faltas, rango, EMPLEADOS.filter(e=> (e.depto || 'Sin planta') === p.planta)) : null; });
+  const pctPlanta = p=> p.pct;
 
   // ---- G: resumen escrito ----
   const masAlta = listaPlantas.filter(p=>pctPlanta(p)!==null).sort((a,b)=> pctPlanta(b)-pctPlanta(a))[0];
@@ -4674,11 +4963,11 @@ function renderKpisSemanales(){
   const fin = idx >= 0 ? idx : Math.max(0, PERIODOS_NOMINA.findLastIndex(p=> p.inicio <= hoyISO()));
   const semanas = PERIODOS_NOMINA.slice(Math.max(0, fin-11), fin+1);
   const faltasSem = semanas.map(p=> AUSENCIAS.filter(a=> a.fecha && a.fecha>=p.inicio && a.fecha<=p.fin).length);
-  const valores = faltasSem.map(n=> pct1(n, activos.length*DIAS_LABORABLES_SEMANA));
+  const valores = faltasSem.map((n,i)=> pctRango(n, semanas[i]));
   const tendencia = semanas.map((p,i)=> [etiquetaPeriodo(p), faltasSem[i], valores[i]/100]);
   const etiquetasSem = semanas.map(p=>'P'+p.numero);
   document.getElementById('ks-tendencia').innerHTML = ksBarrasSVG(etiquetasSem, valores) + ksBarrasSVG(etiquetasSem, valores, true) +
-    '<div class="small-muted" style="margin-top:6px;">% = faltas de la semana / (empleados activos de hoy × ' + DIAS_LABORABLES_SEMANA + ' días).</div>';
+    '<div class="small-muted" style="margin-top:6px;">% = faltas de la semana / (personal dado de alta esa semana × ' + DIAS_LABORABLES_SEMANA + ' días).</div>';
 
   // ---- E: días sin riesgo de trabajo por planta (al cierre del periodo) ----
   const panelRT = document.getElementById('ks-panel-rt');
@@ -4783,9 +5072,10 @@ document.getElementById('btn-exportar-kpis-periodo').addEventListener('click', a
   const plantaDe = x=> x.depto || 'Sin planta';
   const supervisorDe = a=> (a.supervisor||'').trim() || 'Sin supervisor asignado';
 
-  const activos = EMPLEADOS.filter(e=>(e.estatus||'ALTA')==='ALTA');
-  const activosPlanta = {};
-  activos.forEach(e=>{ activosPlanta[plantaDe(e)] = (activosPlanta[plantaDe(e)]||0)+1; });
+  // [plantilla promedio, % de ausentismo] con el personal que estaba de alta en esas fechas
+  const conPlantilla = (faltas, personal, r)=>{ const diasP = diasPersona(personal, r.inicio, r.fin);
+    return [plantillaMedia(diasP, diasLaborables(r.inicio, r.fin < hoy ? r.fin : hoy)), porc(faltas, diasP)]; };
+  const semanaDe = lunes=> ({ inicio: lunes, fin: sumarDias(lunes, 6) });
   // "A su cargo" es aproximado: empleados distintos que alguna vez faltaron con ese supervisor (todo el historial).
   const aCargo = {};
   AUSENCIAS.forEach(a=> (aCargo[supervisorDe(a)] ??= new Set()).add(a.codigo));
@@ -4794,7 +5084,7 @@ document.getElementById('btn-exportar-kpis-periodo').addEventListener('click', a
   const general = {}, porPlanta = {}, porSup = {};
   const sumar = (mapa, fecha, clave, campo)=>{ (mapa[lunesDeLaSemana(fecha.slice(0,10))+'||'+clave] ??= { faltas:0 })[campo]++; };
   c.ausenciasPeriodo.forEach(a=>{ sumar(general, a.fecha, '', 'faltas'); sumar(porPlanta, a.fecha, plantaDe(a), 'faltas'); sumar(porSup, a.fecha, supervisorDe(a), 'faltas'); });
-  const filas = (mapa, fila)=> Object.keys(mapa).sort().map(k=>{ const [lunes, clave] = k.split('||'); return fila(semanaTxt(lunes), clave, mapa[k]); });
+  const filas = (mapa, fila)=> Object.keys(mapa).sort().map(k=>{ const [lunes, clave] = k.split('||'); return fila(semanaTxt(lunes), clave, mapa[k], semanaDe(lunes)); });
 
   const wb = XLSX.utils.book_new();
   const hoja = (nombre, datos, anchos)=>{
@@ -4805,18 +5095,15 @@ document.getElementById('btn-exportar-kpis-periodo').addEventListener('click', a
   const dias = DIAS_LABORABLES_SEMANA;
 
   const t = c.ausenciasPeriodo.length;
-  const resumen = filas(general, (sem, _, v)=> [sem, v.faltas, activos.length, porc(v.faltas, activos.length*dias)]);
-  if(resumen.length>1){
-    const semanasTranscurridas = PERIODOS_NOMINA.filter(x=> x.inicio>=c.rango.inicio && x.fin<=c.rango.fin && x.inicio<=hoy).length;
-    resumen.push(['TOTAL de la selección', t, activos.length, porc(t, activos.length*dias*semanasTranscurridas)]);
-  }
-  const conCarta = c.ausenciasPeriodo.filter(a=>a.carta).length;
+  const resumen = filas(general, (sem, _, v, r)=> [sem, v.faltas, ...conPlantilla(v.faltas, EMPLEADOS, r)]);
+  if(resumen.length>1) resumen.push(['TOTAL de la selección', t, ...conPlantilla(t, EMPLEADOS, c.rango)]);
+  const cartas = cartasDe(c.ausenciasPeriodo);
   hoja('Resumen', [['Selección', seleccion], ['Exportado', fmtFecha(hoy)], [],
     ['Empleados con al menos una falta', new Set(c.ausenciasPeriodo.map(a=>a.codigo)).size],
-    ['Faltas con carta compromiso firmada', conCarta],
-    ['Faltas sin carta compromiso', t - conCarta],
-    ['% con carta compromiso', porc(conCarta, t)], [],
-    ['Semana','Faltas','Empleados activos','% Ausentismo'], ...resumen], [44,10,18,14]);
+    ['Personas que requieren carta compromiso', cartas.total],
+    ['Cartas firmadas', cartas.firmadas],
+    ['Cartas pendientes de firmar', cartas.pendientes], [],
+    ['Semana','Faltas','Plantilla promedio','% Ausentismo'], ...resumen], [44,10,18,14]);
 
   // Conteo simple por una clave, de mayor a menor.
   const contar = clave=>{ const m = {}; c.ausenciasPeriodo.forEach(a=>{ const k = clave(a); m[k] = (m[k]||0)+1; }); return Object.entries(m); };
@@ -4825,8 +5112,8 @@ document.getElementById('btn-exportar-kpis-periodo').addEventListener('click', a
   }
   hoja('Por_Motivo', [['Motivo','Faltas','% del total'], ...contar(a=>a.motivo||'Sin motivo').sort((a,b)=>b[1]-a[1]).map(([m,n])=> [m, n, porc(n, t)])], [22,10,12]);
 
-  hoja('Por_Planta', [['Semana','Planta','Faltas','Activos en la planta','% Ausentismo'],
-    ...filas(porPlanta, (sem, planta, v)=>{ const n = activosPlanta[planta]||0; return [sem, planta, v.faltas, n, porc(v.faltas, n*dias)]; })], [44,20,10,20,14]);
+  hoja('Por_Planta', [['Semana','Planta','Faltas','Plantilla promedio','% Ausentismo'],
+    ...filas(porPlanta, (sem, planta, v, r)=> [sem, planta, v.faltas, ...conPlantilla(v.faltas, EMPLEADOS.filter(e=> plantaDe(e)===planta), r)])], [44,20,10,20,14]);
 
   // Solo conteos por planta (sin nombres ni datos de salud), y solo de los módulos que el usuario puede ver.
   if(c.capResumen || c.smResumen || c.rcResumen){
@@ -4849,7 +5136,7 @@ document.getElementById('btn-exportar-kpis-periodo').addEventListener('click', a
   if(c.sinRT) hoja('Dias_sin_RT', [['Al ' + fmtFecha(c.smResumen.corte)], [], ['Planta','Días sin riesgo de trabajo','Último RT (inicio)'], ...c.sinRT], [20,26,18]);
 
   hoja('Por_Supervisor', [['Semana','Supervisor','Faltas','Empleados a su cargo (aprox.)','% Ausentismo (aprox.)'],
-    ...filas(porSup, (sem, sup, v)=>{ const n = aCargo[sup] ? aCargo[sup].size : 0; return [sem, sup, v.faltas, n, porc(v.faltas, n*dias)]; })], [44,32,10,26,20]);
+    ...filas(porSup, (sem, sup, v, r)=> [sem, sup, v.faltas, ...conPlantilla(v.faltas, [...(aCargo[sup]||[])].map(cod=> EMP_BY_CODIGO[cod] || {}), r)])], [44,32,10,26,20]);
 
   hoja('Ausencias', [['Numero_Empleado','Nombre','Planta','Puesto','Supervisor','Fecha_Falta','Motivo','Carta_Compromiso','Fecha_Firma_Carta','Notas'],
     ...c.ausenciasPeriodo.slice().sort((a,b)=> a.fecha.localeCompare(b.fecha)).map(a=> [a.codigo, a.nombre, a.depto, a.puesto||'', a.supervisor, a.fecha, a.motivo, a.carta?'SI':'NO', a.fechaCarta||'', a.notas||''])], [14,30,18,26,26,14,20,16,16,34]);
@@ -4857,12 +5144,13 @@ document.getElementById('btn-exportar-kpis-periodo').addEventListener('click', a
   hoja('Metodología', [
     ['Selección: ' + seleccion],
     [],
-    ['% Ausentismo = Faltas / (Empleados activos × ' + dias + ' días laborables) × 100'],
-    ['Empleados activos: plantilla activa de HOY (fecha de exportación), no la de cada semana histórica.'],
+    ['% Ausentismo = Faltas / (Plantilla promedio × ' + dias + ' días laborables por semana) × 100'],
+    ['Plantilla promedio: empleados dados de alta en cada día laborable de esas fechas, según su fecha de ingreso y de baja. En un reingreso solo cuenta la última alta.'],
+    ['Cartas compromiso: las requiere quien sigue activo y tiene 2 o más faltas injustificadas en la misma semana. Se cuentan personas, no faltas.'],
     ['Capacitación: cursos cuya fecha de impartición cae en la selección; personas = empleados distintos que asistieron; horas-hombre = suma de horas de cada asistente; % aprobación = asistentes que aprobaron / asistentes.'],
     ['Servicio médico: incapacidades = registros cuya fecha de inicio cae en la selección; días = días de incapacidad que caen dentro de la selección; activas = empleados incapacitados al cierre de la selección (o a hoy si aún no termina).'],
     ['Por_Supervisor: la app no asigna empleados a un supervisor de forma fija (se captura en cada falta), así que "empleados a su cargo" es una APROXIMACIÓN: empleados distintos que alguna vez tuvieron una falta registrada con ese supervisor.'],
-    ['TOTAL de la selección: el % de ausentismo se calcula sobre las semanas ya transcurridas a la fecha de exportación.'],
+    ['TOTAL de la selección: el % de ausentismo se calcula sobre los días ya transcurridos a la fecha de exportación.'],
     ['Tendencia_12_semanas: las 12 semanas que terminan en el periodo elegido (o en la última ya iniciada); mismo cálculo de % ausentismo por semana.'],
     ['Mapa_calor: Verde = igual o mejor que el promedio de la empresa; Ámbar = hasta 25% peor; Rojo = más de 25% peor. Horas de capacitación y días de incapacidad se comparan por empleado activo. RT: 0 Verde, 1 Ámbar, 2 o más Rojo.'],
     ['Dias_sin_RT: días desde el último riesgo de trabajo de cada planta hasta el cierre de la selección (o hoy).'],

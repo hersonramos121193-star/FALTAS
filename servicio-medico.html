@@ -23,9 +23,9 @@
 <style>
   :root{
     /* misma paleta que el resto del dashboard de RH (azul marino y dorado) */
-    --azul-1:#122E4A; --azul-2:#1A3A5C; --azul-3:#254D74; --gris:#6B7B8C;
+    --azul-1:#122E4A; --azul-2:#1A3A5C; --azul-3:#254D74; --gris:#5A6A7B;
     --bg:#F4F6F8; --card:#ffffff; --texto:#101826; --borde:#DCE3EA;
-    --ok:#2E7D4F; --warn:#B2432E; --ambar:#B8892B; --oro:#C89B3C; --oro-claro:#D9AF57; --rosa:#B5679E;
+    --ok:#2A7549; --warn:#B2432E; --ambar:#B8892B; --oro:#C89B3C; --oro-claro:#D9AF57; --rosa:#B5679E;
   }
   *{box-sizing:border-box;}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--texto);}
@@ -72,7 +72,7 @@
   tbody tr:hover{background:#f7faff;}
   .tabla-scroll{max-height:520px;overflow:auto;border:1px solid var(--borde);border-radius:8px;}
   .toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
-  .badge{padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;}
+  .badge{padding:2px 8px;border-radius:12px;font-size:12px;font-weight:700;}
   .badge.activa{background:#FBF1DD;color:#8a6420;}
   .badge.cerrada{background:#E7EDF3;color:var(--azul-2);}
   /* tipo de incapacidad (D) — mismos colores que las gráficas */
@@ -81,15 +81,15 @@
   .badge.t-enf{background:#E7EDF3;color:var(--azul-2);}
   .badge.t-mat{background:#F6E9F2;color:#7a2f63;}
   .badge.neutro{background:#F4F6F8;color:var(--gris);font-weight:600;}
-  header .kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--oro-claro);font-weight:700;}
+  header .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--oro-claro);font-weight:700;}
   header .latido svg{width:40px;height:40px;color:var(--oro-claro);display:block;}
   /* B: comparativo en tarjetas */
   .comparativo{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:18px;}
   .comp{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;}
-  .comp .et{font-size:11.5px;color:var(--gris);font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
+  .comp .et{font-size:12px;color:var(--gris);font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
   .comp .v{font-size:26px;font-weight:800;color:var(--azul-1);line-height:1.1;margin-top:4px;}
-  .comp .a{font-size:11.5px;color:var(--gris);margin-top:4px;}
-  .delta{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700;margin-top:6px;}
+  .comp .a{font-size:12px;color:var(--gris);margin-top:4px;}
+  .delta{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:700;margin-top:6px;}
   .delta.sube{background:#FBEAE6;color:#8f3322;} .delta.baja{background:#E5F3EB;color:#22603c;} .delta.igual{background:#E7EDF3;color:var(--azul-2);}
   .comp-nota{font-size:12px;color:var(--gris);margin:-6px 0 14px;}
   /* C: atención */
@@ -112,7 +112,7 @@
   .card[data-grupo].oculta{display:none;}
   /* D: iniciales */
   .ini{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#E7EDF3;color:var(--azul-2);
-    font-size:11px;font-weight:800;margin-right:8px;vertical-align:middle;}
+    font-size:12px;font-weight:800;margin-right:8px;vertical-align:middle;}
   .modal-fondo{position:fixed;inset:0;background:rgba(20,30,45,.5);display:none;align-items:center;justify-content:center;z-index:50;}
   .modal-fondo.activo{display:flex;}
   .modal{background:#fff;border-radius:10px;padding:22px;width:520px;max-width:92vw;max-height:88vh;overflow:auto;}
@@ -124,7 +124,7 @@
   .config-box{background:#fff3cd;border:1px solid #ffe08a;padding:12px 14px;border-radius:8px;font-size:13px;margin-bottom:16px;}
   .config-box input{width:340px;max-width:100%;}
   .oculto{display:none;}
-  .estado-conexion{font-size:11px;padding:3px 8px;border-radius:10px;font-weight:700;}
+  .estado-conexion{font-size:12px;padding:3px 8px;border-radius:10px;font-weight:700;}
   .estado-conexion.on{background:#e5f3ea;color:var(--ok);}
   .estado-conexion.off{background:#fdecea;color:var(--warn);}
   /* celular (dentro del dashboard de RH): nada se sale de la pantalla; las tablas se deslizan dentro de su recuadro */
@@ -133,13 +133,14 @@
     header{padding:12px 14px;} header h1{font-size:17px;}
     main{padding:12px;}
     .card{overflow-x:auto;}
-    nav button{font-size:12px;padding:10px 4px;}
+    nav{overflow-x:auto;scrollbar-width:none;} nav button{font-size:12px;padding:10px 4px;white-space:nowrap;} /* las pestañas se deslizan de lado */
     .fila-modal{grid-template-columns:1fr;}
     #buscarEmp{width:100% !important;}
+    .barra-filtros>div{min-width:0;max-width:100%;} .barra-filtros select{max-width:100%;}
   }
   .upload-zone{border:2px dashed var(--gris);border-radius:8px;padding:22px;text-align:center;font-size:13px;color:#5b6675;cursor:pointer;}
   .upload-zone:hover{border-color:var(--azul-2);}
-  footer{text-align:center;font-size:11.5px;color:#8892a0;padding:20px;}
+  footer{text-align:center;font-size:12px;color:var(--gris);padding:20px;}
 
   /* ---------- v78: mismo encabezado y pestañas que el resto del dashboard de RH ---------- */
   header{padding:18px 22px;}
@@ -194,6 +195,17 @@
     <button type="button" class="aten aten-azul" data-rapido="activas"><b id="kpiCasosActivos">0</b><span>incapacidades activas hoy</span></button>
   </div>
 
+  <div class="card" id="faltasIncap" style="margin-bottom:18px;border-left:5px solid var(--warn);" hidden>
+    <b id="faltasIncapTitulo"></b>
+    <div style="font-size:12.5px;color:#5b6675;margin:4px 0 10px;">Están registradas como injustificadas en Ausentismo, pero caen en días con incapacidad. Corrige el motivo antes de sancionar o descontar.</div>
+    <div class="tabla-scroll" style="max-height:260px;">
+      <table>
+        <thead><tr><th>Ficha</th><th>Nombre</th><th>Planta</th><th>Falta</th><th>Incapacidad</th><th></th></tr></thead>
+        <tbody id="tbodyFaltasIncap"></tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="card" style="margin-bottom:18px;">
     <div class="titulo-banda">INCAPACIDADES DEL PERIODO</div>
     <div class="barra-filtros" style="margin-bottom:10px;">
@@ -206,7 +218,7 @@
         <tbody id="tbodyIncapPeriodo"></tbody>
       </table>
     </div>
-    <div style="font-size:11.5px;color:#5b6675;margin-top:8px;">Días acumulados: suma los certificados seguidos de la misma ficha y el mismo tipo; un hueco entre fechas inicia la cuenta. La planta se toma del filtro de arriba.</div>
+    <div style="font-size:12px;color:#5b6675;margin-top:8px;">Días acumulados: suma los certificados seguidos de la misma ficha y el mismo tipo; un hueco entre fechas inicia la cuenta. La planta se toma del filtro de arriba.</div>
   </div>
 
   <div class="comp-nota">Comparando <b id="thAnioB">Año B</b> contra <b id="thAnioA">Año A</b> · casos = registros iniciales; días repartidos por mes calendario. Que suba se marca en rojo.</div>
@@ -340,7 +352,7 @@
         <tfoot id="tfootAguinaldo"></tfoot>
       </table>
     </div>
-    <div style="font-size:11.5px;color:#5b6675;margin-top:8px;">Cuenta los días de Desde (por defecto, 1 de enero) a la fecha de corte; un día cubierto por dos certificados cuenta una vez. Las casillas marcadas se recuerdan en este navegador. Estos filtros solo afectan a este apartado; los de la tabla de arriba no lo cambian.</div>
+    <div style="font-size:12px;color:#5b6675;margin-top:8px;">Cuenta los días de Desde (por defecto, 1 de enero) a la fecha de corte; un día cubierto por dos certificados cuenta una vez. Las casillas marcadas se recuerdan en este navegador. Estos filtros solo afectan a este apartado; los de la tabla de arriba no lo cambian.</div>
   </div>
 </div>
 
@@ -422,7 +434,7 @@
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
       <button class="btn peligro" onclick="confirmarModoCarga('reemplazar')">Reemplazar todo</button>
       <button class="btn secundario" onclick="confirmarModoCarga('agregar')">Agregar / actualizar existentes</button>
-      <div style="font-size:11.5px;color:#5b6675;">Incapacidades: se reconocen por <b>Folio</b>; sin folio, por código + fecha de inicio + fecha fin + tipo.</div>
+      <div style="font-size:12px;color:#5b6675;">Incapacidades: se reconocen por <b>Folio</b>; sin folio, por código + fecha de inicio + fecha fin + tipo.</div>
       <button class="btn secundario" onclick="cerrarModal('modalModoCarga')">Cancelar</button>
     </div>
   </div>
@@ -694,6 +706,7 @@ function refrescarTodaLaUI(){
   renderDashboard();
   poblarFiltroPeriodoIncap();
   renderIncapPeriodo();
+  renderFaltasEnIncapacidad();
   renderAguinaldo();
   renderTablaIncapacidades();
   renderTablaEmpleados();
@@ -1204,7 +1217,7 @@ function renderAguinaldo(){
   document.getElementById('aguiN').textContent = filas.length + (filas.length === 1 ? ' persona' : ' personas');
   document.getElementById('tbodyAguinaldo').innerHTML = filas.map(f => `
     <tr><td>${esc(f.Codigo)}</td><td>${esc(f.Nombre)}</td><td>${esc(f.Planta)}</td>${f.porTipo.map(n => `<td>${n || '—'}</td>`).join('')}<td>${f.total}</td><td><b>${f.descontar}</b></td></tr>`).join('')
-    || `<tr><td colspan="9" style="text-align:center;color:#8892a0;">${document.getElementById('aguiDesde').value > document.getElementById('aguiCorte').value ? 'La fecha Desde es posterior al corte' : 'Sin incapacidades en el rango'}</td></tr>`;
+    || `<tr><td colspan="9" style="text-align:center;color:var(--gris);">${document.getElementById('aguiDesde').value > document.getElementById('aguiCorte').value ? 'La fecha Desde es posterior al corte' : 'Sin incapacidades en el rango'}</td></tr>`;
   const suma = i => filas.reduce((s, f) => s + (i < 4 ? f.porTipo[i] : i === 4 ? f.total : f.descontar), 0);
   document.getElementById('tfootAguinaldo').innerHTML = filas.length ? `<tr><td colspan="3"><b>TOTAL</b></td>${[0,1,2,3,4,5].map(i => `<td><b>${suma(i)}</b></td>`).join('')}</tr>` : '';
 }
@@ -1221,6 +1234,21 @@ function exportarAguinaldoXlsx(){
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Aguinaldo');
   XLSX.writeFile(wb, `dias_incapacidad_aguinaldo_${corte}.xlsx`);
 }
+// Faltas injustificadas de Ausentismo que caen dentro de una incapacidad. El dashboard la vuelve a llamar cada vez que se entra al módulo.
+function renderFaltasEnIncapacidad(){
+  const dash = dashboard(), porFicha = {};
+  incapacidades.filter(r => fechaISOValida(r.FechaInicio)).forEach(r => { (porFicha[String(r.Codigo)] ??= []).push(r); });
+  const filas = (dash?.faltasInjustificadasParaServicioMedico?.() || [])
+    .map(f => ({ f, r: (porFicha[f.codigo] || []).find(r => f.fecha >= r.FechaInicio && f.fecha <= finDeIncap(r)) }))
+    .filter(x => x.r).sort((a, b) => b.f.fecha.localeCompare(a.f.fecha));
+  const ver = dash?.moduloPermitido?.('historial');
+  document.getElementById('faltasIncap').hidden = !filas.length;
+  document.getElementById('faltasIncapTitulo').textContent = filas.length === 1 ? '1 falta injustificada cae en días de incapacidad' : `${filas.length} faltas injustificadas caen en días de incapacidad`;
+  document.getElementById('tbodyFaltasIncap').innerHTML = filas.map(({ f, r }) => `
+    <tr><td>${esc(f.codigo)}</td><td>${esc(f.nombre)}</td><td>${esc(f.depto)}</td><td><b>${esc(fechaDMA(f.fecha))}</b></td>
+      <td>${esc(fechaDMA(r.FechaInicio))} al ${esc(fechaDMA(finDeIncap(r)))}</td>
+      <td>${ver ? `<button type="button" class="btn secundario chico" data-ficha="${esc(f.codigo)}">Ver en Historial</button>` : ''}</td></tr>`).join('');
+}
 function renderIncapPeriodo(){
   const [desde, hasta] = document.getElementById('filtroPeriodoIncap').value.split('|');
   const filas = desde ? casosDelPeriodo(desde, hasta, document.getElementById('filtroPlanta').value) : [];
@@ -1231,7 +1259,7 @@ function renderIncapPeriodo(){
       <td><span class="badge ${CLASE_TIPO_INCAP[r.Incapacidad] || 'neutro'}">${esc(r.Incapacidad)}</span></td>
       <td>${esc(r.Dias)}</td><td>${esc(fechaDMA(r.FechaInicio))}</td><td>${esc(fechaDMA(fin))}</td>
       <td>${esc(fechaDMA(r.FechaAlta || sumarDiasISO(fin, 1)))}</td><td><b>${acumulado}</b></td>
-    </tr>`).join('') || '<tr><td colspan="9" style="text-align:center;color:#8892a0;">Sin incapacidades en este periodo</td></tr>';
+    </tr>`).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--gris);">Sin incapacidades en este periodo</td></tr>';
 }
 
 function renderTablaIncapacidades(){
@@ -1255,7 +1283,7 @@ function renderTablaIncapacidades(){
         <button class="btn chico peligro" data-accion="eliminar" data-id="${esc(i.ID)}">✕</button>
       </td>
     </tr>`;
-  }).join('') || '<tr><td colspan="13" style="text-align:center;color:#8892a0;">Sin registros</td></tr>';
+  }).join('') || '<tr><td colspan="13" style="text-align:center;color:var(--gris);">Sin registros</td></tr>';
 }
 
 function poblarFiltrosIncapacidades(){
@@ -1386,7 +1414,7 @@ function renderTablaEmpleados(){
       <td>${esc(e.Codigo)}</td><td>${esc(e.Nombre)}</td><td>${esc(e.Puesto)}</td><td>${esc(e.Planta)}</td>
       <td>${esc(e.NSS)}</td><td>${esc(e.Telefono)}</td><td>${esc(e.FechaIngreso)}</td>
       <td><span class="badge ${e.Estatus==='Activo'?'activa':'cerrada'}">${esc(e.Estatus)}</span></td>
-    </tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:#8892a0;">Sin registros</td></tr>';
+    </tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--gris);">Sin registros</td></tr>';
 }
 
 // Lo único que Servicio Médico guarda de cada empleado (SM_Empleados); lo demás es del catálogo de RH.
@@ -1595,6 +1623,10 @@ window.addEventListener('DOMContentLoaded', () => {
     const b = ev.target.closest('button[data-accion]');
     if(!b) return;
     if(b.dataset.accion==='editar') editarIncapacidad(b.dataset.id); else eliminarIncapacidad(b.dataset.id);
+  });
+  document.getElementById('tbodyFaltasIncap').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-ficha]');
+    if(b) dashboard().verEnHistorial({ buscar: b.dataset.ficha, supervisor: '' });
   });
   document.querySelector('.atencion').addEventListener('click', ev => {
     const b = ev.target.closest('[data-rapido]');
