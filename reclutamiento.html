@@ -1747,6 +1747,8 @@ const CAMPOS_PERIODO = ['fechaAlta','fechaBaja','planta','puesto','tipoEmpleado'
 const CAMPOS_REVISADO = ['fechaAlta','fechaBaja','clasificacion','motivo','causa','comentarios'];
 let LECTURA_OK = false;
 let ORIGINALES = new Map(); // ficha → periodos tal como están en el Sheet
+let VERSIONES = new Map(); // ficha → marca de esos periodos; el servidor no guarda si ya cambiaron (rcVersion_)
+const versionDe = ps => ps.map(p => p.actualizado || '').join('|');
 let EMPLEADOS_RC = [];      // catálogo completo, también quien no aparece en Rotación (para registrar reingresos)
 let OCULTOS = new Map();    // ficha → periodos con baja anterior a ROTACION_DESDE
 let HUELLAS = { personas: {} }; // última versión guardada de cada registro
@@ -1779,7 +1781,7 @@ function estadoDesdeServidor(d){
     if(!porFicha.has(k)) porFicha.set(k, []);
     porFicha.get(k).push(p);
   });
-  ORIGINALES = new Map(); OCULTOS = new Map();
+  ORIGINALES = new Map(); OCULTOS = new Map(); VERSIONES = new Map();
   const cat = [], seg = [];
   (d.empleados||[]).forEach(e => {
     const k = claveFicha(e.codigo);
@@ -1789,6 +1791,7 @@ function estadoDesdeServidor(d){
       ps = [{fechaAlta: e.fechaAlta||'', fechaBaja: baja, planta: e.area, puesto: e.puesto, tipoEmpleado: e.tipoEmpleado, origen:'inventario', porConfirmar: baja ? 'SI' : ''}];
     }
     ORIGINALES.set(k, ps);
+    VERSIONES.set(k, versionDe(ps));
     // sin baja solo el periodo vigente; un ingreso anterior sin fecha de baja se guarda pero no se muestra
     const visibles = ps.filter((p, i) => p.fechaBaja ? p.fechaBaja >= ROTACION_DESDE : i === ps.length - 1);
     OCULTOS.set(k, ps.filter(p => visibles.indexOf(p) === -1));
@@ -1977,7 +1980,7 @@ async function guardarCambios(){
   const personas = personasDesdeEstado();
   const cambiadas = [];
   personas.forEach((p, k) => { if(HUELLAS.personas[k] !== actual.personas[k]) cambiadas.push(p); });
-  if(cambiadas.length) tareas.push({ tipo:'personas', cuerpo: { rcAccion:'guardarPeriodos', empleados: cambiadas } });
+  if(cambiadas.length) tareas.push({ tipo:'personas', cuerpo: { rcAccion:'guardarPeriodos', empleados: cambiadas.map(p => ({ ...p, version: VERSIONES.get(claveFicha(p.codigo)) || '' })) } });
   if(!tareas.length) return;
 
   guardando = true;
@@ -1993,6 +1996,7 @@ async function guardarCambios(){
           HUELLAS.personas[k] = actual.personas[k];
           ORIGINALES.set(k, p.periodos);
         });
+        Object.entries(r.versiones || {}).forEach(([codigo, v]) => VERSIONES.set(claveFicha(codigo), v));
         (r.errores || []).forEach(x => avisos.push(x.error));
       } else {
         HUELLAS[t.tipo] = actual[t.tipo];
@@ -2124,7 +2128,7 @@ function buildFunnelData(vacantesFiltradas){
 function poblarSelectEmbudo(vacantesFiltradas){
   const sel = document.getElementById('funnelVacante'), actual = sel.value;
   sel.innerHTML = '<option value="">Todas las requisiciones filtradas</option>' + vacantesFiltradas.map(v =>
-    `<option value="${v.id}">${v.puesto} — ${v.planta} — abierta ${formatoFechaLegible(v.fechaApertura)}</option>`).join('');
+    `<option value="${v.id}">${escFD(v.puesto)} — ${escFD(v.planta)} — abierta ${formatoFechaLegible(v.fechaApertura)}</option>`).join('');
   if(vacantesFiltradas.some(v => v.id === actual)) sel.value = actual;
 }
 function buildTTFPorPlanta(vacantesFiltradas){
@@ -2248,15 +2252,15 @@ function actualizarSelectorReq(){
   document.getElementById('reqMostrando').textContent = parcial
     ? `Mostrando ${elegidas.length} de ${lista.length} requisiciones activas.` : 'Requisiciones abiertas, en proceso y cerradas.';
   document.getElementById('reqChips').innerHTML = parcial ? elegidas.map(v =>
-    `<span>${v.puesto} · ${v.planta || 'sin planta'}<button type="button" title="Quitar" onclick="quitarRequisicion('${v.id}')">✕</button></span>`).join('') : '';
+    `<span>${escFD(v.puesto)} · ${escFD(v.planta || 'sin planta')}<button type="button" title="Quitar" onclick="quitarRequisicion('${v.id}')">✕</button></span>`).join('') : '';
 }
 function quitarRequisicion(id){ REQ_OCULTAS.add(id); guardarReqOcultas(); renderResumen(); }
 function abrirPanelReq(){
   const lista = applyFilters(true).filter(esActiva);
   document.getElementById('reqBuscar').value = '';
   document.getElementById('reqLista').innerHTML = lista.length ? lista.map(v =>
-    `<label data-texto="${(v.puesto + ' ' + (v.planta || '')).toLowerCase().replace(/"/g, '')}"><input type="checkbox" value="${v.id}" ${REQ_OCULTAS.has(v.id) ? '' : 'checked'}>` +
-    `<b>${v.puesto}</b><span>${v.planta || 'Sin planta'} · abierta ${formatoFechaLegible(v.fechaApertura)}</span></label>`).join('')
+    `<label data-texto="${escFD((v.puesto + ' ' + (v.planta || '')).toLowerCase())}"><input type="checkbox" value="${v.id}" ${REQ_OCULTAS.has(v.id) ? '' : 'checked'}>` +
+    `<b>${escFD(v.puesto)}</b><span>${escFD(v.planta || 'Sin planta')} · abierta ${formatoFechaLegible(v.fechaApertura)}</span></label>`).join('')
     : '<div class="empty-state">No hay requisiciones activas con los filtros actuales.</div>';
   document.getElementById('reqPanel').hidden = false;
 }
@@ -2320,9 +2324,9 @@ function renderResumen(){
       const cubiertas = plazasCubiertas(v).length;
       const total = totalPlazas(v);
       return `<tr>
-        <td><strong>${v.puesto}</strong></td>
-        <td>${v.planta}</td>
-        <td>${v.solicitante}</td>
+        <td><strong>${escFD(v.puesto)}</strong></td>
+        <td>${escFD(v.planta)}</td>
+        <td>${escFD(v.solicitante)}</td>
         <td>${formatoFechaLegible(v.fechaApertura)}</td>
         <td>${dias}</td>
         <td><span class="semaforo ${sem.clase}"><span class="sq"></span>${sem.texto}</span></td>
@@ -2343,7 +2347,7 @@ function renderResumen(){
     const d = diasDesde(v.fechaApertura);
     const sem = semaforoInfo(d);
     return `<div class="alert-item ${sem.clase==='crit'?'':sem.clase}">
-      <div><div style="font-weight:600;">${v.puesto}</div><div style="color:var(--text-dim);font-size:11.5px;">${v.planta}</div></div>
+      <div><div style="font-weight:600;">${escFD(v.puesto)}</div><div style="color:var(--text-dim);font-size:11.5px;">${escFD(v.planta)}</div></div>
       <div class="days">${d} días</div>
     </div>`;
   }).join('') : `<div class="empty-state">Sin vacantes abiertas registradas.</div>`;
@@ -2481,7 +2485,7 @@ function renderAvanceRequisiciones(abiertas, cerradas){
       const a = avanceRequisicion(v);
       // "Cerrar ahora" permite cerrar con plazas sin cubrir: el 100% no debe ocultar cuántas quedaron
       return `<tr onclick="irACandidatosDeVacante('${v.id}')" title="Ver candidatos de esta requisición">
-      <td><strong>${v.puesto}</strong><div class="planta">${v.planta || 'Planta no especificada'}</div></td>
+      <td><strong>${escFD(v.puesto)}</strong><div class="planta">${escFD(v.planta || 'Planta no especificada')}</div></td>
       ${celdasPlazas(a, 'sin cubrir')}
       <td><span class="pill-etapa evaluacion">Cerrada</span></td>
       <td class="num">${a.nCand || '—'}<small>en total</small></td>
@@ -2496,9 +2500,9 @@ function renderAvanceRequisiciones(abiertas, cerradas){
   tbody.innerHTML = lista.sort((a, b) => diasDesde(b.v.fechaApertura) - diasDesde(a.v.fechaApertura)).map(({ v, a }) => {
     const etapa = a.etapasProceso.length
       ? a.etapasProceso.map(([e, n]) => `<span class="pill-etapa" style="background:${colorEtapa(e)};color:${textoEtapa(e)}">${n} en ${e}</span>`).join('')
-      : `<span class="pill-etapa evaluacion">Evaluación de candidatos</span>${v.notas ? `<div class="nota-vac">${v.notas}</div>` : ''}`;
+      : `<span class="pill-etapa evaluacion">Evaluación de candidatos</span>${v.notas ? `<div class="nota-vac">${escFD(v.notas)}</div>` : ''}`;
     return `<tr onclick="irACandidatosDeVacante('${v.id}')" title="Ver candidatos de esta requisición">
-      <td><strong>${v.puesto}</strong><div class="planta">${v.planta || 'Planta no especificada'}</div></td>
+      <td><strong>${escFD(v.puesto)}</strong><div class="planta">${escFD(v.planta || 'Planta no especificada')}</div></td>
       ${celdasPlazas(a)}
       <td>${etapa}</td>
       <td class="num">${a.nProceso || '—'}</td>
@@ -2721,7 +2725,7 @@ function populateVacanteSelect(){
   const disponibles = STATE.vacantes.filter(v => v.status === "Abierta" || v.status === "En proceso" || (cEdit && v.id === cEdit.vacanteId));
   sel.innerHTML = '<option value="">Selecciona una vacante…</option>' +
     // la fecha de apertura distingue vacantes del mismo puesto y planta
-    disponibles.map(v=>`<option value="${v.id}">${v.puesto} — ${v.planta} — abierta ${formatoFechaLegible(v.fechaApertura)}</option>`).join('');
+    disponibles.map(v=>`<option value="${v.id}">${escFD(v.puesto)} — ${escFD(v.planta)} — abierta ${formatoFechaLegible(v.fechaApertura)}</option>`).join('');
   if(actual && disponibles.some(v=>v.id===actual)) sel.value = actual;
 }
 
@@ -2780,7 +2784,7 @@ function editarCandidato(id){
   const selFuente = document.getElementById('cFuente');
   selFuente.querySelectorAll('option[data-temporal]').forEach(o=>o.remove());
   if(c.fuente && !Array.from(selFuente.options).some(o=>o.value===c.fuente)){
-    selFuente.insertAdjacentHTML('afterbegin', `<option data-temporal="1">${c.fuente}</option>`);
+    selFuente.insertAdjacentHTML('afterbegin', `<option data-temporal="1">${escFD(c.fuente)}</option>`);
   }
   selFuente.value = c.fuente || 'Referido';
   document.getElementById('cFecha').value = c.fechaPostulacion || '';
@@ -2891,12 +2895,12 @@ function renderDetalleVacanteHTML(v){
   const dias = diasDesde(v.fechaApertura);
   return `
     <div class="detalle-grid">
-      <div class="dg-item"><div class="dg-label">Solicitante</div><div class="dg-value">${v.solicitante || '—'}</div></div>
-      <div class="dg-item"><div class="dg-label">Fuente principal</div><div class="dg-value">${v.fuente || '—'}</div></div>
+      <div class="dg-item"><div class="dg-label">Solicitante</div><div class="dg-value">${escFD(v.solicitante || '—')}</div></div>
+      <div class="dg-item"><div class="dg-label">Fuente principal</div><div class="dg-value">${escFD(v.fuente || '—')}</div></div>
       <div class="dg-item"><div class="dg-label">Plazas totales</div><div class="dg-value">${totalPlazas(v)}</div></div>
       <div class="dg-item"><div class="dg-label">Candidatos registrados</div><div class="dg-value">${cands.length}</div></div>
       <div class="dg-item"><div class="dg-label">Días desde apertura</div><div class="dg-value">${dias}</div></div>
-      <div class="dg-item"><div class="dg-label">Notas</div><div class="dg-value">${v.notas || '—'}</div></div>
+      <div class="dg-item"><div class="dg-label">Notas</div><div class="dg-value">${escFD(v.notas || '—')}</div></div>
     </div>
     <div class="detalle-plazas-list">
       ${plazas.length > 0 ? '<strong>Plazas cubiertas:</strong><br>' + plazas.map(p=>{
@@ -2926,8 +2930,8 @@ function refreshCargaLists(){
       const total = totalPlazas(v);
       return `<tr>
         <td><button class="chevron-btn" id="chev_${v.id}" onclick="toggleDetalleVacante('${v.id}')">▸</button></td>
-        <td><strong>${v.puesto}</strong>${v.origenLocal?'<span class="badge-local">MANUAL</span>':''}</td>
-        <td>${v.planta}</td>
+        <td><strong>${escFD(v.puesto)}</strong>${v.origenLocal?'<span class="badge-local">MANUAL</span>':''}</td>
+        <td>${escFD(v.planta)}</td>
         <td>${formatoFechaLegible(v.fechaApertura)}</td>
         <td>${dias}</td>
         <td><span class="semaforo ${sem.clase}"><span class="sq"></span>${sem.texto}</span></td>
@@ -2968,8 +2972,8 @@ function refreshCargaLists(){
       });
       return `<tr>
         <td><button class="chevron-btn" id="chev_${v.id}" onclick="toggleDetalleVacante('${v.id}')">▸</button></td>
-        <td><strong>${v.puesto}</strong>${v.origenLocal?'<span class="badge-local">MANUAL</span>':''}</td>
-        <td>${v.planta}</td>
+        <td><strong>${escFD(v.puesto)}</strong>${v.origenLocal?'<span class="badge-local">MANUAL</span>':''}</td>
+        <td>${escFD(v.planta)}</td>
         <td>${formatoFechaLegible(v.fechaApertura)}</td>
         <td>${v.fechaCierre || '—'}</td>
         <td>${promedio !== null ? promedio + ' d (prom. ' + totalPlazas(v) + ' plaza' + (totalPlazas(v)>1?'s':'') + ')' : '—'}</td>
@@ -2997,11 +3001,11 @@ function refreshCargaLists(){
     emptyVCanc.style.display='none';
     tblVCanc.innerHTML = vacantesCanceladas.map(v=>{
       return `<tr>
-        <td><strong>${v.puesto}</strong>${v.origenLocal?'<span class="badge-local">MANUAL</span>':''}</td>
-        <td>${v.planta}</td>
+        <td><strong>${escFD(v.puesto)}</strong>${v.origenLocal?'<span class="badge-local">MANUAL</span>':''}</td>
+        <td>${escFD(v.planta)}</td>
         <td>${formatoFechaLegible(v.fechaApertura)}</td>
         <td>${v.fechaCierre || '—'}</td>
-        <td>${v.motivoCancelacion || '<span style="color:var(--text-dim);">No especificado</span>'}</td>
+        <td>${escFD(v.motivoCancelacion) || '<span style="color:var(--text-dim);">No especificado</span>'}</td>
         <td class="row-actions">
           <button onclick="reabrirVacante('${v.id}')">Reabrir</button>
           <button onclick="eliminarVacante('${v.id}')">Eliminar</button>
@@ -3109,7 +3113,7 @@ function abrirModalCierre(vacanteId){
       yaCubiertas.map((p,idx)=>{
         const c = STATE.candidatos.find(c=>c.id===p.candidatoId);
         return `<div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--text-dim);padding:3px 0;">
-          <span>• ${c?c.nombre:'—'} (${p.fecha})</span>
+          <span>• ${c?escFD(c.nombre):'—'} (${p.fecha})</span>
           <button type="button" onclick="quitarPlazaCubierta('${v.id}', ${idx})" style="background:none;border:none;color:var(--crit);font-size:11px;font-weight:600;cursor:pointer;">Quitar</button>
         </div>`;
       }).join('') + '</div>' : ''}
@@ -3135,7 +3139,7 @@ function abrirModalCierre(vacanteId){
     listaDiv.innerHTML = cands.map(c => `
       <div class="candidato-opcion" id="opcion_${c.id}" onclick="seleccionarCandidatoCierre('${c.id}')">
         <div>
-          <div class="nombre">${c.nombre}</div>
+          <div class="nombre">${escFD(c.nombre)}</div>
           <div class="etapa">${etiquetaEtapa(c.etapaActual)} · postulado ${formatoFechaLegible(c.fechaPostulacion)}</div>
         </div>
         <div id="check_${c.id}"></div>
@@ -3216,7 +3220,7 @@ function actualizarSeleccionCierre(){
   const sug = c && sugerirFicha(c.nombre, document.getElementById('modalFechaCierre').value || hoyISO());
   document.getElementById('modalFichaEmpleado').value = (c && c.codigoEmpleado) || '';
   document.getElementById('modalFichaSugerida').innerHTML = sug
-    ? `En el catálogo: <a href="#" onclick="document.getElementById('modalFichaEmpleado').value='${sug.codigo}';return false;">${sug.codigo} — ${sug.nombre}</a> (alta ${sug.fechaAlta || '—'})` : '';
+    ? `En el catálogo: <a href="#" onclick="document.getElementById('modalFichaEmpleado').value='${sug.codigo}';return false;">${sug.codigo} — ${escFD(sug.nombre)}</a> (alta ${sug.fechaAlta || '—'})` : '';
 }
 
 function cerrarModalCierre(){
@@ -3359,7 +3363,7 @@ function verDetalleCandidato(id){
   // hasta que el usuario la cambie explícitamente por una de las nuevas opciones.
   selFuente.querySelectorAll('option[data-temporal]').forEach(o=>o.remove());
   if(c.fuente && !Array.from(selFuente.options).some(o=>o.value===c.fuente)){
-    selFuente.insertAdjacentHTML('afterbegin', `<option data-temporal="1">${c.fuente}</option>`);
+    selFuente.insertAdjacentHTML('afterbegin', `<option data-temporal="1">${escFD(c.fuente)}</option>`);
   }
   selFuente.value = c.fuente || 'Referido';
   document.getElementById('detNuevaEtapa').value = c.etapaActual;
@@ -3390,7 +3394,7 @@ function renderTimeline(c){
             <select id="editEtapa_${h._idx}">
               ${(ORDEN_ETAPAS.concat(["Descartado"]).includes(h.etapa) ? [] : [h.etapa]).concat(ORDEN_ETAPAS, ["Descartado"]).map(e=>`<option ${e===h.etapa?'selected':''}>${e}</option>`).join('')}
             </select>
-            <input type="text" id="editObs_${h._idx}" placeholder="Observaciones" value="${(h.observaciones||'').replace(/"/g,'&quot;')}">
+            <input type="text" id="editObs_${h._idx}" placeholder="Observaciones" value="${escFD(h.observaciones)}">
             <button class="save" onclick="guardarEdicionMovimiento('${c.id}', ${h._idx})">Guardar</button>
             <button class="cancel" onclick="cancelarEdicionMovimiento('${c.id}')">Cancelar</button>
           </div>
@@ -3400,8 +3404,8 @@ function renderTimeline(c){
     return `<div class="tl-item">
       <div class="tl-date">${h.fecha}</div>
       <div class="tl-body">
-        <div class="tl-etapa">${h.etapa} <button class="tl-edit-btn" onclick="editarMovimiento('${c.id}', ${h._idx})">Editar</button> <button class="tl-edit-btn" onclick="eliminarMovimiento('${c.id}', ${h._idx})">Eliminar</button></div>
-        ${h.observaciones ? `<div class="tl-obs">${h.observaciones}</div>` : ''}
+        <div class="tl-etapa">${escFD(h.etapa)} <button class="tl-edit-btn" onclick="editarMovimiento('${c.id}', ${h._idx})">Editar</button> <button class="tl-edit-btn" onclick="eliminarMovimiento('${c.id}', ${h._idx})">Eliminar</button></div>
+        ${h.observaciones ? `<div class="tl-obs">${escFD(h.observaciones)}</div>` : ''}
       </div>
     </div>`;
   }).join('') || `<div class="empty-state">Sin movimientos registrados.</div>`;
@@ -3495,8 +3499,8 @@ function verCandidatosDeVacante(vacanteId){
       const diasProceso = diasEnProceso(c);
       const cubre = idsCubren.has(c.id);
       return `<tr style="cursor:pointer;" onclick="verCandidatoEnVacante('${c.id}')">
-        <td><strong>${c.nombre}</strong>${cubre?'<span class="badge-local" style="background:#E6F3EB;color:var(--ok);">PLAZA CUBIERTA</span>':''}</td>
-        <td>${c.fuente}</td>
+        <td><strong>${escFD(c.nombre)}</strong>${cubre?'<span class="badge-local" style="background:#E6F3EB;color:var(--ok);">PLAZA CUBIERTA</span>':''}</td>
+        <td>${escFD(c.fuente)}</td>
         <td>${formatoFechaLegible(c.fechaPostulacion)}</td>
         <td>${etiquetaEtapa(c.etapaActual)}</td>
         <td>${diasProceso}</td>
@@ -3562,11 +3566,11 @@ function renderCatalogo(){
     const diasProceso = diasEnProceso(c);
     const cubre = vac && plazasCubiertas(vac).some(p=>p.candidatoId===c.id);
     return `<tr style="cursor:pointer;" onclick="irAListadoCandidatosYVerDetalle('${c.id}')">
-      <td><strong>${c.nombre}</strong>${c.origenLocal?'<span class="badge-local">MANUAL</span>':''}${cubre?'<span class="badge-local" style="background:#E6F3EB;color:var(--ok);">PLAZA CUBIERTA</span>':''}${badgeVeredictoHTML(c)}</td>
+      <td><strong>${escFD(c.nombre)}</strong>${c.origenLocal?'<span class="badge-local">MANUAL</span>':''}${cubre?'<span class="badge-local" style="background:#E6F3EB;color:var(--ok);">PLAZA CUBIERTA</span>':''}${badgeVeredictoHTML(c)}</td>
       <td>${c.telefono || '—'}</td>
-      <td>${vac ? vac.puesto : '—'}</td>
-      <td>${vac ? vac.planta : '—'}</td>
-      <td>${c.fuente}</td>
+      <td>${vac ? escFD(vac.puesto) : '—'}</td>
+      <td>${vac ? escFD(vac.planta) : '—'}</td>
+      <td>${escFD(c.fuente)}</td>
       <td>${formatoFechaLegible(c.fechaPostulacion)}</td>
       <td>${etiquetaEtapa(c.etapaActual)}</td>
       <td>${diasProceso}</td>
@@ -3755,7 +3759,7 @@ function renderCriterios(){
     return `
     <div class="criterio-card">
       <div class="criterio-card-header" onclick="toggleCriterioCard('${cr.id}')">
-        <h3>${cr.puesto} <span style="color:var(--text-dim);font-weight:400;">— ${cr.planta}</span></h3>
+        <h3>${escFD(cr.puesto)} <span style="color:var(--text-dim);font-weight:400;">— ${escFD(cr.planta)}</span></h3>
         <span class="criterio-card-caret">${abierto ? '▾' : '▸'}</span>
       </div>
       ${abierto ? `
@@ -4016,7 +4020,7 @@ function parsearFechaPresentacion(texto){
   return `${anio}-${String(mes).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
 }
 const CLASE_ETAPA = { 'Exámenes médicos':'cierre', 'Oferta':'cierre', 'Papelería':'cierre', 'Contratación':'contratado', 'Descartado':'descartado' };
-function etiquetaEtapa(etapa){ return etapa ? `<span class="etapa-tag ${CLASE_ETAPA[etapa] || ''}">${etapa}</span>` : '—'; }
+function etiquetaEtapa(etapa){ return etapa ? `<span class="etapa-tag ${CLASE_ETAPA[etapa] || ''}">${escFD(etapa)}</span>` : '—'; }
 function formatoFechaLegible(iso){
   if(!iso) return '—';
   const [a,m,d] = iso.split('-');
@@ -4941,7 +4945,7 @@ function generarResumenPsicometrias(agregado, pruebasAnalizadas){
    Cada criterio puede tener habilidades; cada una se mide con factores de las pruebas ("16pf:Q3", "cleaver:GEN_C").
    El semáforo de cada habilidad sale de las reglas duras/blandas que ya tiene el criterio para esos factores.
    ========================================================= */
-const escFD = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function escFD(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
 function etiquetaFactorRef(ref){
   const [pid, code] = String(ref).split(':');
   return PRUEBAS_INFO[pid] ? `${PRUEBAS_INFO[pid].nombre} · ${nombreFactor(pid, code)}` : ref;
@@ -5259,8 +5263,8 @@ function abrirImpresionVeredicto(){
     </div>
 
     <div class="imp-datos-grid">
-      <div><div class="imp-label">Candidato</div><div class="imp-valor">${c.nombre}</div></div>
-      <div><div class="imp-label">Puesto / Planta</div><div class="imp-valor">${vac.puesto} — ${vac.planta}</div></div>
+      <div><div class="imp-label">Candidato</div><div class="imp-valor">${escFD(c.nombre)}</div></div>
+      <div><div class="imp-label">Puesto / Planta</div><div class="imp-valor">${escFD(vac.puesto)} — ${escFD(vac.planta)}</div></div>
       <div><div class="imp-label">Pruebas analizadas</div><div class="imp-valor">${pruebasAnalizadas.join(', ')}</div></div>
     </div>
 
@@ -5528,7 +5532,7 @@ function poblarFiltroAnioBajas(){
     if(fBaja) anios.add(fBaja.slice(0,4));
   });
   const lista = [...anios].sort().reverse();
-  sel.innerHTML = '<option value="">Todos</option>' + lista.map(a=>`<option value="${a}">${a}</option>`).join('');
+  sel.innerHTML = '<option value="">Todos</option>' + lista.map(a=>`<option value="${escFD(a)}">${escFD(a)}</option>`).join('');
   if(lista.includes(actual)) sel.value = actual;
   poblarFiltrosExtraBajas();
 }
@@ -5538,7 +5542,7 @@ function llenarSelectBajas(id, opciones, textoTodos){
   const sel = document.getElementById(id);
   const actual = sel.value;
   sel.innerHTML = `<option value="">${textoTodos}</option>` +
-    opciones.map(([v, t])=>`<option value="${String(v).replace(/"/g,'&quot;')}">${t}</option>`).join('');
+    opciones.map(([v, t])=>`<option value="${escFD(v)}">${escFD(t)}</option>`).join('');
   if(opciones.some(([v])=>String(v)===actual)) sel.value = actual;
 }
 function poblarFiltrosExtraBajas(){
@@ -5624,13 +5628,13 @@ function renderBajasSeguimiento(){
     return `<tr>
       <td><button class="chevron-btn" title="Editar empleado" onclick="abrirModalEditarEmpleado('${e.codigo}')" style="font-size:12px;">✏️</button></td>
       <td>${e.codigo}${seg.porConfirmar === 'SI' || e.altaPorConfirmar === 'SI' ? '<div class="badge-confirmar" title="Llegó del inventario de PeopleCloud; queda confirmado al clasificar la baja o corregir sus fechas">Por confirmar</div>' : ''}</td>
-      <td>${e.nombre}</td>
-      <td>${e.area}</td>
-      <td>${e.puesto}</td>
+      <td>${escFD(e.nombre)}</td>
+      <td>${escFD(e.area)}</td>
+      <td>${escFD(e.puesto)}</td>
       <td>${e.fechaAlta || '—'}</td>
       <td>${esFechaValida(e.fechaBaja) ? e.fechaBaja : '—'}</td>
       ${(e.estatus||'').toUpperCase() === 'ALTA' ? `<td colspan="6" style="color:var(--text-dim);">Activo — sus bajas anteriores están en los registros ${e.codigo}-P1, -P2…</td>` : `
-      <td style="background:#FFFBF2;"><input type="text" value="${(seg.mesBaja||'').replace(/"/g,'&quot;')}" placeholder="Ej. Marzo" onchange="editarCampoBaja('${e.codigo}','mesBaja',this.value)" style="width:80px;"></td>
+      <td style="background:#FFFBF2;"><input type="text" value="${escFD(seg.mesBaja)}" placeholder="Ej. Marzo" onchange="editarCampoBaja('${e.codigo}','mesBaja',this.value)" style="width:80px;"></td>
       <td style="background:#FFFBF2;"><input type="date" value="${seg.fechaBajaManual||''}" onchange="editarCampoBaja('${e.codigo}','fechaBajaManual',this.value)"></td>
       <td style="background:#FFFBF2;">
         <select onchange="editarCampoBaja('${e.codigo}','clasificacion',this.value)" style="padding:4px 6px;font-size:12px;">
@@ -5653,7 +5657,7 @@ function renderBajasSeguimiento(){
         </select>
         ${causaFalta?'<div style="color:var(--crit);font-size:10.5px;margin-top:2px;">Falta indicar causa</div>':''}
       </td>
-      <td style="background:#FFFBF2;"><input type="text" value="${(seg.comentarios||'').replace(/"/g,'&quot;')}" onchange="editarCampoBaja('${e.codigo}','comentarios',this.value)" style="width:150px;"></td>`}
+      <td style="background:#FFFBF2;"><input type="text" value="${escFD(seg.comentarios)}" onchange="editarCampoBaja('${e.codigo}','comentarios',this.value)" style="width:150px;"></td>`}
       <td style="background:#F4F8FA;text-align:center;">${calc.antiguedad}</td>
       <td style="background:#F4F8FA;text-align:center;">${calc.anioBaja}</td>
       <td style="background:#F4F8FA;text-align:center;">${calc.estatusActual}</td>
@@ -5884,7 +5888,7 @@ function copiarSociodemo(destino, origen){
 /** <option> de un catálogo, conservando como opción extra un valor guardado que no esté en la lista. */
 function opcionesCatalogoHTML(lista, seleccionada){
   const sel = seleccionada || '';
-  return '<option value="">Sin dato</option>' + lista.map(x=>`<option ${x===sel?'selected':''}>${x}</option>`).join('') +
+  return '<option value="">Sin dato</option>' + lista.map(x=>`<option ${x===sel?'selected':''}>${escFD(x)}</option>`).join('') +
     (sel && !lista.includes(sel) ? `<option selected>${sel}</option>` : '');
 }
 
@@ -6255,7 +6259,7 @@ function poblarFiltroAnioPermanencia(){
     if(f) anios.add(f.slice(0,4));
   });
   const lista = [...anios].sort().reverse();
-  sel.innerHTML = '<option value="">Todos</option>' + lista.map(a=>`<option value="${a}">${a}</option>`).join('');
+  sel.innerHTML = '<option value="">Todos</option>' + lista.map(a=>`<option value="${escFD(a)}">${escFD(a)}</option>`).join('');
   if(lista.includes(actual)) sel.value = actual;
 }
 
@@ -6467,7 +6471,7 @@ function renderNuevosIngresos(){
     const g = new Map();
     con.forEach(x => { if(!g.has(x[clave])) g.set(x[clave], []); g.get(x[clave]).push(x); });
     document.getElementById(id).innerHTML = [...g.entries()].sort((a, b) => b[1].length - a[1].length).map(([k, xs]) =>
-      `<tr><td>${k}</td><td>${xs.length}</td><td>${(xs.reduce((n, x) => n + x.faltas, 0) / xs.length).toFixed(1)}</td><td>${Math.round(xs.filter(x => x.faltas > 0).length / xs.length * 100)}%</td><td>${Math.round(xs.filter(x => x.bajaTemprana).length / xs.length * 100)}%</td></tr>`).join('')
+      `<tr><td>${escFD(k)}</td><td>${xs.length}</td><td>${(xs.reduce((n, x) => n + x.faltas, 0) / xs.length).toFixed(1)}</td><td>${Math.round(xs.filter(x => x.faltas > 0).length / xs.length * 100)}%</td><td>${Math.round(xs.filter(x => x.bajaTemprana).length / xs.length * 100)}%</td></tr>`).join('')
       || '<tr><td colspan="5" style="text-align:center;color:var(--text-dim);">Aún no hay contratados con número de empleado.</td></tr>';
   };
   tabla('tblIngresosFuente', 'fuente');
@@ -6477,8 +6481,8 @@ function renderNuevosIngresos(){
     <div class="desc" style="margin-bottom:6px;">${sin.length} contratado(s) sin número de empleado: captúralo para incluirlos.</div>
     <table><thead><tr><th>Candidato</th><th>Contratado</th><th>Vacante</th><th>Número de empleado</th></tr></thead><tbody>${sin.slice(0, 50).map(x => {
       const sug = sugerirFicha(x.c.nombre, x.fecha);
-      return `<tr><td>${x.c.nombre}</td><td>${x.fecha}</td><td>${x.vacante}</td><td><input type="text" autocomplete="off" style="width:90px;" placeholder="Ficha" onchange="asignarFichaCandidato('${x.c.id}', this.value)">${sug
-        ? ` <button class="btn ghost" style="padding:3px 8px;font-size:11px;" title="${sug.nombre} · alta ${sug.fechaAlta || '—'}" onclick="asignarFichaCandidato('${x.c.id}','${sug.codigo}')">Usar ${sug.codigo}</button>` : ''}</td></tr>`;
+      return `<tr><td>${escFD(x.c.nombre)}</td><td>${x.fecha}</td><td>${escFD(x.vacante)}</td><td><input type="text" autocomplete="off" style="width:90px;" placeholder="Ficha" onchange="asignarFichaCandidato('${x.c.id}', this.value)">${sug
+        ? ` <button class="btn ghost" style="padding:3px 8px;font-size:11px;" title="${escFD(sug.nombre)} · alta ${sug.fechaAlta || '—'}" onclick="asignarFichaCandidato('${x.c.id}','${sug.codigo}')">Usar ${sug.codigo}</button>` : ''}</td></tr>`;
     }).join('')}</tbody></table>`;
 }
 
@@ -6516,7 +6520,7 @@ async function guardarReingreso(){
     periodos.push({ fechaAlta: fecha, fechaBaja: '', planta: e.area || '', puesto: e.puesto || '', tipoEmpleado: e.tipoEmpleado || '', origen: 'reclutamiento', porConfirmar: '' });
     const datos = {};
     CAMPOS_SOCIODEMO.forEach(c => { datos[c] = e[c] == null ? '' : e[c]; });
-    const r = await dashboard().apiPost({ action:'rc', rcAccion:'guardarPeriodos', empleados: [{ codigo: e.codigo, nombre: e.nombre, periodos, datos }] });
+    const r = await dashboard().apiPost({ action:'rc', rcAccion:'guardarPeriodos', empleados: [{ codigo: e.codigo, nombre: e.nombre, periodos, datos, version: VERSIONES.get(claveFicha(e.codigo)) || '' }] });
     if(r.errores && r.errores.length){ alert('No se guardó: ' + r.errores[0].error); return; }
     cerrarModalReingreso();
     await cargarDesdeDashboard();
@@ -6878,7 +6882,7 @@ function renderHistorialEmpleadoModal(){
           <div class="tl-edit-form">
             <input type="date" id="empEditFecha_${h._idx}" value="${h.fecha}">
             <select id="empEditTipo_${h._idx}"><option ${h.tipo==='Alta'?'selected':''}>Alta</option><option ${h.tipo==='Baja'?'selected':''}>Baja</option></select>
-            <input type="text" id="empEditObs_${h._idx}" placeholder="Observaciones" value="${(h.observaciones||'').replace(/"/g,'&quot;')}">
+            <input type="text" id="empEditObs_${h._idx}" placeholder="Observaciones" value="${escFD(h.observaciones)}">
             <button class="save" onclick="guardarEdicionMovimientoEmpleado(${h._idx})">Guardar</button>
             <button class="cancel" onclick="movimientoEmpleadoEnEdicionIdx=null;renderHistorialEmpleadoModal();">Cancelar</button>
           </div>
@@ -6893,7 +6897,7 @@ function renderHistorialEmpleadoModal(){
           <button class="tl-edit-btn" onclick="movimientoEmpleadoEnEdicionIdx=${h._idx};renderHistorialEmpleadoModal();">Editar</button>
           <button class="tl-edit-btn" onclick="eliminarMovimientoEmpleado(${h._idx})">Eliminar</button>
         </div>
-        ${h.observaciones ? `<div class="tl-obs">${h.observaciones}</div>` : ''}
+        ${h.observaciones ? `<div class="tl-obs">${escFD(h.observaciones)}</div>` : ''}
       </div>
     </div>`;
   }).join('') || `<div class="empty-state">Sin movimientos registrados todavía.</div>`;

@@ -1651,7 +1651,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
 /* ============================================================
    DATOS BASE — matriz de empleados
    ============================================================ */
-const APP_VERSION = "2026.12.19-v115";
+const APP_VERSION = "2026.12.22-v116";
 
 // Catálogo oficial de periodos de nómina (semanal), cargado desde PERIODOS_2026.xlsx
 const PERIODOS_NOMINA = [{"numero": 1, "mes": "ENERO", "anio": 2026, "inicio": "2025-12-22", "fin": "2025-12-28"}, {"numero": 2, "mes": "ENERO", "anio": 2026, "inicio": "2025-12-29", "fin": "2026-01-04"}, {"numero": 3, "mes": "ENERO", "anio": 2026, "inicio": "2026-01-05", "fin": "2026-01-11"}, {"numero": 4, "mes": "ENERO", "anio": 2026, "inicio": "2026-01-12", "fin": "2026-01-18"}, {"numero": 5, "mes": "ENERO", "anio": 2026, "inicio": "2026-01-19", "fin": "2026-01-25"}, {"numero": 6, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-01-26", "fin": "2026-02-01"}, {"numero": 7, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-02-02", "fin": "2026-02-08"}, {"numero": 8, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-02-09", "fin": "2026-02-15"}, {"numero": 9, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-02-16", "fin": "2026-02-22"}, {"numero": 10, "mes": "MARZO", "anio": 2026, "inicio": "2026-02-23", "fin": "2026-03-01"}, {"numero": 11, "mes": "MARZO", "anio": 2026, "inicio": "2026-03-02", "fin": "2026-03-08"}, {"numero": 12, "mes": "MARZO", "anio": 2026, "inicio": "2026-03-09", "fin": "2026-03-15"}, {"numero": 13, "mes": "MARZO", "anio": 2026, "inicio": "2026-03-16", "fin": "2026-03-22"}, {"numero": 14, "mes": "ABRIL", "anio": 2026, "inicio": "2026-03-23", "fin": "2026-03-29"}, {"numero": 15, "mes": "ABRIL", "anio": 2026, "inicio": "2026-03-30", "fin": "2026-04-05"}, {"numero": 16, "mes": "ABRIL", "anio": 2026, "inicio": "2026-04-06", "fin": "2026-04-12"}, {"numero": 17, "mes": "ABRIL", "anio": 2026, "inicio": "2026-04-13", "fin": "2026-04-19"}, {"numero": 18, "mes": "ABRIL", "anio": 2026, "inicio": "2026-04-20", "fin": "2026-04-26"}, {"numero": 19, "mes": "MAYO", "anio": 2026, "inicio": "2026-04-27", "fin": "2026-05-03"}, {"numero": 20, "mes": "MAYO", "anio": 2026, "inicio": "2026-05-04", "fin": "2026-05-10"}, {"numero": 21, "mes": "MAYO", "anio": 2026, "inicio": "2026-05-11", "fin": "2026-05-17"}, {"numero": 22, "mes": "MAYO", "anio": 2026, "inicio": "2026-05-18", "fin": "2026-05-24"}, {"numero": 23, "mes": "JUNIO", "anio": 2026, "inicio": "2026-05-25", "fin": "2026-05-31"}, {"numero": 24, "mes": "JUNIO", "anio": 2026, "inicio": "2026-06-01", "fin": "2026-06-07"}, {"numero": 25, "mes": "JUNIO", "anio": 2026, "inicio": "2026-06-08", "fin": "2026-06-14"}, {"numero": 26, "mes": "JUNIO", "anio": 2026, "inicio": "2026-06-15", "fin": "2026-06-21"}, {"numero": 27, "mes": "JULIO", "anio": 2026, "inicio": "2026-06-22", "fin": "2026-06-28"}, {"numero": 28, "mes": "JULIO", "anio": 2026, "inicio": "2026-06-29", "fin": "2026-07-05"}, {"numero": 29, "mes": "JULIO", "anio": 2026, "inicio": "2026-07-06", "fin": "2026-07-12"}, {"numero": 30, "mes": "JULIO", "anio": 2026, "inicio": "2026-07-13", "fin": "2026-07-19"}, {"numero": 31, "mes": "JULIO", "anio": 2026, "inicio": "2026-07-20", "fin": "2026-07-26"}, {"numero": 32, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-07-27", "fin": "2026-08-02"}, {"numero": 33, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-08-03", "fin": "2026-08-09"}, {"numero": 34, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-08-10", "fin": "2026-08-16"}, {"numero": 35, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-08-17", "fin": "2026-08-23"}, {"numero": 36, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-08-24", "fin": "2026-08-30"}, {"numero": 37, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-08-31", "fin": "2026-09-06"}, {"numero": 38, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-09-07", "fin": "2026-09-13"}, {"numero": 39, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-09-14", "fin": "2026-09-20"}, {"numero": 40, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-09-21", "fin": "2026-09-27"}, {"numero": 41, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-09-28", "fin": "2026-10-04"}, {"numero": 42, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-10-05", "fin": "2026-10-11"}, {"numero": 43, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-10-12", "fin": "2026-10-18"}, {"numero": 44, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-10-19", "fin": "2026-10-25"}, {"numero": 45, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-10-26", "fin": "2026-11-01"}, {"numero": 46, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-11-02", "fin": "2026-11-08"}, {"numero": 47, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-11-09", "fin": "2026-11-15"}, {"numero": 48, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-11-16", "fin": "2026-11-22"}, {"numero": 49, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-11-23", "fin": "2026-11-29"}, {"numero": 50, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-11-30", "fin": "2026-12-06"}, {"numero": 51, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-12-07", "fin": "2026-12-13"}, {"numero": 52, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-12-14", "fin": "2026-12-20"}, {"numero": 1, "mes": "ENERO", "anio": 2027, "inicio": "2026-12-21", "fin": "2026-12-27"}, {"numero": 2, "mes": "ENERO", "anio": 2027, "inicio": "2026-12-28", "fin": "2027-01-03"}]
@@ -1685,10 +1685,10 @@ function recalcularDepartamentos(){
   document.getElementById('sidebar-emp-count').textContent = EMPLEADOS.length;
   const sel = document.getElementById('f-emp-depto');
   const actual = sel.value;
-  sel.innerHTML = '<option value="">Todos los departamentos</option>' + DEPARTAMENTOS.map(d=>`<option>${d}</option>`).join('');
+  sel.innerHTML = '<option value="">Todos los departamentos</option>' + DEPARTAMENTOS.map(d=>`<option>${escH(d)}</option>`).join('');
   sel.value = actual;
   const dl = document.getElementById('lista-deptos-existentes');
-  if(dl) dl.innerHTML = DEPARTAMENTOS.map(d=>`<option value="${d}">`).join('');
+  if(dl) dl.innerHTML = DEPARTAMENTOS.map(d=>`<option value="${escH(d)}">`).join('');
 }
 
 // Datos que cada vista guarda para su botón de exportar.
@@ -1724,6 +1724,7 @@ function aplicarModoLectura(){
   document.querySelector('.main').prepend(banner);
 }
 let SUPERVISORES = {};
+let SUPERVISORES_BASE = {}; // como llegaron del Sheet: al guardar se manda solo lo que cambió
 let empSeleccionado = null;
 
 /* ============================================================
@@ -1734,13 +1735,20 @@ let empSeleccionado = null;
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby86wv40EFI2ZAMRZRN0_OA8ZWobXHDLY4EIy4OD4sq-JO1k0EYsPOimtVLhw1hy6QNzA/exec';
 function getScriptUrl(){ return /^https:\/\/script\.google\.com\//.test(SCRIPT_URL) ? SCRIPT_URL : ''; }
 
-// Sesión: pase temporal que entrega el Apps Script al iniciar sesión (dura 6 h).
+// Sesión: pase temporal que entrega el Apps Script al iniciar sesión (dura 6 h sin uso).
 const CLAVE_SESION = 'mmx_sesion';
 function leerSesionLocal(){
   try{ const x = JSON.parse(localStorage.getItem(CLAVE_SESION)); return x && x.token && x.expira > Date.now() ? x : null; }
   catch(e){ return null; }
 }
 let SESION = leerSesionLocal();
+// El servidor renueva la sesión con cada uso; aquí se anota la nueva hora (si sigue siendo la misma sesión del navegador).
+function renovarSesion(){
+  const guardada = leerSesionLocal();
+  if(!SESION || !guardada || guardada.token !== SESION.token) return;
+  SESION.expira = Date.now() + 6 * 3600 * 1000;
+  try{ localStorage.setItem(CLAVE_SESION, JSON.stringify(SESION)); }catch(e){}
+}
 let saliendo = false;
 // Borra la sesión y la copia local de datos (no deben quedar en la computadora) y vuelve al login.
 function cerrarSesionLocal(mensaje){
@@ -1849,6 +1857,7 @@ async function apiPost(payload){
     cerrarSesionLocal('Tu sesión terminó o se desactivó tu usuario. Vuelve a iniciar sesión.');
     throw new Error('Sesión vencida');
   }
+  renovarSesion();
   if(data && data.error) throw new Error(data.error);
   return data;
 }
@@ -1943,6 +1952,7 @@ function aplicarDatos(datos){
   cargarEmpleadosBase(datos.base);
   AUSENCIAS = Array.isArray(datos.ausencias) ? datos.ausencias : [];
   SUPERVISORES = normalizarSupervisores(datos.supervisores);
+  SUPERVISORES_BASE = structuredClone(SUPERVISORES);
   fusionarEmpleadosNuevos(datos.empleados);
   aplicarCambiosEmpleados(datos.cambiosEmpleados);
   FELICITADOS = Array.isArray(datos.felicitados) ? datos.felicitados : [];
@@ -2012,9 +2022,21 @@ async function cargarDatos(respaldo){
   actualizarEstadoConexion(true, 'Conectado — los datos se sincronizan con tu Google Sheet');
   return true;
 }
+// Plantas que cambiaron, con lo que se veía antes: el servidor respeta lo que otra persona haya agregado o quitado.
+// "supervisores" va completo solo por si el Apps Script publicado todavía es el anterior.
+function envioSupervisores(){
+  const cambios = {}, nombres = l=> (l || []).map(n=> n.trim()).filter(Boolean);
+  Object.keys({ ...SUPERVISORES_BASE, ...SUPERVISORES }).forEach(d=>{
+    const antes = nombres(SUPERVISORES_BASE[d]), lista = nombres(SUPERVISORES[d]);
+    if(antes.join('|') !== lista.join('|')) cambios[d] = { antes, lista };
+  });
+  return {action:'saveSup', cambios, supervisores: structuredClone(SUPERVISORES)};
+}
 async function guardarSupervisores(){
   try{
-    await apiPost({action:'saveSup', supervisores: SUPERVISORES});
+    const r = await apiPost(envioSupervisores());
+    if(r.supervisores) SUPERVISORES = normalizarSupervisores(r.supervisores);
+    SUPERVISORES_BASE = structuredClone(SUPERVISORES);
     mostrarToast('Supervisores guardados correctamente en la nube');
   }catch(e){
     mostrarToast('No se pudo guardar. Verifica tu conexión en el apartado "Conexión".', true);
@@ -2035,7 +2057,7 @@ function mostrarToast(msg, isErr){
   const wrap = document.getElementById('toast-wrap');
   const t = document.createElement('div');
   t.className = 'toast' + (isErr ? ' err' : '');
-  t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="${isErr ? 'M12 8v5m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z' : 'M20 6L9 17l-5-5'}"/></svg><span>${msg}</span>`;
+  t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="${isErr ? 'M12 8v5m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z' : 'M20 6L9 17l-5-5'}"/></svg><span>${escH(msg)}</span>`;
   wrap.appendChild(t);
   if(wrap.showPopover){ if(wrap.matches(':popover-open')) wrap.hidePopover(); wrap.showPopover(); }
   setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),300); }, 3200);
@@ -2051,7 +2073,7 @@ function ausenciasDe(codigo){
 const URL_CAPACITACION = 'capacitacion.html';
 // Pestañas por usuario (columna "modulos" de la pestaña Usuarios): "*" = todas (usuario maestro);
 // vacío = todas menos las restringidas; o una lista: "dashboard, historial, cumpleanos".
-// Solo oculta pestañas: lo que cada rol puede guardar lo controla el Apps Script.
+// Aquí solo se ocultan pestañas; el Apps Script revisa rol y módulo en cada acción (MODULOS_ACCION en Codigo.gs).
 const MODULOS_RESTRINGIDOS = ['capacitacion', 'serviciomedico', 'reclutamiento'];
 function moduloPermitido(view){
   const m = String((SESION && SESION.modulos) || '').trim().toLowerCase();
@@ -2134,9 +2156,9 @@ inpBuscarEmp.addEventListener('input', ()=>{
   if(results.length===0){ suggestBox.innerHTML = '<div class="suggest-item">Sin coincidencias</div>'; suggestBox.style.display='block'; return; }
   suggestBox.innerHTML = results.map(e=>{
     const esBaja = (e.estatus||'ALTA') === 'BAJA';
-    return `<div class="suggest-item${esBaja?' suggest-item-baja':''}" data-codigo="${e.codigo}" style="${esBaja?'opacity:.6;':''}">
-      <b>${e.nombre}</b> <span class="meta">· #${e.codigo}</span>${esBaja?' <span class="meta" style="color:var(--bad);font-weight:700;">· BAJA</span>':''}<br>
-      <span class="meta">${e.puesto} — ${e.depto}</span>
+    return `<div class="suggest-item${esBaja?' suggest-item-baja':''}" data-codigo="${escH(e.codigo)}" style="${esBaja?'opacity:.6;':''}">
+      <b>${escH(e.nombre)}</b> <span class="meta">· #${escH(e.codigo)}</span>${esBaja?' <span class="meta" style="color:var(--bad);font-weight:700;">· BAJA</span>':''}<br>
+      <span class="meta">${escH(e.puesto)} — ${escH(e.depto)}</span>
     </div>`;
   }).join('');
   suggestBox.style.display='block';
@@ -2175,7 +2197,7 @@ function poblarSelectSupervisor(depto){
     document.getElementById('help-supervisor').textContent = `Aún no capturas supervisores para ${depto}. Puedes escribirlo aquí o agregarlo en "Supervisores" para la próxima vez.`;
   }else{
     sel.innerHTML = '<option value="">Selecciona un supervisor...</option>'
-      + lista.map(n=>`<option value="${n.replace(/"/g,'')}">${n}</option>`).join('')
+      + lista.map(n=>`<option value="${escH(n)}">${escH(n)}</option>`).join('')
       + '<option value="__otro__">Otro (escribir manualmente)</option>';
     sel.value = '';
     document.getElementById('help-supervisor').textContent = `Supervisores capturados para ${depto}: ${lista.join(', ')}`;
@@ -2292,7 +2314,8 @@ document.getElementById('form-ausencia').addEventListener('submit', async (e)=>{
     if(idxLibre > -1){
       lista[idxLibre] = supervisor;
       SUPERVISORES[empSeleccionado.depto] = lista;
-      encolar({action:'saveSup', supervisores: JSON.parse(JSON.stringify(SUPERVISORES))});
+      encolar(envioSupervisores());
+      SUPERVISORES_BASE = structuredClone(SUPERVISORES);
     }
   }
   mostrarToast(`Ausencia registrada para ${empSeleccionado.nombre.split(' ')[0]} ${empSeleccionado.nombre.split(' ')[1]||''}`);
@@ -2484,7 +2507,7 @@ function mostrarResultadoPlantilla(exitosas, conError, listaErrores){
     detalle.innerHTML = '<div class="small-muted">Todos los registros se subieron sin ningún error. 👍</div>';
   } else {
     detalle.innerHTML = `<div class="small-muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11px;margin-bottom:8px;">Detalle de filas no subidas</div>` +
-      listaErrores.map(e=>`<div class="alert-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span>${e}</span></div>`).join('');
+      listaErrores.map(escH).map(e=>`<div class="alert-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span>${e}</span></div>`).join('');
   }
   document.getElementById('modal-resultado-plantilla-bg').showModal();
 }
@@ -2536,10 +2559,10 @@ function poblarFiltrosDashboard(){
     '<option value="custom">Rango personalizado…</option>');
   if(sinElegir) selPeriodo.value = 'mes'; // al abrir y al limpiar, el Dashboard arranca en el mes actual
   conservar(document.getElementById('d-planta'),
-    '<option value="">Todas las plantas</option>' + DEPARTAMENTOS.map(d=>`<option value="${normTxt(d)}">${d}</option>`).join(''));
+    '<option value="">Todas las plantas</option>' + DEPARTAMENTOS.map(d=>`<option value="${escH(normTxt(d))}">${escH(d)}</option>`).join(''));
   const sups = [...new Set(AUSENCIAS.map(a=>normTxt(a.supervisor)))].filter(Boolean).sort();
   conservar(document.getElementById('d-supervisor'),
-    '<option value="">Todos los supervisores</option>' + sups.map(s=>`<option value="${s}">${s}</option>`).join(''));
+    '<option value="">Todos los supervisores</option>' + sups.map(s=>`<option value="${escH(s)}">${escH(s)}</option>`).join(''));
 }
 
 // Devuelve el rango elegido {desde, hasta, etiqueta} y el periodo anterior con el que se compara (o null).
@@ -2607,7 +2630,7 @@ function barraHTML(etiqueta, n, max, color, onclick){
       </div>`;
 }
 // Escapa comillas para meter un texto dentro de onclick="...('texto')".
-const jsArg = s=> String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');
+const jsArg = s=> String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 
 // Flecha de cambio contra el periodo anterior. En faltas, subir es malo (rojo).
 function deltaHTML(actual, previo, esPct, subirEsBueno){
@@ -2707,7 +2730,7 @@ function renderDashboard(){
   const motivoOrder = contar(a=>a.motivo);
   const maxM = Math.max(1, ...motivoOrder.map(([,c])=>c));
   document.getElementById('motivo-bars').innerHTML = motivoOrder.length===0 ? sinDatos
-    : motivoOrder.map(([m,c])=> barraHTML(m, c, maxM, 'var(--navy-800)', `verEnHistorial({motivo:'${jsArg(m)}'})`)).join('');
+    : motivoOrder.map(([m,c])=> barraHTML(escH(m), c, maxM, 'var(--navy-800)', `verEnHistorial({motivo:'${jsArg(m)}'})`)).join('');
 
   // ausencias por supervisor
   const supervisorOrder = contar(a=> normTxt(a.supervisor) || 'Sin supervisor asignado');
@@ -2716,7 +2739,7 @@ function renderDashboard(){
   if(supervisorOrder.length===0){
     supBarsEl.innerHTML = sinDatos;
   } else {
-    supBarsEl.innerHTML = supervisorOrder.slice(0,15).map(([s,c])=> barraHTML(s, c, maxSup, 'var(--navy-800)',
+    supBarsEl.innerHTML = supervisorOrder.slice(0,15).map(([s,c])=> barraHTML(escH(s), c, maxSup, 'var(--navy-800)',
       s==='Sin supervisor asignado' ? '' : `verEnHistorial({supervisor:'${jsArg(s)}'})`)).join('');
     if(supervisorOrder.length>15){
       supBarsEl.innerHTML += `<div class="small-muted" style="text-align:center;padding-top:4px;">+${supervisorOrder.length-15} supervisores más con faltas registradas</div>`;
@@ -2763,7 +2786,7 @@ function renderDashboard(){
     alertEl.innerHTML = pendientes.slice(0,8).map(p=>`
       <div class="alert-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
-        <span><b>${p.ultima.nombre}</b> — #${p.ultima.codigo} · ${p.cantidad} faltas injustificadas en la misma semana (última: ${fmtFecha(p.ultima.fecha)})</span>
+        <span><b>${escH(p.ultima.nombre)}</b> — #${escH(p.ultima.codigo)} · ${p.cantidad} faltas injustificadas en la misma semana (última: ${fmtFecha(p.ultima.fecha)})</span>
         ${verEmp(p.cod)}
       </div>`).join('');
     if(pendientes.length>8){
@@ -2797,7 +2820,7 @@ function renderDashboard(){
     alertReincidenciaEl.innerHTML = reincidencias.slice(0,8).map(p=>`
       <div class="alert-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
-        <span><b>${p.ultima.nombre}</b> — #${p.ultima.codigo} · ${p.cantidad} falta(s) injustificada(s) después de firmar carta compromiso (firmada: ${fmtFecha(p.fechaUltimaCarta)}, última falta: ${fmtFecha(p.ultima.fecha)})</span>
+        <span><b>${escH(p.ultima.nombre)}</b> — #${escH(p.ultima.codigo)} · ${p.cantidad} falta(s) injustificada(s) después de firmar carta compromiso (firmada: ${fmtFecha(p.fechaUltimaCarta)}, última falta: ${fmtFecha(p.ultima.fecha)})</span>
         ${verEmp(p.cod)}
       </div>`).join('');
     if(reincidencias.length>8){
@@ -2829,7 +2852,7 @@ function renderDashboard(){
       const porMes = ultimosMeses.map(m=> LISTA.filter(a=>a.depto===dep && (a.fecha||'').slice(0,7)===m).length);
       const totalDep = porMes.reduce((s,n)=>s+n,0);
       return `<tr>
-        <td class="name-cell"><div class="nm">${dep}</div></td>
+        <td class="name-cell"><div class="nm">${escH(dep)}</div></td>
         ${porMes.map(celdaMes).join('')}
         <td style="text-align:center;font-weight:700;color:var(--navy-800);">${totalDep}</td>
       </tr>`;
@@ -2954,13 +2977,13 @@ function normTxt(s){ return (s===undefined||s===null) ? '' : String(s).trim().re
 function poblarFiltrosHistorial(){
   const dSel = document.getElementById('f-depto');
   const deptoSeleccionado = dSel.value;
-  dSel.innerHTML = '<option value="">Todos los departamentos</option>' + DEPARTAMENTOS.map(d=>`<option value="${normTxt(d)}">${d}</option>`).join('');
+  dSel.innerHTML = '<option value="">Todos los departamentos</option>' + DEPARTAMENTOS.map(d=>`<option value="${escH(normTxt(d))}">${escH(d)}</option>`).join('');
   dSel.value = deptoSeleccionado;
 
   const supSet = [...new Set(AUSENCIAS.map(a=>normTxt(a.supervisor)))].filter(Boolean).sort();
   const sSel = document.getElementById('f-supervisor');
   const supSeleccionado = sSel.value;
-  sSel.innerHTML = '<option value="">Todos los supervisores</option>' + supSet.map(s=>`<option value="${s}">${s}</option>`).join('');
+  sSel.innerHTML = '<option value="">Todos los supervisores</option>' + supSet.map(s=>`<option value="${escH(s)}">${escH(s)}</option>`).join('');
   sSel.value = supSeleccionado;
 
   const mesesSet = [...new Set(AUSENCIAS.map(a=> (a.fecha||'').slice(0,7)).filter(Boolean))].sort().reverse();
@@ -3074,7 +3097,7 @@ function abrirModal(titulo, hist){
     hist.map(h=>`
       <div class="hist-item">
         <span class="hd">${fmtFecha(h.fecha)}</span>
-        <span class="hm">${h.motivo}${h.notas ? ' — '+h.notas : ''}</span>
+        <span class="hm">${escH(h.motivo)}${h.notas ? ' — '+escH(h.notas) : ''}</span>
         <span class="hc">${badgeCarta(h.carta)}</span>
       </div>`).join('') + `</div>`;
   document.getElementById('modal-bg').showModal();
@@ -3238,11 +3261,11 @@ async function exportarExcel(){
 function poblarFiltrosEmpleados(){
   const sel = document.getElementById('f-emp-depto');
   if(sel.options.length<=1){
-    sel.innerHTML = '<option value="">Todos los departamentos</option>' + DEPARTAMENTOS.map(d=>`<option>${d}</option>`).join('');
+    sel.innerHTML = '<option value="">Todos los departamentos</option>' + DEPARTAMENTOS.map(d=>`<option>${escH(d)}</option>`).join('');
   }
   const dl = document.getElementById('lista-deptos-existentes');
   if(dl && dl.options.length===0){
-    dl.innerHTML = DEPARTAMENTOS.map(d=>`<option value="${d}">`).join('');
+    dl.innerHTML = DEPARTAMENTOS.map(d=>`<option value="${escH(d)}">`).join('');
   }
 }
 // Datos obligatorios del catálogo (mismos que la plantilla marca en FALTAN_DATOS)
@@ -3295,7 +3318,7 @@ function renderEmpleados(){
         ${esBaja ? `<span class="depto-tag" style="background:var(--bad);color:#fff;">BAJA</span>` : ''}
         ${MODO_LECTURA ? '' : `<button class="icon-btn" onclick='abrirEditarEmpleado("${e.codigo}")' title="Editar empleado" style="font-size:11px;color:var(--navy-700);font-weight:600;">Editar</button>`}
         <button class="icon-btn" onclick='verTrayectoria("${e.codigo}")' title="Altas, bajas y faltas de cada periodo" style="font-size:11px;color:var(--navy-700);font-weight:600;">Trayectoria</button>
-        ${n>0 ? `<button class="icon-btn" onclick='abrirModal("${e.nombre.replace(/'/g,"")} — #${e.codigo}", ${JSON.stringify(ausenciasDe(e.codigo)).replace(/'/g,"&#39;")})' title="Ver historial de ausencias" style="font-size:11px;color:var(--navy-700);font-weight:600;">Ver historial</button>` : '<span class="small-muted" style="font-size:11px;">Sin faltas</span>'}
+        ${n>0 ? `<button class="icon-btn" onclick='toggleHist("${e.codigo}")' title="Ver historial de ausencias" style="font-size:11px;color:var(--navy-700);font-weight:600;">Ver historial</button>` : '<span class="small-muted" style="font-size:11px;">Sin faltas</span>'}
       </div>
     </div>`;
   }).join('');
@@ -3603,22 +3626,23 @@ document.getElementById('btn-crear-respaldo').addEventListener('click', async fu
     const r = await apiPost({action:'crearRespaldoCatalogo'});
     mostrarToast(`Respaldo creado con ${r.empleados} empleados.`);
     await abrirRespaldos();
-  }catch(err){ mostrarToast('No se pudo crear el respaldo: ' + escH(err.message), true); }
+  }catch(err){ mostrarToast('No se pudo crear el respaldo: ' + err.message, true); }
   finally{ this.disabled = false; }
 });
 document.getElementById('respaldos-lista').addEventListener('click', async e=>{
   const b = e.target.closest('[data-restaurar]');
   if(!b) return;
   const cuando = b.dataset.fecha;
-  if(!confirm(`¿Regresar el catálogo de empleados al respaldo del ${cuando}?\n\nSe pierden los cambios hechos al catálogo después de esa fecha, también los de otros módulos (altas desde Reclutamiento, datos capturados en Capacitación). Faltas, cursos, incapacidades y vacantes no se tocan.\n\nAntes se hace un respaldo de cómo está ahora, por si quieres deshacerlo.`)) return;
+  if(!confirm(`¿Regresar el catálogo de empleados al respaldo del ${cuando}?\n\nSe pierden los cambios hechos al catálogo después de esa fecha, también los de otros módulos (altas desde Reclutamiento, datos capturados en Capacitación). También regresan las altas, bajas y reingresos de Reclutamiento. Faltas, cursos, incapacidades, vacantes y candidatos no se tocan.\n\nAntes se hace un respaldo de cómo está ahora, por si quieres deshacerlo.`)) return;
   if(!confirm(`Confirma otra vez: ¿restaurar el respaldo del ${cuando}?`)) return;
   b.disabled = true; b.textContent = 'Restaurando…';
   try{
-    await apiPost({action:'restaurarRespaldoCatalogo', id: b.dataset.restaurar});
+    const r = await apiPost({action:'restaurarRespaldoCatalogo', id: b.dataset.restaurar});
+    if(r.sinPeriodos) alert('Este respaldo es anterior a la v116 y no incluye las altas y bajas de Reclutamiento: revísalas ahí después de restaurar.');
     mostrarToast('Catálogo restaurado. Recargando…');
     setTimeout(()=> location.reload(), 1200); // recarga todo, también los módulos que leen el catálogo
   }catch(err){
-    mostrarToast('No se restauró: ' + escH(err.message), true);
+    mostrarToast('No se restauró: ' + err.message, true);
     b.disabled = false; b.textContent = 'Restaurar';
   }
 });
@@ -3843,7 +3867,7 @@ function mostrarResultadoCatalogo(agregados, actualizados, listaErrores, carga){
     detalle.innerHTML = '<div class="small-muted">Todo se guardó sin ningún aviso. 👍</div>';
   } else {
     detalle.innerHTML = `<div class="small-muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11px;margin-bottom:8px;">Avisos</div>` +
-      listaErrores.slice(0,300).map(e=>`<div class="alert-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span>${e}</span></div>`).join('') +
+      listaErrores.slice(0,300).map(escH).map(e=>`<div class="alert-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span>${e}</span></div>`).join('') +
       (listaErrores.length>300 ? `<div class="small-muted" style="text-align:center;padding-top:8px;">+${listaErrores.length-300} avisos más (no se muestran todos por espacio).</div>` : '');
   }
   document.getElementById('modal-resultado-plantilla-bg').showModal();
@@ -4030,10 +4054,10 @@ function renderSupervisores(){
   grid.innerHTML = DEPARTAMENTOS.map(d=>{
     const lista = SUPERVISORES[d] || Array(10).fill('');
     const campos = Array.from({length:10}, (_,i)=>`
-      <input type="text" data-depto="${d}" data-idx="${i}" class="sup-input" value="${(lista[i]||'').replace(/"/g,'&quot;')}" placeholder="Supervisor ${i+1} de ${d}">
+      <input type="text" data-depto="${escH(d)}" data-idx="${i}" class="sup-input" value="${escH(lista[i]||'')}" placeholder="Supervisor ${i+1} de ${escH(d)}">
     `).join('');
     return `<div class="field full" style="border:1px solid var(--line);border-radius:8px;padding:12px 14px;">
-      <label style="margin-bottom:8px;display:block;">${d}</label>
+      <label style="margin-bottom:8px;display:block;">${escH(d)}</label>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;">
         ${campos}
       </div>
@@ -4161,8 +4185,8 @@ function renderCumple(){
   const tipoActual = selTipo.value;
   const plantas = [...new Set(lista.map(e=>e.depto).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   const tipos = [...new Set(lista.map(e=>e.tipoEmpleado).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
-  selPlanta.innerHTML = '<option value="">Todas las plantas</option>' + plantas.map(p=>`<option value="${p.replace(/"/g,'')}">${p}</option>`).join('');
-  selTipo.innerHTML = '<option value="">Todos los tipos</option>' + tipos.map(t=>`<option value="${t.replace(/"/g,'')}">${t}</option>`).join('');
+  selPlanta.innerHTML = '<option value="">Todas las plantas</option>' + plantas.map(p=>`<option value="${escH(p)}">${escH(p)}</option>`).join('');
+  selTipo.innerHTML = '<option value="">Todos los tipos</option>' + tipos.map(t=>`<option value="${escH(t)}">${escH(t)}</option>`).join('');
   if(plantas.includes(plantaActual)) selPlanta.value = plantaActual;
   if(tipos.includes(tipoActual)) selTipo.value = tipoActual;
 
@@ -4212,7 +4236,7 @@ function renderCumple(){
     document.getElementById('cumple-alerta-admin-body').innerHTML = admins.map(e=>`
       <div class="alert-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
-        <span><b>${e.nombre}</b> — #${e.codigo} · ${e.puesto} (${e.depto}) · cumple años el día ${e._dia}${selMes==='todos' ? ' de '+NOMBRES_MES[e._mes] : ''}</span>
+        <span><b>${escH(e.nombre)}</b> — #${escH(e.codigo)} · ${escH(e.puesto)} (${escH(e.depto)}) · cumple años el día ${e._dia}${selMes==='todos' ? ' de '+NOMBRES_MES[e._mes] : ''}</span>
       </div>`).join('');
   } else {
     panelAlerta.style.display = 'none';
@@ -4249,7 +4273,7 @@ function renderCumple(){
       const faltaTexto = e._diasFaltantes <= 0 ? 'cumple 60 hoy' : (meses >= 1 ? `en ~${meses} mes(es)` : `en ${e._diasFaltantes} día(s)`);
       return `<div class="alert-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 22a10 10 0 100-20 10 10 0 000 20z"/></svg>
-        <span><b>${e.nombre}</b> — #${e.codigo} · ${e.puesto} (${e.depto}) · cumple 60 años el ${fmtFecha(e._fecha60.toISOString().slice(0,10))} (${faltaTexto})</span>
+        <span><b>${escH(e.nombre)}</b> — #${escH(e.codigo)} · ${escH(e.puesto)} (${escH(e.depto)}) · cumple 60 años el ${fmtFecha(e._fecha60.toISOString().slice(0,10))} (${faltaTexto})</span>
       </div>`;
     }).join('');
   } else {
@@ -4280,7 +4304,7 @@ function renderCumple(){
         <td>${escH(e.tipoEmpleado || 'Sin especificar')}</td>
         <td>${e._edad ? e._edad + ' años' : '—'}</td>
         <td style="text-align:center;">
-          <input type="checkbox" class="chk-felicitado" data-codigo="${e.codigo}" data-anio="${anio}" ${felicitado?'checked':''} title="Felicitado" aria-label="Felicitado">
+          <input type="checkbox" class="chk-felicitado" data-codigo="${escH(e.codigo)}" data-anio="${anio}" ${felicitado?'checked':''} title="Felicitado" aria-label="Felicitado">
         </td>
       </tr>`;
     }).join('');
@@ -4370,7 +4394,7 @@ function renderBusquedaIndividualCumple(){
   ).slice(0,10);
 
   if(resultados.length===0){
-    cont.innerHTML = `<div class="small-muted" style="padding:14px 0;">Sin resultados para "${q}".</div>`;
+    cont.innerHTML = `<div class="small-muted" style="padding:14px 0;">Sin resultados para "${escH(q)}".</div>`;
     return;
   }
 
@@ -4384,16 +4408,16 @@ function renderBusquedaIndividualCumple(){
     return `<div style="display:flex;gap:16px;align-items:flex-start;background:var(--paper);border-radius:12px;padding:18px 20px;margin-bottom:12px;${esBaja?'opacity:.6;':''}">
       <div style="width:54px;height:54px;border-radius:50%;background:var(--navy-900);color:var(--gold-400);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex-shrink:0;">${iniciales(e.nombre)}</div>
       <div style="flex:1;min-width:0;">
-        <div style="font-weight:700;font-size:16.5px;color:var(--navy-900);margin-bottom:12px;">${e.nombre}${esBaja?' <span style="color:var(--bad);font-weight:700;font-size:12px;">(BAJA)</span>':''}</div>
+        <div style="font-weight:700;font-size:16.5px;color:var(--navy-900);margin-bottom:12px;">${escH(e.nombre)}${esBaja?' <span style="color:var(--bad);font-weight:700;font-size:12px;">(BAJA)</span>':''}</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 18px;">
-          <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Ficha</div><div style="font-weight:600;font-size:13.5px;">${e.codigo}</div></div>
-          <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Departamento</div><div style="font-weight:600;font-size:13.5px;">${e.depto||'—'}</div></div>
-          <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Puesto</div><div style="font-weight:600;font-size:13.5px;">${e.puesto||'—'}</div></div>
+          <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Ficha</div><div style="font-weight:600;font-size:13.5px;">${escH(e.codigo)}</div></div>
+          <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Departamento</div><div style="font-weight:600;font-size:13.5px;">${escH(e.depto||'—')}</div></div>
+          <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Puesto</div><div style="font-weight:600;font-size:13.5px;">${escH(e.puesto||'—')}</div></div>
           <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Fecha de nacimiento</div><div style="font-weight:600;font-size:13.5px;">${fechaNacTexto}</div></div>
           <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Edad actual</div><div style="font-weight:600;font-size:13.5px;">${edad!==null ? edad+' años' : '—'}</div></div>
           <div><div class="small-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Próximo cumpleaños</div><div style="font-weight:600;font-size:13.5px;">${diasProximo!==null ? (diasProximo===0?'¡Hoy!':'en '+diasProximo+' días') : '—'}</div></div>
         </div>
-        <span style="display:inline-block;margin-top:12px;background:var(--gold-100);color:#7A5C1E;font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px;">${etiquetaTipoEmpleado(e.tipoEmpleado)}</span>
+        <span style="display:inline-block;margin-top:12px;background:var(--gold-100);color:#7A5C1E;font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px;">${escH(etiquetaTipoEmpleado(e.tipoEmpleado))}</span>
       </div>
     </div>`;
   }).join('') + (resultados.length===10 ? '<div class="small-muted" style="text-align:center;">Mostrando los primeros 10 resultados — afina tu búsqueda para ver menos coincidencias.</div>' : '');
@@ -4551,7 +4575,7 @@ function renderKpisSemanales(){
   const sel = document.getElementById('f-kpis-semanales-periodo');
   const periodos = PERIODOS_NOMINA.map(p=>etiquetaPeriodo(p)); // ya vienen ordenados cronológicamente
   const actual = sel.value;
-  sel.innerHTML = '<option value="">Todos los periodos del año</option>' + periodos.map(p=>`<option value="${p.replace(/"/g,'')}">${p}</option>`).join('');
+  sel.innerHTML = '<option value="">Todos los periodos del año</option>' + periodos.map(p=>`<option value="${escH(p)}">${escH(p)}</option>`).join('');
   if(periodos.includes(actual)) sel.value = actual;
 
   const periodoSel = sel.value;
