@@ -1751,7 +1751,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
 /* ============================================================
    DATOS BASE — matriz de empleados
    ============================================================ */
-const APP_VERSION = "2026.12.22-v123";
+const APP_VERSION = "2026.12.22-v124";
 
 // Catálogo oficial de periodos de nómina (semanal): PERIODOS 2026.pdf y PERIODO NOMINA 2027.xlsx.
 // La semana del 21 al 27 de diciembre de 2026 no viene en el de 2027 (el de 2026 la ponía como periodo 1 de 2027): aquí es el 53 de 2026.
@@ -2968,8 +2968,8 @@ document.querySelector('.alertas').addEventListener('click', ev=>{
   if(b) b.textContent = b.parentElement.classList.toggle('todas') ? 'Ver menos' : `Ver todas (${b.dataset.total})`;
 });
 
-// Carta compromiso FESR-35 lista para imprimir. No lleva firma ni nombre fijo: esta página es pública;
-// el nombre de quien firma se escribe una vez y se queda en el navegador.
+// Carta compromiso FESR-35 lista para imprimir. La firma y el nombre no van en el código: esta página es pública.
+// El nombre se escribe una vez y se queda en el navegador; la firma la entrega el servidor solo al rol edición.
 function imprimirCarta(codigo){
   const nombre = EMP_BY_CODIGO[codigo]?.nombre || ausenciasDe(codigo)[0]?.nombre || '';
   const w = window.open('', '_blank');
@@ -2982,6 +2982,9 @@ function imprimirCarta(codigo){
     *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
     body{font-family:'Century Gothic','CenturyGothic','Segoe UI',Arial,sans-serif;font-size:11.5pt;line-height:1.4;color:#000;max-width:178mm;margin:0 auto;padding:8px;}
     .barra{display:flex;gap:12px;align-items:center;background:#E7EDF3;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:10pt;}
+    .barra .opciones{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;} .barra .oculto,.oculto{display:none !important;}
+    .barra .opciones button{margin:0;background:#fff;color:#1A3A5C;border:1px solid #1A3A5C;padding:5px 12px;} .barra button:disabled{opacity:.5;cursor:default;}
+    .firma{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);max-width:60mm;max-height:17mm;}
     .barra button{margin-left:auto;background:#1A3A5C;color:#fff;border:0;border-radius:8px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;}
     .logo{display:block;height:19mm;margin:0 auto 1mm;}
     .franja{height:4.5mm;background:#29ABE2;} .clave{text-align:right;font-size:9.5pt;margin:1mm 3mm 0 0;}
@@ -2989,14 +2992,16 @@ function imprimirCarta(codigo){
     .linea{border-bottom:1.5px solid #000;padding:0 3mm;} .fecha{display:flex;justify-content:flex-end;gap:4mm;margin-bottom:6mm;}
     .para{display:flex;gap:3mm;margin-bottom:6mm;} .para .linea{flex:1;}
     p{text-align:justify;margin:0 0 4mm;} p.sangria{text-indent:9mm;} .motivo{margin-top:9mm;} .renglon{border-bottom:1.5px solid #000;height:7.6mm;}
-    .firmas{display:grid;grid-template-columns:1fr 1fr;gap:16mm;margin-top:18mm;text-align:center;font-size:10.5pt;} .firmas>div{border-top:1.5px solid #000;padding-top:1mm;}
+    .firmas{display:grid;grid-template-columns:1fr 1fr;gap:16mm;margin-top:18mm;text-align:center;font-size:10.5pt;} .firmas>div{position:relative;border-top:1.5px solid #000;padding-top:1mm;}
     .firmas input{width:100%;border:0;text-align:center;font:inherit;background:#FBF1DD;} .pie{text-align:center;font-size:10pt;margin:6mm 0 1mm;}
     .divisiones{display:grid;grid-template-columns:repeat(4,1fr);color:#fff;font-size:8.5pt;font-weight:700;text-align:center;border-radius:0 3mm 3mm 0;overflow:hidden;}
     .divisiones span{padding:.6mm;}
     @media print{.barra{display:none;} body{padding:0;} .firmas input{background:none;} .firmas input::placeholder{color:transparent;}}
   </style></head><body>
-    <div class="barra"><span>Escribe abajo el nombre de quien firma por Recursos Humanos e imprime. Cuando el colaborador la firme, márcala en <b>Historial → Editar → Carta compromiso</b>.</span>
-      <button type="button" onclick="try{localStorage.setItem('mmx_carta_firmante', document.getElementById('firmante').value.trim())}catch(e){} print()">Imprimir</button></div>
+    <div class="barra"><div>Escribe abajo el nombre de quien firma por Recursos Humanos e imprime. Cuando el colaborador la firme, márcala en <b>Historial → Editar → Carta compromiso</b>.
+        <div class="opciones oculto" id="opciones"><label id="con-firma"><input type="checkbox" id="incluir" checked> Incluir firma escaneada</label>
+          <button type="button" id="cargar">Cargar firma</button><button type="button" id="quitar">Quitar firma</button><input type="file" id="archivo" accept="image/png,image/jpeg" class="oculto" aria-label="Imagen de la firma"><span id="aviso" role="status"></span></div></div>
+      <button type="button" id="imprimir" onclick="try{localStorage.setItem('mmx_carta_firmante', document.getElementById('firmante').value.trim())}catch(e){} print()">Imprimir</button></div>
     <img class="logo" src="${logo}" alt="Metelmex"><div class="franja"></div>
     <div class="clave">FESR-35 Rev.00 18/Nov/2022</div>
     <h1>CARTA COMPROMISO<br>POR AUSENTISMO</h1>
@@ -3005,13 +3010,63 @@ function imprimirCarta(codigo){
     <p class="sangria">La presente carta es para informarle que hemos sido notificados acerca de sus faltas injustificadas y queremos recordarle que al firmar nuestro contrato usted se comprometió a cumplir con el horario de trabajo como lo estipula el reglamento de la empresa, como recordará las faltas injustificadas son descontadas de su salario.</p>
     <p>Confiamos en que esta situación no se repetirá, y que en el futuro nos notificará con anticipación cuando tenga la necesidad de ausentarse del trabajo por motivos sumamente importantes.</p>
     <div class="motivo">Motivo de su ausentismo:</div>${'<div class="renglon"></div>'.repeat(9)}
-    <div class="firmas"><div><input id="firmante" aria-label="Nombre de quien firma por Recursos Humanos" placeholder="Nombre de quien firma" value="${escH(firmante)}">Recursos Humanos</div>
+    <div class="firmas"><div><img class="firma oculto" id="firma" alt="Firma de Recursos Humanos"><input id="firmante" aria-label="Nombre de quien firma por Recursos Humanos" placeholder="Nombre de quien firma" value="${escH(firmante)}">Recursos Humanos</div>
       <div>${escH(nombre)}<br>Firma del Colaborador</div></div>
     <div class="pie">Grupo Metelmex S.A. de C.V.<br>www.metelmex.com | Lada sin costo 800.713.2717</div>
     <div class="divisiones"><span style="background:#27498B;">Rejilla</span><span style="background:#A7ADB3;">Galvanizado</span><span style="background:#3B5678;">Estructura</span><span style="background:#4F8796;">Rail</span></div>
   </body></html>`);
   w.document.close();
   w.focus();
+  if(SESION?.rol !== 'edicion') return;
+  const $ = id=> w.document.getElementById(id);
+  $('opciones').classList.remove('oculto');
+  $('incluir').onchange = ()=> pintarFirma(w);
+  $('cargar').onclick = ()=> $('archivo').click();
+  $('archivo').onchange = async ()=>{
+    const archivo = $('archivo').files[0];
+    $('archivo').value = '';
+    if(!archivo) return;
+    let imagen;
+    try{ imagen = await firmaDesdeArchivo(archivo); }catch(e){ $('aviso').textContent = e.message; return; }
+    if(w.confirm('La firma saldrá en las cartas de todos los usuarios con rol de edición. Cárgala solo si tienes autorización por escrito de la persona que firma.\n\n¿Guardarla?')) firmaEnCarta(w, imagen);
+  };
+  $('quitar').onclick = ()=>{ if(w.confirm('La firma se quitará para todos los usuarios. ¿Continuar?')) firmaEnCarta(w, ''); };
+  firmaEnCarta(w);
+}
+
+let firmaCarta = null; // null = aún no se pide; '' = no hay. Solo en memoria: no se guarda en el navegador.
+function pintarFirma(w){
+  const $ = id=> w.document.getElementById(id), ver = (id, si)=> $(id).classList.toggle('oculto', !si);
+  if(firmaCarta) $('firma').src = firmaCarta;
+  ver('firma', firmaCarta && $('incluir').checked); ver('con-firma', firmaCarta); ver('quitar', firmaCarta);
+  $('cargar').textContent = firmaCarta ? 'Cambiar firma' : 'Cargar firma';
+}
+// Trae la firma; con "nueva" la guarda para todos ('' la quita)
+async function firmaEnCarta(w, nueva){
+  const $ = id=> w.document.getElementById(id), botones = ['imprimir', 'cargar', 'quitar'];
+  botones.forEach(id=> $(id).disabled = true);
+  $('aviso').textContent = nueva === undefined ? 'Buscando la firma…' : 'Guardando…';
+  let aviso = '';
+  try{
+    if(nueva !== undefined){ await apiPost({action:'guardarFirmaCarta', imagen: nueva}); firmaCarta = nueva; }
+    else if(firmaCarta === null) firmaCarta = (await apiPost({action:'firmaCarta'})).imagen;
+  }catch(e){ aviso = `No se pudo ${nueva === undefined ? 'traer' : 'guardar'} la firma (${e.message}). Puedes imprimir la carta y firmarla a mano.`; }
+  if(w.closed) return;
+  pintarFirma(w);
+  $('aviso').textContent = aviso;
+  botones.forEach(id=> $(id).disabled = false);
+}
+// Imagen reducida a lo que cabe en una celda de la hoja
+async function firmaDesdeArchivo(archivo){
+  let img;
+  try{ img = await createImageBitmap(archivo); }catch(e){ throw new Error('No se pudo leer esa imagen. Usa un archivo PNG o JPG.'); }
+  const escala = Math.min(1, 600/img.width, 300/img.height), c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(img.width*escala)); c.height = Math.max(1, Math.round(img.height*escala));
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  const imagen = [.9, .7, .5].map(q=> c.toDataURL('image/jpeg', q)).find(x=> x.length <= 49000);
+  if(!imagen) throw new Error('La imagen es demasiado grande. Recórtala para que solo se vea la firma.');
+  return imagen;
 }
 
 let dashCache = null;
