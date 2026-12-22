@@ -1654,7 +1654,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
 /* ============================================================
    DATOS BASE — matriz de empleados
    ============================================================ */
-const APP_VERSION = "2026.12.22-v118";
+const APP_VERSION = "2026.12.22-v119";
 
 // Catálogo oficial de periodos de nómina (semanal), cargado desde PERIODOS_2026.xlsx
 const PERIODOS_NOMINA = [{"numero": 1, "mes": "ENERO", "anio": 2026, "inicio": "2025-12-22", "fin": "2025-12-28"}, {"numero": 2, "mes": "ENERO", "anio": 2026, "inicio": "2025-12-29", "fin": "2026-01-04"}, {"numero": 3, "mes": "ENERO", "anio": 2026, "inicio": "2026-01-05", "fin": "2026-01-11"}, {"numero": 4, "mes": "ENERO", "anio": 2026, "inicio": "2026-01-12", "fin": "2026-01-18"}, {"numero": 5, "mes": "ENERO", "anio": 2026, "inicio": "2026-01-19", "fin": "2026-01-25"}, {"numero": 6, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-01-26", "fin": "2026-02-01"}, {"numero": 7, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-02-02", "fin": "2026-02-08"}, {"numero": 8, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-02-09", "fin": "2026-02-15"}, {"numero": 9, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-02-16", "fin": "2026-02-22"}, {"numero": 10, "mes": "MARZO", "anio": 2026, "inicio": "2026-02-23", "fin": "2026-03-01"}, {"numero": 11, "mes": "MARZO", "anio": 2026, "inicio": "2026-03-02", "fin": "2026-03-08"}, {"numero": 12, "mes": "MARZO", "anio": 2026, "inicio": "2026-03-09", "fin": "2026-03-15"}, {"numero": 13, "mes": "MARZO", "anio": 2026, "inicio": "2026-03-16", "fin": "2026-03-22"}, {"numero": 14, "mes": "ABRIL", "anio": 2026, "inicio": "2026-03-23", "fin": "2026-03-29"}, {"numero": 15, "mes": "ABRIL", "anio": 2026, "inicio": "2026-03-30", "fin": "2026-04-05"}, {"numero": 16, "mes": "ABRIL", "anio": 2026, "inicio": "2026-04-06", "fin": "2026-04-12"}, {"numero": 17, "mes": "ABRIL", "anio": 2026, "inicio": "2026-04-13", "fin": "2026-04-19"}, {"numero": 18, "mes": "ABRIL", "anio": 2026, "inicio": "2026-04-20", "fin": "2026-04-26"}, {"numero": 19, "mes": "MAYO", "anio": 2026, "inicio": "2026-04-27", "fin": "2026-05-03"}, {"numero": 20, "mes": "MAYO", "anio": 2026, "inicio": "2026-05-04", "fin": "2026-05-10"}, {"numero": 21, "mes": "MAYO", "anio": 2026, "inicio": "2026-05-11", "fin": "2026-05-17"}, {"numero": 22, "mes": "MAYO", "anio": 2026, "inicio": "2026-05-18", "fin": "2026-05-24"}, {"numero": 23, "mes": "JUNIO", "anio": 2026, "inicio": "2026-05-25", "fin": "2026-05-31"}, {"numero": 24, "mes": "JUNIO", "anio": 2026, "inicio": "2026-06-01", "fin": "2026-06-07"}, {"numero": 25, "mes": "JUNIO", "anio": 2026, "inicio": "2026-06-08", "fin": "2026-06-14"}, {"numero": 26, "mes": "JUNIO", "anio": 2026, "inicio": "2026-06-15", "fin": "2026-06-21"}, {"numero": 27, "mes": "JULIO", "anio": 2026, "inicio": "2026-06-22", "fin": "2026-06-28"}, {"numero": 28, "mes": "JULIO", "anio": 2026, "inicio": "2026-06-29", "fin": "2026-07-05"}, {"numero": 29, "mes": "JULIO", "anio": 2026, "inicio": "2026-07-06", "fin": "2026-07-12"}, {"numero": 30, "mes": "JULIO", "anio": 2026, "inicio": "2026-07-13", "fin": "2026-07-19"}, {"numero": 31, "mes": "JULIO", "anio": 2026, "inicio": "2026-07-20", "fin": "2026-07-26"}, {"numero": 32, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-07-27", "fin": "2026-08-02"}, {"numero": 33, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-08-03", "fin": "2026-08-09"}, {"numero": 34, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-08-10", "fin": "2026-08-16"}, {"numero": 35, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-08-17", "fin": "2026-08-23"}, {"numero": 36, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-08-24", "fin": "2026-08-30"}, {"numero": 37, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-08-31", "fin": "2026-09-06"}, {"numero": 38, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-09-07", "fin": "2026-09-13"}, {"numero": 39, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-09-14", "fin": "2026-09-20"}, {"numero": 40, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-09-21", "fin": "2026-09-27"}, {"numero": 41, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-09-28", "fin": "2026-10-04"}, {"numero": 42, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-10-05", "fin": "2026-10-11"}, {"numero": 43, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-10-12", "fin": "2026-10-18"}, {"numero": 44, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-10-19", "fin": "2026-10-25"}, {"numero": 45, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-10-26", "fin": "2026-11-01"}, {"numero": 46, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-11-02", "fin": "2026-11-08"}, {"numero": 47, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-11-09", "fin": "2026-11-15"}, {"numero": 48, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-11-16", "fin": "2026-11-22"}, {"numero": 49, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-11-23", "fin": "2026-11-29"}, {"numero": 50, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-11-30", "fin": "2026-12-06"}, {"numero": 51, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-12-07", "fin": "2026-12-13"}, {"numero": 52, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-12-14", "fin": "2026-12-20"}, {"numero": 1, "mes": "ENERO", "anio": 2027, "inicio": "2026-12-21", "fin": "2026-12-27"}, {"numero": 2, "mes": "ENERO", "anio": 2027, "inicio": "2026-12-28", "fin": "2027-01-03"}]
@@ -1863,6 +1863,7 @@ async function apiPost(payload){
   }
   renovarSesion();
   if(data && data.error) throw new Error(data.error);
+  descartarAdelantados(payload);
   return data;
 }
 
@@ -2075,8 +2076,6 @@ function ausenciasDe(codigo){
 /* ============================================================
    NAVEGACIÓN
    ============================================================ */
-// Capacitación vive en este mismo sitio y usa la sesión del dashboard (antes: app aparte de Karla).
-const URL_CAPACITACION = 'capacitacion.html';
 // Pestañas por usuario (columna "modulos" de la pestaña Usuarios): "*" = todas (usuario maestro);
 // vacío = todas menos las restringidas; o una lista: "dashboard, historial, cumpleanos".
 // Aquí solo se ocultan pestañas; el Apps Script revisa rol y módulo en cada acción (MODULOS_ACCION en Codigo.gs).
@@ -2122,10 +2121,35 @@ function renderVista(view){
   if(view==='conexion') renderConexion();
   if(view==='kpis-semanales') cargarDeptosKpis();
   if(view==='cumpleanos') renderCumple();
-  if(view==='revision-nomina'){ const f = document.getElementById('frame-revision-nomina'); if(!f.src) f.src = 'revision-nomina.html'; }
-  if(view==='capacitacion'){ const f = document.getElementById('frame-capacitacion'); if(!f.src) f.src = URL_CAPACITACION; }
-  if(view==='serviciomedico'){ const f = document.getElementById('frame-serviciomedico'); if(!f.src) f.src = 'servicio-medico.html'; }
-  if(view==='reclutamiento'){ const f = document.getElementById('frame-reclutamiento'); if(!f.src) f.src = 'reclutamiento.html'; }
+  if(MARCOS[view]) abrirMarco(view);
+}
+// Módulos que viven en su propia página, dentro de un iframe.
+const MARCOS = { 'revision-nomina': 'revision-nomina.html', capacitacion: 'capacitacion.html', serviciomedico: 'servicio-medico.html', reclutamiento: 'reclutamiento.html' };
+const marcoDe = view => document.getElementById('frame-'+view);
+function abrirMarco(view){
+  const f = marcoDe(view), doc = f.contentDocument;
+  const fallo = f.dataset.anticipado && (!doc || doc.getElementById('avisoCarga')?.classList.contains('error'));
+  if(!f.src || fallo) f.src = MARCOS[view];
+  delete f.dataset.anticipado;
+}
+// Tras iniciar sesión carga estos módulos por detrás, uno a la vez, para que ya estén listos al entrar.
+// Servicio Médico no va aquí: son datos de salud y cada lectura se anota en SM_Log_Accesos como consulta.
+async function adelantarModulos(){
+  for(const view of ['capacitacion', 'reclutamiento']){
+    const f = marcoDe(view);
+    if(!moduloPermitido(view) || f.src) continue;
+    f.dataset.anticipado = 'si'; // hasta que alguien lo abra
+    const cargado = new Promise(r=> f.addEventListener('load', r, {once:true}));
+    f.src = MARCOS[view];
+    await cargado;
+    while(f.contentDocument?.body?.classList.contains('cargando')) await new Promise(r=>setTimeout(r, 300));
+  }
+}
+// Un cambio en empleados deja viejo lo adelantado: se descarta y se carga de nuevo al abrirlo.
+function descartarAdelantados(p){
+  const cambia = ['addEmpleado', 'updateEmpleado', 'sincronizarCatalogoLote'].includes(p.action)
+    || (p.action==='rc' && p.rcAccion!=='leer') || (p.action==='cap' && p.capAction!=='getAll');
+  if(cambia) document.querySelectorAll('iframe[data-anticipado]').forEach(f=>{ f.removeAttribute('src'); delete f.dataset.anticipado; });
 }
 // Capacitación muestra quién inició sesión (lo llama el iframe; la sesión no es variable de window).
 function sesionParaCapacitacion(){ return SESION ? { nombre: SESION.nombre, rol: SESION.rol } : null; }
@@ -4973,6 +4997,7 @@ async function arrancarApp(datos){
   if(vista && vista !== 'supervisores') renderVista(vista);
   pintarAviso('avisoCarga', ok ? 'ok' : 'error', ok ? textoActualizado()
     : copia ? 'No se pudo actualizar con Google Sheets: se ven los últimos datos guardados.' : 'No se pudieron cargar los datos de Google Sheets.');
+  if(ok) adelantarModulos();
 }
 </script>
 
