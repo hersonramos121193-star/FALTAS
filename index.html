@@ -1651,7 +1651,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
 /* ============================================================
    DATOS BASE — matriz de empleados
    ============================================================ */
-const APP_VERSION = "2026.12.22-v116";
+const APP_VERSION = "2026.12.22-v117";
 
 // Catálogo oficial de periodos de nómina (semanal), cargado desde PERIODOS_2026.xlsx
 const PERIODOS_NOMINA = [{"numero": 1, "mes": "ENERO", "anio": 2026, "inicio": "2025-12-22", "fin": "2025-12-28"}, {"numero": 2, "mes": "ENERO", "anio": 2026, "inicio": "2025-12-29", "fin": "2026-01-04"}, {"numero": 3, "mes": "ENERO", "anio": 2026, "inicio": "2026-01-05", "fin": "2026-01-11"}, {"numero": 4, "mes": "ENERO", "anio": 2026, "inicio": "2026-01-12", "fin": "2026-01-18"}, {"numero": 5, "mes": "ENERO", "anio": 2026, "inicio": "2026-01-19", "fin": "2026-01-25"}, {"numero": 6, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-01-26", "fin": "2026-02-01"}, {"numero": 7, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-02-02", "fin": "2026-02-08"}, {"numero": 8, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-02-09", "fin": "2026-02-15"}, {"numero": 9, "mes": "FEBRERO", "anio": 2026, "inicio": "2026-02-16", "fin": "2026-02-22"}, {"numero": 10, "mes": "MARZO", "anio": 2026, "inicio": "2026-02-23", "fin": "2026-03-01"}, {"numero": 11, "mes": "MARZO", "anio": 2026, "inicio": "2026-03-02", "fin": "2026-03-08"}, {"numero": 12, "mes": "MARZO", "anio": 2026, "inicio": "2026-03-09", "fin": "2026-03-15"}, {"numero": 13, "mes": "MARZO", "anio": 2026, "inicio": "2026-03-16", "fin": "2026-03-22"}, {"numero": 14, "mes": "ABRIL", "anio": 2026, "inicio": "2026-03-23", "fin": "2026-03-29"}, {"numero": 15, "mes": "ABRIL", "anio": 2026, "inicio": "2026-03-30", "fin": "2026-04-05"}, {"numero": 16, "mes": "ABRIL", "anio": 2026, "inicio": "2026-04-06", "fin": "2026-04-12"}, {"numero": 17, "mes": "ABRIL", "anio": 2026, "inicio": "2026-04-13", "fin": "2026-04-19"}, {"numero": 18, "mes": "ABRIL", "anio": 2026, "inicio": "2026-04-20", "fin": "2026-04-26"}, {"numero": 19, "mes": "MAYO", "anio": 2026, "inicio": "2026-04-27", "fin": "2026-05-03"}, {"numero": 20, "mes": "MAYO", "anio": 2026, "inicio": "2026-05-04", "fin": "2026-05-10"}, {"numero": 21, "mes": "MAYO", "anio": 2026, "inicio": "2026-05-11", "fin": "2026-05-17"}, {"numero": 22, "mes": "MAYO", "anio": 2026, "inicio": "2026-05-18", "fin": "2026-05-24"}, {"numero": 23, "mes": "JUNIO", "anio": 2026, "inicio": "2026-05-25", "fin": "2026-05-31"}, {"numero": 24, "mes": "JUNIO", "anio": 2026, "inicio": "2026-06-01", "fin": "2026-06-07"}, {"numero": 25, "mes": "JUNIO", "anio": 2026, "inicio": "2026-06-08", "fin": "2026-06-14"}, {"numero": 26, "mes": "JUNIO", "anio": 2026, "inicio": "2026-06-15", "fin": "2026-06-21"}, {"numero": 27, "mes": "JULIO", "anio": 2026, "inicio": "2026-06-22", "fin": "2026-06-28"}, {"numero": 28, "mes": "JULIO", "anio": 2026, "inicio": "2026-06-29", "fin": "2026-07-05"}, {"numero": 29, "mes": "JULIO", "anio": 2026, "inicio": "2026-07-06", "fin": "2026-07-12"}, {"numero": 30, "mes": "JULIO", "anio": 2026, "inicio": "2026-07-13", "fin": "2026-07-19"}, {"numero": 31, "mes": "JULIO", "anio": 2026, "inicio": "2026-07-20", "fin": "2026-07-26"}, {"numero": 32, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-07-27", "fin": "2026-08-02"}, {"numero": 33, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-08-03", "fin": "2026-08-09"}, {"numero": 34, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-08-10", "fin": "2026-08-16"}, {"numero": 35, "mes": "AGOSTO", "anio": 2026, "inicio": "2026-08-17", "fin": "2026-08-23"}, {"numero": 36, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-08-24", "fin": "2026-08-30"}, {"numero": 37, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-08-31", "fin": "2026-09-06"}, {"numero": 38, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-09-07", "fin": "2026-09-13"}, {"numero": 39, "mes": "SEPTIEMBRE", "anio": 2026, "inicio": "2026-09-14", "fin": "2026-09-20"}, {"numero": 40, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-09-21", "fin": "2026-09-27"}, {"numero": 41, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-09-28", "fin": "2026-10-04"}, {"numero": 42, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-10-05", "fin": "2026-10-11"}, {"numero": 43, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-10-12", "fin": "2026-10-18"}, {"numero": 44, "mes": "OCTUBRE", "anio": 2026, "inicio": "2026-10-19", "fin": "2026-10-25"}, {"numero": 45, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-10-26", "fin": "2026-11-01"}, {"numero": 46, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-11-02", "fin": "2026-11-08"}, {"numero": 47, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-11-09", "fin": "2026-11-15"}, {"numero": 48, "mes": "NOVIEMBRE", "anio": 2026, "inicio": "2026-11-16", "fin": "2026-11-22"}, {"numero": 49, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-11-23", "fin": "2026-11-29"}, {"numero": 50, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-11-30", "fin": "2026-12-06"}, {"numero": 51, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-12-07", "fin": "2026-12-13"}, {"numero": 52, "mes": "DICIEMBRE", "anio": 2026, "inicio": "2026-12-14", "fin": "2026-12-20"}, {"numero": 1, "mes": "ENERO", "anio": 2027, "inicio": "2026-12-21", "fin": "2026-12-27"}, {"numero": 2, "mes": "ENERO", "anio": 2027, "inicio": "2026-12-28", "fin": "2027-01-03"}]
@@ -1979,7 +1979,8 @@ function guardarCacheDatos(datos){
 
 // respaldo: copia local ya mostrada en pantalla; si la descarga falla se conserva.
 // Devuelve true si se descargaron datos de Google Sheets.
-async function cargarDatos(respaldo){
+// recibidos: datos que ya llegaron con el inicio de sesión; entonces no se piden otra vez.
+async function cargarDatos(respaldo, recibidos){
   if(!getScriptUrl()){
     AUSENCIAS = []; SUPERVISORES = {}; FELICITADOS = [];
     actualizarEstadoConexion(false, 'Sin configurar — falta la URL del Apps Script en index.html (SCRIPT_URL)');
@@ -1989,7 +1990,7 @@ async function cargarDatos(respaldo){
   // evitar que Google rechace por exceso de ejecuciones simultáneas cuando
   // las hojas ya tienen miles de filas; con reintento automático por si la
   // primera petición se cae por una falla pasajera de red.
-  let datos = null;
+  let datos = recibidos || null;
   for(let intento=1; intento<=2 && !datos; intento++){
     try{
       datos = await apiGet('listAll');
@@ -4888,16 +4889,16 @@ document.getElementById('login-form').addEventListener('submit', async (ev)=>{
   const usuario = document.getElementById('login-usuario').value.trim().toLowerCase();
   err.textContent = '';
   if(!getScriptUrl()){ err.textContent = 'Falta configurar la dirección del Apps Script (SCRIPT_URL) en index.html.'; return; }
-  btn.disabled = true; btn.textContent = 'Verificando…';
+  btn.disabled = true; btn.textContent = 'Entrando y cargando datos…';
   try{
     let r;
     if(loginClaveTemporal){
       const nueva = document.getElementById('login-nueva').value, nueva2 = document.getElementById('login-nueva2').value;
       if(nueva.length < 8) throw new Error('La contraseña debe tener al menos 8 caracteres.');
       if(nueva !== nueva2) throw new Error('Las contraseñas no coinciden.');
-      r = await apiPost({action:'definirClave', usuario, claveTemporal: loginClaveTemporal, nueva});
+      r = await apiPost({action:'definirClave', usuario, claveTemporal: loginClaveTemporal, nueva, conDatos: true});
     } else {
-      r = await apiPost({action:'login', usuario, clave: document.getElementById('login-clave').value});
+      r = await apiPost({action:'login', usuario, clave: document.getElementById('login-clave').value, conDatos: true});
       if(r.cambiarClave){
         loginClaveTemporal = document.getElementById('login-clave').value;
         document.getElementById('login-paso1').classList.add('hidden');
@@ -4909,7 +4910,7 @@ document.getElementById('login-form').addEventListener('submit', async (ev)=>{
     SESION = { token: r.token, usuario: r.usuario, nombre: r.nombre, rol: r.rol, modulos: r.modulos || '', expira: r.expira };
     localStorage.setItem(CLAVE_SESION, JSON.stringify(SESION));
     document.body.classList.remove('sin-sesion');
-    arrancarApp();
+    arrancarApp(r.datos);
   }catch(e){
     err.textContent = /http-|fetch|network|timeout|abort/i.test(e.message) ? 'No se pudo conectar. Revisa tu internet e intenta de nuevo.' : e.message.replace(/^Error:\s*/,'');
   }finally{
@@ -4928,7 +4929,8 @@ document.getElementById('login-form').addEventListener('submit', async (ev)=>{
   document.getElementById('login-usuario').focus();
 })();
 
-async function arrancarApp(){
+// datos: los que ya llegaron junto con el inicio de sesión (si no, se piden)
+async function arrancarApp(datos){
   if(SESION.rol !== 'edicion') MODO_LECTURA = true;
   aplicarModoLectura();
   aplicarModulos();
@@ -4952,7 +4954,7 @@ async function arrancarApp(){
     pintarAviso('avisoCarga', '', 'Mostrando datos guardados — actualizando con Google Sheets…');
     renderDashboard();
   }
-  const ok = await cargarDatos(copia);
+  const ok = await cargarDatos(copia, datos);
   procesarPendientes(); // cambios que quedaron sin subir la vez anterior
   // Se vuelve a dibujar la vista abierta con los datos nuevos (Supervisores no,
   // para no borrar cambios que se estén capturando en ese momento).

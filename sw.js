@@ -34,8 +34,12 @@ self.addEventListener("activate", (event) => {
 */
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return; // otros sitios: que el navegador use su propia caché
+  // vendor/ (Excel y gráficas) casi nunca cambia: primero la copia guardada. Si se actualiza una librería, cambiar CACHE_NAME.
+  const guardada = url.pathname.includes("/vendor/") ? caches.match(event.request) : Promise.resolve();
   event.respondWith(
-    fetch(event.request, { cache: "no-store" })
+    guardada.then((copia) => copia || fetch(event.request, { cache: "no-store" })
       .then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
           const clone = networkResponse.clone();
@@ -43,6 +47,6 @@ self.addEventListener("fetch", (event) => {
         }
         return networkResponse;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(event.request)))
   );
 });
