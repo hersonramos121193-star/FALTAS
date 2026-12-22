@@ -1728,7 +1728,7 @@ table.ks-calor td:not(:first-child),table.ks-calor th:not(:first-child){text-ali
 /* ============================================================
    DATOS BASE — matriz de empleados
    ============================================================ */
-const APP_VERSION = "2026.12.22-v121";
+const APP_VERSION = "2026.12.22-v122";
 
 // Catálogo oficial de periodos de nómina (semanal): PERIODOS 2026.pdf y PERIODO NOMINA 2027.xlsx.
 // La semana del 21 al 27 de diciembre de 2026 no viene en el de 2027 (el de 2026 la ponía como periodo 1 de 2027): aquí es el 53 de 2026.
@@ -2963,7 +2963,7 @@ function imprimirCarta(codigo){
     <p class="sangria">La presente carta es para informarle que hemos sido notificados acerca de sus faltas injustificadas y queremos recordarle que al firmar nuestro contrato usted se comprometió a cumplir con el horario de trabajo como lo estipula el reglamento de la empresa, como recordará las faltas injustificadas son descontadas de su salario.</p>
     <p>Confiamos en que esta situación no se repetirá, y que en el futuro nos notificará con anticipación cuando tenga la necesidad de ausentarse del trabajo por motivos sumamente importantes.</p>
     <div class="motivo">Motivo de su ausentismo:</div>${'<div class="renglon"></div>'.repeat(9)}
-    <div class="firmas"><div><input id="firmante" aria-label="Nombre de quien firma por Recursos Humanos" placeholder="Nombre de quien firma" value="${escH(firmante)}">Subdirector de Recursos Humanos</div>
+    <div class="firmas"><div><input id="firmante" aria-label="Nombre de quien firma por Recursos Humanos" placeholder="Nombre de quien firma" value="${escH(firmante)}">Recursos Humanos</div>
       <div>${escH(nombre)}<br>Firma del Colaborador</div></div>
     <div class="pie">Grupo Metelmex S.A. de C.V.<br>www.metelmex.com | Lada sin costo 800.713.2717</div>
     <div class="divisiones"><span style="background:#27498B;">Rejilla</span><span style="background:#A7ADB3;">Galvanizado</span><span style="background:#3B5678;">Estructura</span><span style="background:#4F8796;">Rail</span></div>
